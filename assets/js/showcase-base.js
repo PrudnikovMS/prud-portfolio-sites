@@ -216,13 +216,6 @@
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     if (inIframe) return;
 
-    // Prominent Top-Left Back Button
-    var backBtn = document.createElement("a");
-    backBtn.className = "prud-back-top";
-    backBtn.href = "../../index.html";
-    backBtn.innerHTML = "← Назад в портфолио";
-    document.body.appendChild(backBtn);
-
     var sites = window.PRUD_SITES;
     var idx = -1;
     for (var i = 0; i < sites.length; i++) {
@@ -234,26 +227,17 @@
     var prev = sites[(idx - 1 + sites.length) % sites.length];
     var next = sites[(idx + 1) % sites.length];
 
-    var dock = document.createElement("nav");
-    dock.className = "prud-dock";
-    dock.setAttribute("aria-label", "Навигация по портфолио PRUD studio");
-    dock.innerHTML =
-      '<a class="prud-dock__btn prud-dock__btn--home" href="../../index.html"><span>← Портфолио</span></a>' +
-      '<a class="prud-dock__btn prud-dock__nav-btn" href="../../' + prev.path + '">← Пред.</a>' +
-      '<div class="prud-dock__center">' +
-        '<span class="prud-dock__num">' + current.num + ' / 15</span>' +
-        '<span class="prud-dock__title">' + current.title + '</span>' +
-        '<span class="prud-dock__style">' + current.style + '</span>' +
-      '</div>' +
-      '<a class="prud-dock__btn prud-dock__nav-btn" href="../../' + next.path + '">След. →</a>' +
-      '<button type="button" class="prud-dock__btn prud-dock__btn--toggle" aria-label="Свернуть панель">▾</button>';
-
-    document.body.appendChild(dock);
-    var toggle = dock.querySelector(".prud-dock__btn--toggle");
-    toggle.addEventListener("click", function () {
-      var collapsed = dock.classList.toggle("is-collapsed");
-      toggle.textContent = collapsed ? "▴" : "▾";
-    });
+    // Add top padding only when not overlapping, via a clean top portfolio bar
+    var topBar = document.createElement("div");
+    topBar.className = "prud-top-strip";
+    topBar.innerHTML =
+      '<a class="prud-top-strip__back" href="../../index.html">← Назад в портфолио</a>' +
+      '<div class="prud-top-strip__mid">' +
+        '<a class="prud-top-strip__btn" href="../../' + prev.path + '">← Пред.</a>' +
+        '<span class="prud-top-strip__pill">' + current.num + ' / 15 · ' + current.title + '</span>' +
+        '<a class="prud-top-strip__btn" href="../../' + next.path + '">След. →</a>' +
+      '</div>';
+    document.body.insertBefore(topBar, document.body.firstChild);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
