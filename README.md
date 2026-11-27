@@ -3,7 +3,7 @@
 Интерактивная витрина веб-разработки с живыми **3D WebGL-сценами на Three.js**, тематическими фотографиями, калькуляторами и многостраничной архитектурой.
 
 - **Живое демо (Netlify):** https://prud-portfolio.netlify.app/
-- **Зеркало (GitHub Pages после включения Pages):** https://prudnikovms.github.io/PRUD-portfolio/
+- **Зеркало (GitHub Pages после включения Pages):** https://prudnikovms.github.io/prud-portfolio-sites/
 
 ---
 
