@@ -1,4 +1,4 @@
-/* PRUD Studio — Shared Registry, Scroll Reveals & Floating Dock */
+/* PRUD studio — Shared Registry, Scroll Reveals & Floating Dock */
 (function () {
   window.PRUD_SITES = [
     { id: 1, slug: "01-aether-ai", num: "01", title: "AETHER.AI", niche: "AI SaaS & Нейросети", style: "Dark Aurora & Glass", path: "sites/01-aether-ai/index.html" },
@@ -108,7 +108,7 @@
 
     var dock = document.createElement("nav");
     dock.className = "prud-dock";
-    dock.setAttribute("aria-label", "Навигация по портфолио PRUD Studio");
+    dock.setAttribute("aria-label", "Навигация по портфолио PRUD studio");
 
     dock.innerHTML =
       '<a class="prud-dock__btn prud-dock__btn--home" href="../../index.html" title="Вернуться в главное портфолио">' +

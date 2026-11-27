@@ -1,4 +1,4 @@
-/* PRUD Studio — Main Portfolio Catalog with Stock Photos, 3D Badges & Live Preview */
+/* PRUD studio — Main Portfolio Catalog with Stock Photos, 3D Badges & Live Preview */
 (function () {
   var CATALOG = [
     {

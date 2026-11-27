@@ -1,4 +1,4 @@
-/* PRUD Studio — Interactive Three.js 3D WebGL Engine (All 15 Showcase Scenes) */
+/* PRUD studio — Interactive Three.js 3D WebGL Engine (All 15 Showcase Scenes) */
 (function () {
   function createStage(container, opts) {
     if (!container || typeof THREE === "undefined") return null;
