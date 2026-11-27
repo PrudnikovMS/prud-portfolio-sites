@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KURO ARCH — 3D Виллы и архитектурное бюро</title>
+  <title>KURO ARCH — Архитектурное бюро</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=5">
   <style>
     :root { --bg: #f4f1ea; --ink: #141414; --muted: #5c574f; --accent: #b85d3b; --line: rgba(20, 20, 20, 0.14); }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", sans-serif; }
     .wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
     header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; }
-    .btn-editorial { padding: 10px 20px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; }
-    .btn-editorial.is-active { background: var(--ink); color: var(--bg); }
-
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; margin-left: 145px; }
+    .btn-editorial { padding: 10px 20px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
     .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; padding: 44px 0; border-bottom: 1px solid var(--line); align-items: center; }
     h1 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(38px, 5vw, 66px); line-height: 0.96; margin: 0 0 16px; }
     h1 em { font-style: italic; color: var(--accent); }
@@ -25,33 +23,30 @@
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13px; cursor: pointer; color: var(--muted); }
     .tab-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
     .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 110px; }
     .proj-card { border-top: 1px solid var(--line); padding-top: 14px; }
     .proj-card .photo-frame { height: 240px; border-radius: 6px; margin-bottom: 12px; }
     .proj-meta { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
     .proj-title { font-family: "Cormorant Garamond", serif; font-size: 26px; margin: 0 0 6px; }
-    @media (max-width: 860px) { .hero, .projects { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .hero, .projects { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
   </style>
 </head>
 <body data-site-slug="02-kuro-arch">
   <div class="wrap">
     <header>
       <div class="brand">KURO ARCH</div>
-      <div style="font-size:13px;color:var(--muted);">3D BIM-моделирование и частная архитектура</div>
-      <a href="#works" class="btn-editorial is-active" style="text-decoration:none;">Проекты</a>
+      <div style="font-size:13px;color:var(--muted);">Архитектурное бюро полного цикла</div>
+      <a href="#works" class="btn-editorial">Проекты</a>
     </header>
 
     <section class="hero">
-      <div class="reveal">
+      <div>
         <h1>Тишина форм, <em>свет</em> и честный бетон</h1>
-        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Покрутите 3D-макет консольной виллы справа, включите вечернюю подсветку или переведите модель в чертёжный режим BIM-сетки.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn-editorial" id="nightToggle">Свет: День</button>
-          <button type="button" class="btn-editorial" id="wireToggle">Режим BIM-сетки</button>
-        </div>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Проектируем частные виллы, клубные пентхаусы и камерные галереи с авторским надзором в Москве и Сочи.</p>
       </div>
-      <div id="arch3d" class="stage-3d" style="background:radial-gradient(circle at 50% 45%, #fff, #dfd7ca);border-color:var(--line);"></div>
+      <div class="photo-frame" data-tilt style="height:370px;border-radius:10px;">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Современная бетонная вилла">
+      </div>
     </section>
 
     <section id="works">
@@ -61,25 +56,25 @@
           <button type="button" class="tab-btn is-active" data-cat="all">Все</button>
           <button type="button" class="tab-btn" data-cat="villa">Виллы</button>
           <button type="button" class="tab-btn" data-cat="penthouse">Пентхаусы</button>
-          <button type="button" class="tab-btn" data-cat="public">Галереи</button>
+          <button type="button" class="tab-btn" data-cat="public">Резиденции</button>
         </div>
       </div>
 
       <div class="projects">
-        <article class="proj-card reveal" data-cat="villa">
-          <div class="photo-frame"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Villa Monolith"></div>
+        <article class="proj-card" data-cat="villa">
+          <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Villa Monolith"></div>
           <div class="proj-meta">Вилла · Барвиха · 680 м²</div>
           <h3 class="proj-title">Villa Monolith</h3>
           <p style="font-size:13.5px;color:var(--muted);margin:0;">Травертин, панорамное остекление и консольная терраса над лесом.</p>
         </article>
-        <article class="proj-card reveal reveal-delay-1" data-cat="penthouse">
-          <div class="photo-frame"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Silk & Slate Residence"></div>
+        <article class="proj-card" data-cat="penthouse">
+          <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Silk & Slate Residence"></div>
           <div class="proj-meta">Пентхаус · Хамовники · 340 м²</div>
           <h3 class="proj-title">Silk & Slate Residence</h3>
           <p style="font-size:13.5px;color:var(--muted);margin:0;">Двухуровневое пространство с каминным залом и мебелью по эскизам бюро.</p>
         </article>
-        <article class="proj-card reveal reveal-delay-2" data-cat="public">
-          <div class="photo-frame"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Sora Art Space"></div>
+        <article class="proj-card" data-cat="public">
+          <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Sora Horizon House"></div>
           <div class="proj-meta">Резиденция · Сочи · 920 м²</div>
           <h3 class="proj-title">Sora Horizon House</h3>
           <p style="font-size:13.5px;color:var(--muted);margin:0;">Безрамное остекление, инфинити-бассейн и террасный ландшафт.</p>
@@ -88,35 +83,18 @@
     </section>
   </div>
 
-  <script src="../../assets/vendor/three.min.js"></script>
-  <script src="../../assets/js/three-scenes.js?v=4"></script>
-  <script src="../../assets/js/showcase-base.js?v=4"></script>
+  <script src="../../assets/js/showcase-base.js?v=5"></script>
   <script>
-    (function () {
-      var villa = window.PRUD3D && window.PRUD3D.archVilla(document.getElementById("arch3d"));
-      var isNight = false, isWire = false;
-      document.getElementById("nightToggle").addEventListener("click", function (e) {
-        isNight = !isNight;
-        e.target.classList.toggle("is-active", isNight);
-        e.target.textContent = "Свет: " + (isNight ? "Ночь" : "День");
-        if (villa) villa.setNight(isNight);
-      });
-      document.getElementById("wireToggle").addEventListener("click", function (e) {
-        isWire = !isWire;
-        e.target.classList.toggle("is-active", isWire);
-        if (villa) villa.setWireframe(isWire);
-      });
-      document.querySelectorAll(".tab-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          var cat = btn.getAttribute("data-cat");
-          document.querySelectorAll(".proj-card").forEach(function (card) {
-            card.style.display = (cat === "all" || card.getAttribute("data-cat") === cat) ? "block" : "none";
-          });
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        var cat = btn.getAttribute("data-cat");
+        document.querySelectorAll(".proj-card").forEach(function (card) {
+          card.style.display = (cat === "all" || card.getAttribute("data-cat") === cat) ? "block" : "none";
         });
       });
-    })();
+    });
   </script>
 </body>
 </html>

@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELVET & EMBER — 3D Винный сет и гастробар</title>
+  <title>VELVET & EMBER — Авторский ресторан и винный бар</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=5">
   <style>
     :root { --bg: #120e0c; --card: #1b1412; --gold: #d4af7a; --text: #f7efe6; --muted: #b5a79b; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", sans-serif; }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(212,175,122,0.2); }
-    .brand { font-family: "Playfair Display", serif; font-size: 24px; color: var(--gold); letter-spacing: 0.08em; }
+    .brand { font-family: "Playfair Display", serif; font-size: 24px; color: var(--gold); letter-spacing: 0.08em; margin-left: 145px; }
     .btn-gold { background: var(--gold); color: #120e0c; border: none; padding: 12px 22px; border-radius: 4px; font-weight: 600; font-size: 13px; text-transform: uppercase; cursor: pointer; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 42px 0; align-items: center; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 42px 0; align-items: center; }
     h1 { font-family: "Playfair Display", serif; font-size: clamp(36px, 4.8vw, 60px); font-weight: 500; margin: 0 0 14px; }
     h1 em { color: var(--gold); font-style: italic; }
     .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 36px; }
@@ -29,33 +29,32 @@
     .reserve-box { margin-bottom: 110px; background: linear-gradient(135deg, #1e1513, #291418); border: 1px solid rgba(212,175,122,0.3); border-radius: 16px; padding: 30px; }
     .form-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
     input, select { padding: 12px 14px; background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,122,0.25); color: #fff; border-radius: 6px; font-family: inherit; }
-    @media (max-width: 820px) { .hero, .photos, .menu-grid, .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .hero, .photos, .menu-grid, .form-row { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
   </style>
 </head>
 <body data-site-slug="03-velvet-bistro">
   <div class="wrap">
     <header>
       <div class="brand">VELVET & EMBER</div>
-      <div style="font-size:13px;color:var(--muted);">Патриаршие пруды · 3D Винная карта</div>
+      <div style="font-size:13px;color:var(--muted);">Патриаршие пруды · 12:00 – 00:00</div>
       <a href="#reserve" class="btn-gold" style="text-decoration:none;">Бронь стола</a>
     </header>
 
     <section class="hero">
-      <div class="reveal">
+      <div>
         <h1>Вкус <em>живого огня</em> и редких винтажей</h1>
-        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Выдержанная говядина на берёзовых углях и 240 позиций биодинамических вин. Покрутите 3D-дегустационный сет и выберите сорт вина:</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="wineBtns">
-          <button type="button" class="m-tab is-active" data-w="#6e2230">Barolo</button>
-          <button type="button" class="m-tab" data-w="#e5c76b">Chablis Gold</button>
-          <button type="button" class="m-tab" data-w="#e88a96">Rosé Reserve</button>
-        </div>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Выдержанная говядина на берёзовых углях, авторские коктейли и более 240 позиций биодинамических вин.</p>
+        <a href="#menu" class="btn-gold" style="text-decoration:none;display:inline-block;">Смотреть меню ↓</a>
       </div>
-      <div id="velvet3d" class="stage-3d" style="border-color:rgba(212,175,122,0.25);"></div>
+      <div class="photo-frame" data-tilt style="height:360px;border:1px solid rgba(212,175,122,0.28);">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80" alt="Барная подача VELVET & EMBER">
+        <canvas id="emberFx" class="fx-canvas"></canvas>
+      </div>
     </section>
 
-    <section class="photos reveal">
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80" alt="Авторские коктейли и винный бар"></div>
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" alt="Стейки на открытом огне"></div>
+    <section class="photos">
+      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" alt="Стейки на открытом огне"></div>
+      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80" alt="Винная коллекция"></div>
     </section>
 
     <section id="menu">
@@ -67,7 +66,7 @@
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
-    <section class="reserve-box reveal" id="reserve">
+    <section class="reserve-box" id="reserve">
       <h2 style="font-family:'Playfair Display',serif;margin:0 0 6px;font-size:28px;">Забронировать вечерний стол</h2>
       <form id="bookForm" class="form-row">
         <input type="text" placeholder="Имя гостя" required>
@@ -79,33 +78,14 @@
     </section>
   </div>
 
-  <script src="../../assets/vendor/three.min.js"></script>
-  <script src="../../assets/js/three-scenes.js?v=4"></script>
-  <script src="../../assets/js/showcase-base.js?v=4"></script>
+  <script src="../../assets/js/showcase-base.js?v=5"></script>
   <script>
     (function () {
-      var wine3d = window.PRUD3D && window.PRUD3D.wineBar(document.getElementById("velvet3d"));
-      document.querySelectorAll("#wineBtns .m-tab").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll("#wineBtns .m-tab").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          if (wine3d) wine3d.setWine(b.getAttribute("data-w"));
-        });
-      });
-
+      if (window.PRUDFX) window.PRUDFX.start(document.getElementById("emberFx"), "embers", "#d4af7a");
       var MENU = {
-        starters: [
-          { n: "Тартар из оленины с трюфелем", d: "Бриошь на закваске, брусника, пармезан", p: "1 450 ₽" },
-          { n: "Гребешок Хоккайдо", d: "Икра щуки, крем из цветной капусты", p: "1 690 ₽" }
-        ],
-        mains: [
-          { n: "Рибай Dry Aged 45 дней", d: "На берёзовых углях, соус кампот", p: "4 900 ₽" },
-          { n: "Утиная грудка с инжиром", d: "Пюре из сельдерея, вишнёвый демиглас", p: "1 980 ₽" }
-        ],
-        wine: [
-          { n: "Barolo Serralunga d'Alba 2018", d: "Пьемонт, Италия · Ноты вишни и кожи", p: "2 200 ₽ / бокал" },
-          { n: "Chablis Premier Cru", d: "Бургундия, Франция · Минеральность, цитрус", p: "1 950 ₽ / бокал" }
-        ]
+        starters: [{ n: "Тартар из оленины с трюфелем", d: "Бриошь на закваске, брусника, пармезан", p: "1 450 ₽" }, { n: "Гребешок Хоккайдо", d: "Икра щуки, крем из цветной капусты", p: "1 690 ₽" }],
+        mains: [{ n: "Рибай Dry Aged 45 дней", d: "На берёзовых углях, соус кампот", p: "4 900 ₽" }, { n: "Утиная грудка с инжиром", d: "Пюре из сельдерея, вишнёвый демиглас", p: "1 980 ₽" }],
+        wine: [{ n: "Barolo Serralunga d'Alba 2018", d: "Пьемонт, Италия · Ноты вишни и кожи", p: "2 200 ₽ / бокал" }, { n: "Chablis Premier Cru", d: "Бургундия, Франция · Минеральность, цитрус", p: "1 950 ₽ / бокал" }]
       };
       function renderMenu(cat) {
         document.getElementById("menuGrid").innerHTML = MENU[cat].map(function (i) {
@@ -120,7 +100,6 @@
         });
       });
       renderMenu("starters");
-
       document.getElementById("bookForm").addEventListener("submit", function (e) {
         e.preventDefault();
         document.getElementById("bookResult").textContent = "✓ Стол забронирован: " + document.getElementById("zoneSelect").value + ", " + document.getElementById("guestsSelect").value;

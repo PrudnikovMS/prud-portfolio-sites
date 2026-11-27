@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOLIS EXPEDITIONS — 3D Рельеф и экспедиции по России</title>
+  <title>SOLIS EXPEDITIONS — Авторские экспедиции по России</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=5">
   <style>
     :root { --bg: #0b161e; --card: rgba(20, 38, 52, 0.72); --amber: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
     * { box-sizing: border-box; }
@@ -15,7 +15,7 @@
     .sky { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(700px circle at 80% 10%, rgba(245,158,11,0.16), transparent 60%); }
     .wrap { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; margin-left: 145px; }
     .btn-amber { background: var(--amber); color: #1a1203; border: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
     .hero { padding: 40px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
     h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(36px, 5vw, 60px); line-height: 0.98; margin: 0 0 14px; }
@@ -27,7 +27,7 @@
     .day-row { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14.5px; }
     .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 110px; }
     .photos .photo-frame { height: 200px; border: 1px solid rgba(255,255,255,0.12); }
-    @media (max-width: 860px) { .hero, .exp-grid, .photos { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .hero, .exp-grid, .photos { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
   </style>
 </head>
 <body data-site-slug="13-solis-travel">
@@ -35,31 +35,33 @@
   <div class="wrap">
     <header>
       <div class="brand">SOLIS</div>
-      <div style="font-size:13px;color:var(--muted);">3D Топография маршрута · Глэмпинг</div>
+      <div style="font-size:13px;color:var(--muted);">Глэмпинг и экспедиции · Группы до 8 чел.</div>
       <a href="#calc" class="btn-amber" style="text-decoration:none;">Рассчитать тур</a>
     </header>
 
-    <section class="hero reveal">
+    <section class="hero">
       <div>
         <div style="color:var(--amber);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px;">Камчатка · Алтай · Байкал</div>
         <h1>Места, где время останавливается</h1>
-        <p style="color:var(--muted);margin:0;">Переключайте регион — 3D-рельеф справа в реальном времени перестроится в вулкан Камчатки, хребты Алтая или волны Байкала.</p>
+        <p style="color:var(--muted);margin:0;">Переключайте регион — меняются маршрут по дням, фотография и стоимость экспедиции.</p>
         <div class="dest-tabs">
           <button type="button" class="d-btn is-active" data-dest="kamchatka">Камчатка</button>
           <button type="button" class="d-btn" data-dest="altai">Алтай</button>
           <button type="button" class="d-btn" data-dest="baikal">Байкал</button>
         </div>
       </div>
-      <div id="solis3d" class="stage-3d"></div>
+      <div class="photo-frame" data-tilt style="height:350px;border:1px solid rgba(255,255,255,0.14);">
+        <img id="solisHeroImg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" alt="Экспедиция SOLIS">
+      </div>
     </section>
 
     <section class="exp-grid">
-      <div class="glass reveal">
+      <div class="glass">
         <h2 id="destTitle" style="font-family:'Cormorant Garamond',serif;font-size:30px;margin:0 0 10px;">Камчатка: вулканы и океан</h2>
         <div id="itinerary"></div>
       </div>
 
-      <div class="glass reveal reveal-delay-1" id="calc">
+      <div class="glass" id="calc">
         <div style="color:var(--amber);font-size:12px;font-weight:700;">КАЛЬКУЛЯТОР ЭКСПЕДИЦИИ</div>
         <label style="display:block;font-size:13.5px;margin:14px 0 8px;">Участников: <strong id="gVal" style="color:var(--amber);">2</strong></label>
         <input type="range" id="gRange" min="1" max="8" value="2" style="width:100%;accent-color:var(--amber);margin-bottom:14px;">
@@ -73,28 +75,26 @@
       </div>
     </section>
 
-    <section class="photos reveal">
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" alt="Горные хребты и перевалы"></div>
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Долина и зеркальное озеро"></div>
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80" alt="Треккинг по маршруту"></div>
+    <section class="photos">
+      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" alt="Горные хребты и перевалы"></div>
+      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Долина и зеркальное озеро"></div>
+      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80" alt="Треккинг по маршруту"></div>
     </section>
   </div>
 
-  <script src="../../assets/vendor/three.min.js"></script>
-  <script src="../../assets/js/three-scenes.js?v=4"></script>
-  <script src="../../assets/js/showcase-base.js?v=4"></script>
+  <script src="../../assets/js/showcase-base.js?v=5"></script>
   <script>
     (function () {
-      var terrain = window.PRUD3D && window.PRUD3D.mountainTerrain(document.getElementById("solis3d"));
       var DATA = {
-        kamchatka: { title: "Камчатка: вулканы и океан", base: 185000, days: ["День 1–2 · Халактырский пляж на Тихом океане", "День 3–4 · Кратер Мутновского вулкана и термы", "День 5–7 · Долина гейзеров на Ми-8"] },
-        altai: { title: "Алтай: перевал Кату-Ярык", base: 145000, days: ["День 1–2 · Чуйский тракт и слияние Чуи", "День 3–4 · Гейзерное озеро и ледники Актру", "День 5–6 · Купольный SPA-лагерь в тайге"] },
-        baikal: { title: "Байкал: прозрачный лёд Ольхона", base: 129000, days: ["День 1–2 · Экспедиция на хивусе по гротам", "День 3–4 · Ужин на льду от шефа и баня", "День 5 · Мыс Хобой на закате"] }
+        kamchatka: { title: "Камчатка: вулканы и океан", base: 185000, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80", days: ["День 1–2 · Халактырский пляж на Тихом океане", "День 3–4 · Кратер Мутновского вулкана и термы", "День 5–7 · Долина гейзеров на Ми-8"] },
+        altai: { title: "Алтай: перевал Кату-Ярык", base: 145000, img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80", days: ["День 1–2 · Чуйский тракт и слияние Чуи", "День 3–4 · Гейзерное озеро и ледники Актру", "День 5–6 · Купольный SPA-лагерь в тайге"] },
+        baikal: { title: "Байкал: прозрачный лёд Ольхона", base: 129000, img: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80", days: ["День 1–2 · Экспедиция на хивусе по гротам", "День 3–4 · Ужин на льду от шефа и баня", "День 5 · Мыс Хобой на закате"] }
       };
       var current = "kamchatka";
       function render() {
         var d = DATA[current];
         document.getElementById("destTitle").textContent = d.title;
+        document.getElementById("solisHeroImg").src = d.img;
         document.getElementById("itinerary").innerHTML = d.days.map(function (t) { return '<div class="day-row">' + t + '</div>'; }).join("");
         var g = parseInt(document.getElementById("gRange").value, 10);
         var m = parseFloat(document.getElementById("tierSel").value);
@@ -106,7 +106,6 @@
           document.querySelectorAll(".d-btn").forEach(function (x) { x.classList.remove("is-active"); });
           b.classList.add("is-active");
           current = b.getAttribute("data-dest");
-          if (terrain) terrain.setRegion(current);
           render();
         });
       });

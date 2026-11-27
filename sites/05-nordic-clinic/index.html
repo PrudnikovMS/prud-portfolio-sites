@@ -7,29 +7,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=5">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #07070c; color: #f8fafc; font-family: "Manrope", sans-serif; }
     .hero-100 { position: relative; height: 100vh; min-height: 580px; overflow: hidden; }
-    .kage-bg-stage { position: absolute; inset: 0; width: 100%; height: 100% !important; border: none; border-radius: 0; background: radial-gradient(circle at 50% 45%, #2a0a10 0%, #07070c 72%); }
+    .kage-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.62) contrast(1.12); transition: transform 0.9s ease, opacity 0.5s ease; z-index: 0;
+    }
+    .kage-grade {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(circle at 55% 40%, rgba(220,38,38,0.34), rgba(7,7,12,0.78) 72%);
+    }
     .kage-ui {
       position: relative; z-index: 6; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 26px 6vw 36px; pointer-events: none;
+      padding: 24px 6vw 36px;
     }
-    .kage-ui * { pointer-events: auto; }
     .kage-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; }
     .kage-wordmark {
-      text-align: center; font-family: "Syne", sans-serif; font-size: clamp(54px, 13vw, 156px);
+      text-align: center; font-family: "Syne", sans-serif; font-size: clamp(58px, 14vw, 168px);
       font-weight: 800; letter-spacing: 0.34em; padding-left: 0.34em;
-      text-shadow: 0 20px 60px rgba(0,0,0,0.8); pointer-events: none;
+      text-shadow: 0 24px 70px rgba(0,0,0,0.85);
     }
     .kage-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
-    .chapters { display: flex; gap: 10px; }
-    .ch-btn {
-      background: rgba(15,15,24,0.65); border: 1px solid rgba(255,255,255,0.2); color: #94a3b8;
-      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; backdrop-filter: blur(8px);
-    }
+    .chapters { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ch-btn { background: rgba(12,12,20,0.72); border: 1px solid rgba(255,255,255,0.24); color: #cbd5e1; padding: 9px 15px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; backdrop-filter: blur(8px); }
     .ch-btn.is-active { background: #dc2626; color: #fff; border-color: #dc2626; }
 
     .bento-sec { max-width: 1180px; margin: 0 auto; padding: 64px 24px 110px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -39,57 +42,76 @@
   </style>
 </head>
 <body data-site-slug="05-nordic-clinic">
-  <section class="hero-100">
-    <div id="kage3d" class="stage-3d kage-bg-stage"></div>
+  <section class="hero-100" id="kageHero">
+    <img id="kageBg" class="kage-bg-img" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1400&q=80" alt="Пагода и закат в Киото">
+    <div class="kage-grade" id="kageGrade"></div>
+    <canvas id="petalsFx" class="fx-canvas"></canvas>
+
     <div class="kage-ui">
       <div class="kage-top">
-        <strong>K A G E</strong>
+        <strong style="margin-left:140px;">K A G E</strong>
         <span style="color:#fca5a5;">Interactive Japanese Editorial</span>
-        <a href="#gallery" style="color:#fff;text-decoration:none;border-bottom:1px solid #dc2626;padding-bottom:3px;">Истории →</a>
+        <a href="#gallery" style="color:#fff;text-decoration:none;border-bottom:1px solid #dc2626;padding-bottom:3px;">Истории ↓</a>
       </div>
 
-      <div class="kage-wordmark">KAGE</div>
+      <div>
+        <div class="kage-wordmark">KAGE</div>
+        <div id="kageSub" style="text-align:center;font-size:13px;letter-spacing:0.22em;color:#fecaca;margin-top:8px;">01 · СУМЕРКИ НАД ХРАМОМ КИОТО</div>
+      </div>
 
       <div class="kage-bottom">
         <div>
           <div style="font-size:11px;letter-spacing:0.18em;color:#fca5a5;margin-bottom:8px;">WHERE STILLNESS REVEALS THE UNSEEN</div>
           <div class="chapters">
-            <button type="button" class="ch-btn is-active" data-ch="0">01 · Кровавая луна</button>
+            <button type="button" class="ch-btn is-active" data-ch="0">01 · Сумерки Киото</button>
             <button type="button" class="ch-btn" data-ch="1">02 · Врата Тории</button>
-            <button type="button" class="ch-btn" data-ch="2">03 · Красный клён</button>
-            <button type="button" class="ch-btn" data-ch="3">04 · Золотой фонарь</button>
+            <button type="button" class="ch-btn" data-ch="2">03 · Красная Фудзи</button>
+            <button type="button" class="ch-btn" data-ch="3">04 · Ночные фонари</button>
           </div>
         </div>
-        <div style="font-size:12px;color:#cbd5e1;">Кликайте главы 01–04 или крутите 3D-сцену мышью</div>
+        <div style="font-size:12px;color:#e2e8f0;">Кликайте главы 01–04 для смены кадра</div>
       </div>
     </div>
   </section>
 
   <section class="bento-sec" id="gallery">
-    <div class="photo-frame"><img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1400&q=80" alt="Традиционный японский храм в сумерках"></div>
-    <div class="photo-frame"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80" alt="Ворота тории и атмосфера Киото"></div>
+    <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80" alt="Врата Тории в Киото"></div>
+    <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80" alt="Ночной Токио и красные фонари"></div>
     <div class="kage-card">
       <div>
         <div style="font-size:12px;letter-spacing:0.12em;color:#f87171;">ИНТЕРАКТИВНЫЙ СТОРИТЕЛЛИНГ</div>
-        <h2 style="font-family:'Syne',sans-serif;margin:6px 0 0;">Многослойный 3D-параллакс для премиум-брендов</h2>
+        <h2 style="font-family:'Syne',sans-serif;margin:6px 0 0;">Многослойный параллакс и атмосфера для премиум-брендов</h2>
       </div>
       <button type="button" id="kageReq" style="background:#dc2626;color:#fff;border:none;padding:13px 24px;border-radius:999px;font-weight:700;cursor:pointer;">Запросить подобный концепт</button>
       <div id="kageMsg" style="width:100%;color:#fca5a5;font-size:13.5px;"></div>
     </div>
   </section>
 
-  <script src="../../assets/vendor/three.min.js"></script>
-  <script src="../../assets/js/three-scenes.js?v=4"></script>
-  <script src="../../assets/js/showcase-base.js?v=4"></script>
+  <script src="../../assets/js/showcase-base.js?v=5"></script>
   <script>
     (function () {
-      var kage = window.PRUD3D && window.PRUD3D.kageMoon3D(document.getElementById("kage3d"));
+      var fx = window.PRUDFX && window.PRUDFX.start(document.getElementById("petalsFx"), "petals", "#f87171");
+      var CHAPTERS = [
+        { img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1400&q=80", sub: "01 · СУМЕРКИ НАД ХРАМОМ КИОТО", petal: "#f87171" },
+        { img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80", sub: "02 · АЛЛЕЯ ТЫСЯЧИ ВРАТ ТОРИИ", petal: "#fb923c" },
+        { img: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1400&q=80", sub: "03 · ТИШИНА ГОРЫ ФУДЗИ", petal: "#fca5a5" },
+        { img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80", sub: "04 · ЗОЛОТО НОЧНЫХ ФОНАРЕЙ", petal: "#fde047" }
+      ];
+      var bg = document.getElementById("kageBg");
       document.querySelectorAll(".ch-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll(".ch-btn").forEach(function (b) { b.classList.remove("is-active"); });
           btn.classList.add("is-active");
-          if (kage) kage.setChapter(parseInt(btn.getAttribute("data-ch"), 10));
+          var ch = CHAPTERS[parseInt(btn.getAttribute("data-ch"), 10)];
+          bg.src = ch.img;
+          document.getElementById("kageSub").textContent = ch.sub;
+          if (fx) fx.setColor(ch.petal);
         });
+      });
+      document.getElementById("kageHero").addEventListener("pointermove", function (e) {
+        var x = (e.clientX / window.innerWidth - 0.5) * -18;
+        var y = (e.clientY / window.innerHeight - 0.5) * -14;
+        bg.style.transform = "scale(1.06) translate(" + x + "px, " + y + "px)";
       });
       document.getElementById("kageReq").addEventListener("click", function () {
         document.getElementById("kageMsg").textContent = "✓ Заявка на интерактивный сторителлинг KAGE принята!";
