@@ -6,12 +6,13 @@
 
     container.style.position = "relative";
     container.style.overflow = "hidden";
+    var maxClamp = opts.fullscreen ? Math.max(window.innerHeight || 720, 760) : 640;
     if (!container.style.height) {
-      container.style.height = (opts.height || 390) + "px";
+      container.style.height = (opts.fullscreen ? Math.min(container.clientHeight || window.innerHeight || 720, maxClamp) : (opts.height || 390)) + "px";
     }
 
     var width = container.clientWidth || 520;
-    var height = Math.min(container.clientHeight || 390, 640);
+    var height = Math.min(container.clientHeight || (opts.fullscreen ? 720 : 390), maxClamp);
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(opts.fov || 44, width / height, 0.1, 200);
@@ -84,7 +85,7 @@
     var lastW = width, lastH = height;
     function resize() {
       var w = container.clientWidth;
-      var h = Math.min(container.clientHeight || 390, 640);
+      var h = Math.min(container.clientHeight || (opts.fullscreen ? 720 : 390), maxClamp);
       if (!w || !h) return;
       if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 2) return;
       lastW = w;
@@ -127,8 +128,9 @@
   }
 
   /* 06 — VOLT MOTORS: Driving 3D Sports EV on Moving Highway */
-  function drivingCar(el) {
-    var st = createStage(el, { camX: 0, camY: 2.1, camZ: 6.4, lookY: 0.35, initRotY: -0.62, initRotX: 0.06, autoSpin: 0, fov: 46, rimColor: 0xff3b1d, hud: "⟳ 3D Трек · Авто едет в реальном времени · Крутите камеру 360°" });
+  function drivingCar(el, opts) {
+    opts = opts || {};
+    var st = createStage(el, { fullscreen: !!opts.fullscreen, camX: 0, camY: 2.1, camZ: 6.4, lookY: 0.35, initRotY: -0.62, initRotX: 0.06, autoSpin: 0, fov: 46, rimColor: 0xff3b1d, hud: "⟳ 3D Трек · Авто едет в реальном времени · Крутите камеру 360°" });
     if (!st) return null;
 
     var car = new THREE.Group();
@@ -269,8 +271,9 @@
   }
 
   /* 11 — MONO STUDIO: 3D Virtual Try-On Human Model */
-  function tryOnModel(el) {
-    var st = createStage(el, { camX: 0, camY: 0.35, camZ: 5.0, lookY: 0, initRotY: -0.35, initRotX: 0.05, autoSpin: 0.005, fov: 42, rimColor: 0xffffff, hud: "⟳ 3D Примерочная · Крутите манекен 360°" });
+  function tryOnModel(el, opts) {
+    opts = opts || {};
+    var st = createStage(el, { fullscreen: !!opts.fullscreen, camX: 0, camY: 0.35, camZ: 5.0, lookY: 0, initRotY: -0.35, initRotX: 0.05, autoSpin: 0.005, fov: 42, rimColor: 0xffffff, hud: "⟳ 3D Примерочная · Крутите манекен 360°" });
     if (!st) return null;
 
     var man = new THREE.Group();
@@ -892,6 +895,369 @@
     };
   }
 
+  /* WOW 1 — SPARK ENERGY: Fullscreen 3D Aluminum Can with HD CanvasTexture Label */
+  function energyCan3D(el) {
+    var st = createStage(el, { fullscreen: true, camX: 0, camY: 0.3, camZ: 5.0, lookY: 0, initRotY: -0.3, initRotX: 0.14, autoSpin: 0.006, fov: 42, rimColor: 0xfacc15, hud: "⟳ 3D Банка SPARK · Крутите 360°" });
+    if (!st) return null;
+
+    var canGroup = new THREE.Group();
+    canGroup.rotation.z = -0.18;
+    st.root.add(canGroup);
+
+    var texCanvas = document.createElement("canvas");
+    texCanvas.width = 1024;
+    texCanvas.height = 512;
+    var ctx = texCanvas.getContext("2d");
+    var labelTex = new THREE.CanvasTexture(texCanvas);
+    labelTex.encoding = THREE.sRGBEncoding;
+
+    var FLAVORS = {
+      citrus: { c1: "#0b38ff", c2: "#00d2ff", accent: "#facc15", sub: "ELECTRIC CITRUS · TAURINE + B12" },
+      berry: { c1: "#581c87", c2: "#db2777", accent: "#38bdf8", sub: "CYBER BERRY · ZERO SUGAR" },
+      mango: { c1: "#c2410c", c2: "#f59e0b", accent: "#fef08a", sub: "SOLAR MANGO · VITAMIN BOOST" }
+    };
+
+    function drawLabel(flavKey) {
+      var f = FLAVORS[flavKey] || FLAVORS.citrus;
+      var g = ctx.createLinearGradient(0, 0, 1024, 512);
+      g.addColorStop(0, f.c1);
+      g.addColorStop(0.55, f.c2);
+      g.addColorStop(1, f.c1);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1024, 512);
+
+      // Diagonal lightning & stripes
+      ctx.fillStyle = f.accent;
+      ctx.beginPath();
+      ctx.moveTo(420, 40); ctx.lineTo(540, 40); ctx.lineTo(475, 220); ctx.lineTo(575, 220);
+      ctx.lineTo(410, 470); ctx.lineTo(455, 275); ctx.lineTo(370, 275); ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      for (var i = 0; i < 6; i++) ctx.fillRect(i * 180, 0, 24, 512);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 108px Impact, Arial Black, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SPARK", 512, 260);
+
+      ctx.font = "700 22px Inter, Arial, sans-serif";
+      ctx.fillStyle = f.accent;
+      ctx.fillText(f.sub, 512, 315);
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillRect(60, 380, 170, 82);
+      ctx.fillStyle = "#fff";
+      ctx.font = "700 20px monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("330 ML · 200MG", 72, 428);
+
+      labelTex.needsUpdate = true;
+    }
+    drawLabel("citrus");
+
+    var chromeMat = new THREE.MeshStandardMaterial({ color: 0xe4e4e7, metalness: 0.92, roughness: 0.16 });
+    var labelMat = new THREE.MeshStandardMaterial({ map: labelTex, metalness: 0.38, roughness: 0.24 });
+
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 2.55, 48, 1, true), labelMat);
+    canGroup.add(body);
+    var topShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.86, 0.24, 48), chromeMat);
+    topShoulder.position.y = 1.39;
+    canGroup.add(topShoulder);
+    var topRim = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.035, 12, 48), chromeMat);
+    topRim.rotation.x = Math.PI / 2;
+    topRim.position.y = 1.51;
+    canGroup.add(topRim);
+    var topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.73, 0.04, 40), chromeMat);
+    topCap.position.y = 1.5;
+    canGroup.add(topCap);
+    var tab = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 0.4), chromeMat);
+    tab.position.set(0, 1.53, 0.1);
+    canGroup.add(tab);
+    var botRim = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.72, 0.22, 48), chromeMat);
+    botRim.position.y = -1.38;
+    canGroup.add(botRim);
+
+    var sparks = [];
+    var spMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+    for (var s = 0; s < 14; s++) {
+      var sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.055, 0), spMat);
+      st.root.add(sp);
+      sparks.push(sp);
+    }
+
+    var scrollProg = 0;
+    st.setTick(function (dt, t) {
+      canGroup.position.y = Math.sin(t * 2.1) * 0.12;
+      canGroup.rotation.z = -0.18 + scrollProg * 0.45;
+      sparks.forEach(function (sp, idx) {
+        var a = t * 1.8 + idx * 0.45;
+        var r = 1.35 + Math.sin(t * 2 + idx) * 0.25;
+        sp.position.set(Math.cos(a) * r, Math.sin(t * 2.4 + idx) * 1.4, Math.sin(a) * r);
+      });
+    });
+
+    return {
+      setFlavor: function (k) {
+        drawLabel(k);
+        var f = FLAVORS[k] || FLAVORS.citrus;
+        spMat.color.set(f.accent);
+      },
+      setScrollProgress: function (p) { scrollProg = Math.max(0, Math.min(1, p)); }
+    };
+  }
+
+  /* WOW 2 — KRYON TECHWEAR: 4-Layer 3D Exploded Membrane Diagram */
+  function membraneExplode3D(el) {
+    var st = createStage(el, { fullscreen: true, camX: 0, camY: 1.5, camZ: 5.5, lookY: 0, initRotY: -0.68, initRotX: 0.28, autoSpin: 0.003, fov: 42, rimColor: 0x22d3ee, hud: "⟳ 3D Взрыв-схема мембраны · Крутите 360°" });
+    if (!st) return null;
+
+    var colors = [0x22d3ee, 0xa3e635, 0xec4899, 0xf97316];
+    var layers = [];
+
+    function makeGridTex(hex) {
+      var c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      var cx = c.getContext("2d");
+      cx.fillStyle = "#080b14";
+      cx.fillRect(0, 0, 256, 256);
+      cx.strokeStyle = hex;
+      cx.globalAlpha = 0.45;
+      for (var i = 0; i <= 256; i += 32) {
+        cx.beginPath(); cx.moveTo(i, 0); cx.lineTo(i, 256); cx.stroke();
+        cx.beginPath(); cx.moveTo(0, i); cx.lineTo(256, i); cx.stroke();
+      }
+      var tx = new THREE.CanvasTexture(c);
+      tx.encoding = THREE.sRGBEncoding;
+      return tx;
+    }
+
+    var hexStrings = ["#22d3ee", "#a3e635", "#ec4899", "#f97316"];
+    for (var i = 0; i < 4; i++) {
+      var grp = new THREE.Group();
+      var plate = new THREE.Mesh(
+        new THREE.BoxGeometry(2.8, 0.08, 2.8),
+        new THREE.MeshStandardMaterial({ map: makeGridTex(hexStrings[i]), transparent: true, opacity: 0.86, roughness: 0.3, metalness: 0.4 })
+      );
+      var rim = new THREE.Mesh(
+        new THREE.BoxGeometry(2.84, 0.09, 2.84),
+        new THREE.MeshBasicMaterial({ color: colors[i], wireframe: true })
+      );
+      grp.add(plate, rim);
+      st.root.add(grp);
+      layers.push(grp);
+    }
+
+    var particles = [];
+    var pMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+    for (var p = 0; p < 18; p++) {
+      var pt = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), pMat);
+      pt.position.set((Math.random() - 0.5) * 2.2, (Math.random() - 0.5) * 2.4, (Math.random() - 0.5) * 2.2);
+      st.root.add(pt);
+      particles.push(pt);
+    }
+
+    var explode = 0.72;
+    st.setTick(function (dt) {
+      layers.forEach(function (ly, idx) {
+        var targetY = (idx - 1.5) * (0.18 + explode * 0.78);
+        ly.position.y += (targetY - ly.position.y) * 0.14;
+      });
+      particles.forEach(function (pt) {
+        pt.position.y += dt * 0.9;
+        if (pt.position.y > 1.8) pt.position.y = -1.8;
+      });
+    });
+
+    return {
+      setExplode: function (v) { explode = Math.max(0, Math.min(1, v)); },
+      setAccent: function (hex) { pMat.color.set(hex); }
+    };
+  }
+
+  /* WOW 3 — KAGE STUDIO: Atmospheric Red Moon, Torii Gate & Falling Maple Leaves */
+  function kageMoon3D(el) {
+    var st = createStage(el, { fullscreen: true, camX: 0, camY: 0.4, camZ: 6.2, lookY: 0.2, initRotY: 0, initRotX: 0.04, autoSpin: 0, minX: -0.2, maxX: 0.25, rimColor: 0xdc2626, hud: "⟳ 3D Сцена KAGE · Двигайте и крутите 360°" });
+    if (!st) return null;
+
+    var moonMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+    var moon = new THREE.Mesh(new THREE.SphereGeometry(1.75, 40, 40), moonMat);
+    moon.position.set(0, 0.35, -3.2);
+    st.root.add(moon);
+
+    var haloMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
+    var halo = new THREE.Mesh(new THREE.RingGeometry(1.82, 2.45, 48), haloMat);
+    halo.position.set(0, 0.35, -3.25);
+    st.root.add(halo);
+
+    // Torii Gate foreground silhouette
+    var gateMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.85 });
+    var gate = new THREE.Group();
+    gate.position.set(0, -0.7, 0.4);
+    var pL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 2.3, 14), gateMat);
+    pL.position.set(-0.95, 0.4, 0);
+    var pR = pL.clone(); pR.position.x = 0.95;
+    var topBeam = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.16, 0.24), gateMat);
+    topBeam.position.set(0, 1.55, 0);
+    var subBeam = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.11, 0.18), gateMat);
+    subBeam.position.set(0, 1.15, 0);
+    gate.add(pL, pR, topBeam, subBeam);
+    st.root.add(gate);
+
+    // 45 Drifting Crimson Maple Leaves
+    var leaves = [];
+    var leafGeo = new THREE.PlaneGeometry(0.14, 0.14);
+    var leafMat = new THREE.MeshBasicMaterial({ color: 0xf87171, side: THREE.DoubleSide });
+    for (var i = 0; i < 45; i++) {
+      var lf = new THREE.Mesh(leafGeo, leafMat);
+      lf.position.set((Math.random() - 0.5) * 8, Math.random() * 6 - 2, (Math.random() - 0.5) * 4 + 0.5);
+      lf.userData = { sp: 0.4 + Math.random() * 0.7, sway: Math.random() * 6 };
+      st.root.add(lf);
+      leaves.push(lf);
+    }
+
+    var driftMult = 1;
+    st.setTick(function (dt, t) {
+      leaves.forEach(function (lf) {
+        lf.position.y -= dt * lf.userData.sp * driftMult;
+        lf.position.x += Math.sin(t + lf.userData.sway) * dt * 0.45;
+        lf.rotation.x += dt * 1.4;
+        lf.rotation.y += dt * 1.1;
+        if (lf.position.y < -2.6) {
+          lf.position.y = 3.2;
+          lf.position.x = (Math.random() - 0.5) * 8;
+        }
+      });
+    });
+
+    var CHAPTERS = [
+      { moon: 0xdc2626, leaf: 0xf87171, camZ: 6.2, mult: 1.0 },
+      { moon: 0xea580c, leaf: 0xfbbf24, camZ: 5.1, mult: 1.4 },
+      { moon: 0x991b1b, leaf: 0xef4444, camZ: 4.5, mult: 1.9 },
+      { moon: 0xf59e0b, leaf: 0xfde047, camZ: 5.8, mult: 0.8 }
+    ];
+
+    return {
+      setChapter: function (idx) {
+        var ch = CHAPTERS[idx] || CHAPTERS[0];
+        moonMat.color.set(ch.moon);
+        haloMat.color.set(ch.moon);
+        leafMat.color.set(ch.leaf);
+        st.camera.position.z = ch.camZ;
+        driftMult = ch.mult;
+      }
+    };
+  }
+
+  /* WOW 4 — ROAST LAB: 3D Coffee Beans & Scroll-Driven Espresso Pour */
+  function coffeePour3D(el) {
+    var st = createStage(el, { fullscreen: true, camX: 0, camY: 0.8, camZ: 5.0, lookY: 0, initRotY: -0.35, initRotX: 0.14, autoSpin: 0.004, rimColor: 0xd97706, hud: "⟳ 3D Пролив эспрессо · Скролльте и крутите 360°" });
+    if (!st) return null;
+
+    var glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.36, roughness: 0.08 });
+    var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.58, 1.35, 32, 1, true), glassMat);
+    cup.position.y = -0.55;
+    st.root.add(cup);
+
+    var liqMat = new THREE.MeshStandardMaterial({ color: 0x3b1f0e, roughness: 0.2, metalness: 0.15 });
+    var liq = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.56, 1.0, 28), liqMat);
+    liq.position.y = -0.68;
+    st.root.add(liq);
+
+    var streamMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.15, emissive: 0x451a03, emissiveIntensity: 0.4 });
+    var stream = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.095, 2.3, 18), streamMat);
+    stream.position.y = 0.72;
+    st.root.add(stream);
+
+    // 14 Sculpted 3D Roasted Coffee Beans
+    var beanMat = new THREE.MeshStandardMaterial({ color: 0x4a2511, roughness: 0.42 });
+    var beans = [];
+    for (var i = 0; i < 14; i++) {
+      var bg = new THREE.Group();
+      var b = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), beanMat);
+      b.scale.set(0.8, 1.25, 0.62);
+      bg.add(b);
+      bg.userData = { r: 1.3 + (i % 3) * 0.35, ang: i * 0.45, yOff: (Math.random() - 0.5) * 2.2 };
+      st.root.add(bg);
+      beans.push(bg);
+    }
+
+    var scrollProg = 0.35;
+    st.setTick(function (dt, t) {
+      var fill = 0.25 + scrollProg * 0.75;
+      liq.scale.y = fill;
+      liq.position.y = -1.18 + fill * 0.5;
+      stream.scale.x = 0.85 + Math.sin(t * 14) * 0.15;
+      stream.scale.z = stream.scale.x;
+      beans.forEach(function (bg, idx) {
+        var a = t * 0.65 + bg.userData.ang;
+        bg.position.set(Math.cos(a) * bg.userData.r, bg.userData.yOff + Math.sin(t * 1.4 + idx) * 0.22, Math.sin(a) * bg.userData.r);
+        bg.rotation.x += dt * 0.8;
+        bg.rotation.y += dt * 0.6;
+      });
+    });
+
+    return {
+      setScrollProgress: function (p) { scrollProg = Math.max(0, Math.min(1, p)); },
+      setRoast: function (r) {
+        beanMat.color.set(r === "light" ? 0x7c4a26 : r === "dark" ? 0x261208 : 0x4a2511);
+      }
+    };
+  }
+
+  /* WOW 5 — NEXUS HUD: Fire vs Storm Element Morphing 3D Core */
+  function nexusElement3D(el) {
+    var st = createStage(el, { fullscreen: true, camX: 0, camY: 0.3, camZ: 5.0, lookY: 0, initRotY: 0.3, initRotX: 0.12, autoSpin: 0.007, rimColor: 0xf59e0b, hud: "⟳ 3D Ядро стихий · Крутите 360°" });
+    if (!st) return null;
+
+    var coreMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.88, roughness: 0.16, emissive: 0x991b1b, emissiveIntensity: 0.45 });
+    var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), coreMat);
+    st.root.add(core);
+
+    var ring1Mat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true });
+    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.06, 12, 48), ring1Mat);
+    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.04, 10, 48), ring1Mat);
+    st.root.add(ring1, ring2);
+
+    var pts = [];
+    var ptMat = new THREE.MeshBasicMaterial({ color: 0xfb923c });
+    for (var i = 0; i < 36; i++) {
+      var p = new THREE.Mesh(new THREE.OctahedronGeometry(0.055, 0), ptMat);
+      p.userData = { a: i * 0.4, r: 1.5 + Math.random() * 1.1, y: (Math.random() - 0.5) * 3 };
+      st.root.add(p);
+      pts.push(p);
+    }
+
+    var mode = "fire";
+    st.setTick(function (dt, t) {
+      var spd = mode === "storm" ? 2.4 : 1.0;
+      core.rotation.y += dt * 0.5 * spd;
+      ring1.rotation.x += dt * 1.1 * spd;
+      ring2.rotation.y -= dt * 0.9 * spd;
+      pts.forEach(function (p, idx) {
+        var a = t * spd + p.userData.a;
+        p.position.set(Math.cos(a) * p.userData.r, p.userData.y + Math.sin(t * 2 + idx) * 0.35, Math.sin(a) * p.userData.r);
+      });
+    });
+
+    return {
+      setElement: function (elName) {
+        mode = elName;
+        if (elName === "storm") {
+          coreMat.color.set(0x38bdf8);
+          coreMat.emissive.set(0x1d4ed8);
+          ring1Mat.color.set(0x22d3ee);
+          ptMat.color.set(0xe0f2fe);
+        } else {
+          coreMat.color.set(0xf59e0b);
+          coreMat.emissive.set(0x991b1b);
+          ring1Mat.color.set(0xfbbf24);
+          ptMat.color.set(0xfb923c);
+        }
+      }
+    };
+  }
+
   window.PRUD3D = {
     drivingCar: drivingCar,
     tryOnModel: tryOnModel,
@@ -908,6 +1274,11 @@
     mountainTerrain: mountainTerrain,
     cargoGlobe: cargoGlobe,
     cargoContainer: cargoContainer,
-    festivalStage: festivalStage
+    festivalStage: festivalStage,
+    energyCan3D: energyCan3D,
+    membraneExplode3D: membraneExplode3D,
+    kageMoon3D: kageMoon3D,
+    coffeePour3D: coffeePour3D,
+    nexusElement3D: nexusElement3D
   };
 })();

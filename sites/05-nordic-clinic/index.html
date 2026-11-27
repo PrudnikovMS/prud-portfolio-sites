@@ -3,101 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NORDIC DENT — 3D Лазер-скан и цифровая стоматология</title>
+  <title>KAGE — Where Stillness Reveals The Unseen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=4">
   <style>
-    :root { --bg: #ffffff; --ice: #eef6f9; --teal: #0d5c63; --ink: #0f172a; --muted: #52606d; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #e2e8f0; }
-    .brand { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 20px; color: var(--teal); }
-    .btn-teal { background: var(--teal); color: #fff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13.5px; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; background: var(--ice); border-radius: 28px; padding: 36px; margin: 26px 0 36px; }
-    h1 { font-family: "Manrope", sans-serif; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.08; margin: 0 0 14px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 36px; }
-    .card { border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; background: #fff; }
-    .proc-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 9px; cursor: pointer; }
-    .proc-item.is-checked { border-color: var(--teal); background: var(--ice); }
-    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
-    .photos .photo-frame { height: 220px; }
-    @media (max-width: 860px) { .hero, .grid-2, .photos { grid-template-columns: 1fr; } .hero { padding: 24px; } }
+    body { margin: 0; background: #07070c; color: #f8fafc; font-family: "Manrope", sans-serif; }
+    .hero-100 { position: relative; height: 100vh; min-height: 580px; overflow: hidden; }
+    .kage-bg-stage { position: absolute; inset: 0; width: 100%; height: 100% !important; border: none; border-radius: 0; background: radial-gradient(circle at 50% 45%, #2a0a10 0%, #07070c 72%); }
+    .kage-ui {
+      position: relative; z-index: 6; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 26px 6vw 36px; pointer-events: none;
+    }
+    .kage-ui * { pointer-events: auto; }
+    .kage-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .kage-wordmark {
+      text-align: center; font-family: "Syne", sans-serif; font-size: clamp(54px, 13vw, 156px);
+      font-weight: 800; letter-spacing: 0.34em; padding-left: 0.34em;
+      text-shadow: 0 20px 60px rgba(0,0,0,0.8); pointer-events: none;
+    }
+    .kage-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .chapters { display: flex; gap: 10px; }
+    .ch-btn {
+      background: rgba(15,15,24,0.65); border: 1px solid rgba(255,255,255,0.2); color: #94a3b8;
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; backdrop-filter: blur(8px);
+    }
+    .ch-btn.is-active { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    .bento-sec { max-width: 1180px; margin: 0 auto; padding: 64px 24px 110px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .bento-sec .photo-frame { height: 290px; border: 1px solid rgba(255,255,255,0.12); }
+    .kage-card { background: #0e0e16; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 28px; grid-column: span 2; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    @media (max-width: 820px) { .bento-sec { grid-template-columns: 1fr; } .kage-card { grid-column: auto; } }
   </style>
 </head>
 <body data-site-slug="05-nordic-clinic">
-  <div class="wrap">
-    <header>
-      <div class="brand">✦ NORDIC DENT</div>
-      <div style="font-size:13.5px;color:var(--muted);">3D-сканирование прикуса · Москва</div>
-      <a href="#calc" class="btn-teal" style="text-decoration:none;">Смета лечения</a>
-    </header>
-
-    <section class="hero reveal">
-      <div>
-        <h1>Эстетическая стоматология с 3D-лазерным сканером</h1>
-        <p style="color:var(--muted);line-height:1.6;margin:0 0 18px;">Цифровое моделирование улыбки с точностью 12 микрон. Покрутите 3D-сканер справа или включите полигональную сетку модели.</p>
-        <button type="button" class="btn-teal" id="toggleScanWire">Переключить 3D-сетку (Mesh)</button>
+  <section class="hero-100">
+    <div id="kage3d" class="stage-3d kage-bg-stage"></div>
+    <div class="kage-ui">
+      <div class="kage-top">
+        <strong>K A G E</strong>
+        <span style="color:#fca5a5;">Interactive Japanese Editorial</span>
+        <a href="#gallery" style="color:#fff;text-decoration:none;border-bottom:1px solid #dc2626;padding-bottom:3px;">Истории →</a>
       </div>
-      <div id="dent3d" class="stage-3d" style="background:radial-gradient(circle at 50% 45%, #fff, #d6ecf4);border-color:#cbd5e1;"></div>
-    </section>
 
-    <section class="grid-2" id="calc">
-      <div class="card reveal">
-        <h2 style="font-family:'Manrope',sans-serif;margin:0 0 12px;">Онлайн-калькулятор сметы</h2>
-        <label class="proc-item is-checked"><input type="checkbox" checked data-price="6900"><span>Гигиена Airflow + 3D-снимок</span><strong>6 900 ₽</strong></label>
-        <label class="proc-item"><input type="checkbox" data-price="14500"><span>Лечение под микроскопом</span><strong>14 500 ₽</strong></label>
-        <label class="proc-item"><input type="checkbox" data-price="42000"><span>Керамический винир E.max</span><strong>42 000 ₽</strong></label>
-        <label class="proc-item"><input type="checkbox" data-price="59000"><span>Имплантация Straumann</span><strong>59 000 ₽</strong></label>
-      </div>
-      <div class="card reveal reveal-delay-1" style="background:var(--teal);color:#fff;display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="kage-wordmark">KAGE</div>
+
+      <div class="kage-bottom">
         <div>
-          <div style="font-size:13px;opacity:0.8;">Предварительная стоимость</div>
-          <div id="totalCost" style="font-family:'Manrope',sans-serif;font-size:42px;font-weight:800;margin:8px 0;">6 900 ₽</div>
-          <div id="installment" style="font-size:14px;opacity:0.9;">От 575 ₽ / мес. в рассрочку 0%</div>
+          <div style="font-size:11px;letter-spacing:0.18em;color:#fca5a5;margin-bottom:8px;">WHERE STILLNESS REVEALS THE UNSEEN</div>
+          <div class="chapters">
+            <button type="button" class="ch-btn is-active" data-ch="0">01 · Кровавая луна</button>
+            <button type="button" class="ch-btn" data-ch="1">02 · Врата Тории</button>
+            <button type="button" class="ch-btn" data-ch="2">03 · Красный клён</button>
+            <button type="button" class="ch-btn" data-ch="3">04 · Золотой фонарь</button>
+          </div>
         </div>
-        <form id="medForm" style="margin-top:20px;display:grid;gap:10px;">
-          <input type="text" placeholder="Имя и телефон" required style="padding:12px;border-radius:10px;border:none;">
-          <button type="submit" style="padding:13px;border-radius:10px;border:none;background:#fff;color:var(--teal);font-weight:700;cursor:pointer;">Зафиксировать смету</button>
-          <div id="medDone" style="font-size:13.5px;color:#bbf7d0;"></div>
-        </form>
+        <div style="font-size:12px;color:#cbd5e1;">Кликайте главы 01–04 или крутите 3D-сцену мышью</div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="photos reveal">
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80" alt="Современный кабинет стоматологии"></div>
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="Точная 3D-диагностика и микроскопия"></div>
-    </section>
-  </div>
+  <section class="bento-sec" id="gallery">
+    <div class="photo-frame"><img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1400&q=80" alt="Традиционный японский храм в сумерках"></div>
+    <div class="photo-frame"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80" alt="Ворота тории и атмосфера Киото"></div>
+    <div class="kage-card">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.12em;color:#f87171;">ИНТЕРАКТИВНЫЙ СТОРИТЕЛЛИНГ</div>
+        <h2 style="font-family:'Syne',sans-serif;margin:6px 0 0;">Многослойный 3D-параллакс для премиум-брендов</h2>
+      </div>
+      <button type="button" id="kageReq" style="background:#dc2626;color:#fff;border:none;padding:13px 24px;border-radius:999px;font-weight:700;cursor:pointer;">Запросить подобный концепт</button>
+      <div id="kageMsg" style="width:100%;color:#fca5a5;font-size:13.5px;"></div>
+    </div>
+  </section>
 
   <script src="../../assets/vendor/three.min.js"></script>
-  <script src="../../assets/js/three-scenes.js?v=3"></script>
-  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script src="../../assets/js/three-scenes.js?v=4"></script>
+  <script src="../../assets/js/showcase-base.js?v=4"></script>
   <script>
     (function () {
-      var dent3d = window.PRUD3D && window.PRUD3D.dentalScan(document.getElementById("dent3d"));
-      var wf = false;
-      document.getElementById("toggleScanWire").addEventListener("click", function () {
-        wf = !wf;
-        if (dent3d) dent3d.setWireframe(wf);
-      });
-      var boxes = document.querySelectorAll(".proc-item input");
-      boxes.forEach(function (cb) {
-        cb.addEventListener("change", function () {
-          var sum = 0;
-          boxes.forEach(function (x) {
-            x.closest(".proc-item").classList.toggle("is-checked", x.checked);
-            if (x.checked) sum += parseInt(x.getAttribute("data-price"), 10);
-          });
-          document.getElementById("totalCost").textContent = sum.toLocaleString("ru-RU") + " ₽";
-          document.getElementById("installment").textContent = "От " + Math.round(sum / 12).toLocaleString("ru-RU") + " ₽ / мес. в рассрочку 0%";
+      var kage = window.PRUD3D && window.PRUD3D.kageMoon3D(document.getElementById("kage3d"));
+      document.querySelectorAll(".ch-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".ch-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          if (kage) kage.setChapter(parseInt(btn.getAttribute("data-ch"), 10));
         });
       });
-      document.getElementById("medForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        document.getElementById("medDone").textContent = "✓ Запись подтверждена!";
+      document.getElementById("kageReq").addEventListener("click", function () {
+        document.getElementById("kageMsg").textContent = "✓ Заявка на интерактивный сторителлинг KAGE принята!";
       });
     })();
   </script>

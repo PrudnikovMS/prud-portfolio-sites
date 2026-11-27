@@ -3,108 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APEX CLUB — 3D Биохакинг и фитнес-клуб</title>
+  <title>KRYON TECHWEAR — 3D Взрыв-схема мембраны</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=4">
   <style>
-    :root { --bg: #0d0d0d; --acid: #e2ff00; --text: #ffffff; }
+    :root { --bg: #05060a; --lime: #a3e635; --cyan: #22d3ee; --pink: #ec4899; --orange: #f97316; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; }
-    .marquee { background: var(--acid); color: #0d0d0d; overflow: hidden; white-space: nowrap; padding: 10px 0; font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 13px; }
-    .marquee-track { display: inline-block; animation: prudMarquee 18s linear infinite; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 2px solid #262626; }
-    .brand { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 22px; }
-    .btn-acid { background: var(--acid); color: #000; border: 2px solid var(--acid); padding: 12px 22px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer; text-transform: uppercase; }
-    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; padding: 42px 0; border-bottom: 2px solid #262626; align-items: center; }
-    h1 { font-family: "Unbounded", sans-serif; font-size: clamp(32px, 5vw, 60px); line-height: 0.98; margin: 0 0 16px; text-transform: uppercase; }
-    .brutal-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; padding: 30px 0; }
-    .brutal-box { border: 2px solid #2b2b2b; padding: 24px; background: #141414; }
-    .sched-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .s-tab { border: 2px solid #333; background: transparent; color: #fff; padding: 8px 14px; font-weight: 700; cursor: pointer; }
-    .s-tab.is-active { background: var(--acid); color: #000; border-color: var(--acid); }
-    .class-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #262626; align-items: center; }
-    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
-    .photos .photo-frame { height: 220px; border-radius: 0; border: 2px solid #262626; }
-    @media (max-width: 860px) { .hero, .brutal-grid, .photos { grid-template-columns: 1fr; } }
+    body { margin: 0; background: var(--bg); color: #f8fafc; font-family: "Inter", sans-serif; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .brand { font-family: "Syne", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.08em; }
+    .jackets-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 26px 0; }
+    .j-card {
+      background: #0c0f1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px;
+      cursor: pointer; transition: border-color 0.25s, transform 0.25s;
+    }
+    .j-card:hover { transform: translateY(-3px); }
+    .j-card.is-active { border-color: var(--cyan); box-shadow: 0 0 26px rgba(34,211,238,0.22); }
+    .j-glow { height: 6px; border-radius: 999px; margin-bottom: 12px; }
+
+    .hero-100 {
+      min-height: 86vh; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: center; padding: 20px 0 40px;
+    }
+    h1 { font-family: "Syne", sans-serif; font-size: clamp(32px, 4.6vw, 56px); line-height: 0.98; margin: 0 0 14px; text-transform: uppercase; }
+    .callout {
+      padding: 12px 14px; border-left: 2px solid var(--cyan); background: rgba(255,255,255,0.03);
+      margin-bottom: 10px; font-size: 13.5px;
+    }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 0 110px; }
+    .photos .photo-frame { height: 260px; border: 1px solid rgba(255,255,255,0.12); }
+    @media (max-width: 900px) { .jackets-row { grid-template-columns: repeat(2, 1fr); } .hero-100, .photos { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-site-slug="08-apex-fitness">
-  <div class="marquee"><div class="marquee-track">APEX BIOHACKING CLUB · HIIT · КРИОСАУНА −140°C · СИЛОВОЙ ПЕРФОРМАНС · БОКС · VO2 MAX ·&nbsp; APEX BIOHACKING CLUB · HIIT · КРИОСАУНА −140°C · СИЛОВОЙ ПЕРФОРМАНС · БОКС · VO2 MAX ·&nbsp;</div></div>
   <div class="wrap">
     <header>
-      <div class="brand">APEX<span style="color:var(--acid);">.</span>CLUB</div>
-      <div style="font-size:13px;color:#999;">Москва-Сити · 06:00 – 00:00</div>
-      <a href="#join" class="btn-acid" style="text-decoration:none;">Гостевой визит</a>
+      <div class="brand">KRYON // TECHWEAR</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;">3D EXPLODED MEMBRANE VIEW</div>
+      <a href="#tech" style="color:#000;background:#22d3ee;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;">Заказать дроп</a>
     </header>
 
-    <section class="hero">
-      <div class="reveal">
-        <h1>Твоя пиковая форма <span style="color:var(--acid);">без оправданий</span></h1>
-        <p style="color:#b3b3b3;font-size:16.5px;margin:0;">Закрытый клуб с тренировками по телеметрии, криокамерой и оборудованием Eleiko. Покрутите 3D-снаряд с кольцами пульса справа.</p>
-      </div>
-      <div id="apex3d" class="stage-3d" style="border-radius:0;border:2px solid #2b2b2b;"></div>
+    <section class="jackets-row">
+      <div class="j-card is-active" data-col="#22d3ee"><div class="j-glow" style="background:#22d3ee;"></div><strong>EXO-SHELL CYAN</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">28 000 мм влагозащита · 44 900 ₽</div></div>
+      <div class="j-card" data-col="#a3e635"><div class="j-glow" style="background:#a3e635;"></div><strong>VOLT PUFFER LIME</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Термослой Primaloft · 38 500 ₽</div></div>
+      <div class="j-card" data-col="#ec4899"><div class="j-glow" style="background:#ec4899;"></div><strong>NEON STORM MAGENTA</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Лазерная перфорация · 41 000 ₽</div></div>
+      <div class="j-card" data-col="#f97316"><div class="j-glow" style="background:#f97316;"></div><strong>APEX ARCTIC ORANGE</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">До −35°C · 49 900 ₽</div></div>
     </section>
 
-    <section class="brutal-grid">
-      <div class="brutal-box reveal">
-        <h2 style="font-family:'Unbounded',sans-serif;margin:0 0 14px;">Расписание на сегодня</h2>
-        <div class="sched-tabs">
-          <button type="button" class="s-tab is-active" data-type="all">Все</button>
-          <button type="button" class="s-tab" data-type="hiit">HIIT</button>
-          <button type="button" class="s-tab" data-type="strength">Силовые</button>
-          <button type="button" class="s-tab" data-type="recovery">Recovery</button>
+    <section class="hero-100" id="tech">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;margin-bottom:10px;">4-LAYER ARCHITECTURAL SHELL</div>
+        <h1>Technology Engineered To Endure</h1>
+        <p style="color:#94a3b8;line-height:1.6;margin:0 0 18px;">Двигайте ползунок или крутите сцену: 4 нано-слоя мембраны разъезжаются в 3D-пространстве.</p>
+
+        <div style="background:rgba(255,255,255,0.04);padding:14px 16px;border-radius:14px;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
+            <span>Разборка слоёв мембраны</span>
+            <strong id="expLbl" style="color:#22d3ee;font-family:'JetBrains Mono',monospace;">72%</strong>
+          </div>
+          <input type="range" id="expSlider" min="0" max="100" value="72" style="width:100%;accent-color:#22d3ee;">
         </div>
-        <div>
-          <div class="class-row" data-type="hiit"><div><strong>08:30 · METCON BURN</strong><div style="font-size:13px;color:#888;">Тренер Макс · 45 мин</div></div><span style="color:var(--acid);font-weight:700;">4 места</span></div>
-          <div class="class-row" data-type="strength"><div><strong>12:00 · POWER BARBELL</strong><div style="font-size:13px;color:#888;">Тренер Денис · Eleiko</div></div><span style="color:var(--acid);font-weight:700;">6 мест</span></div>
-          <div class="class-row" data-type="recovery"><div><strong>19:00 · КРИО + ГИПЕРБАРИКА</strong><div style="font-size:13px;color:#888;">Восстановление ЦНС</div></div><span style="color:var(--acid);font-weight:700;">2 места</span></div>
-        </div>
+
+        <div class="callout" style="border-color:#22d3ee;"><strong>01 · Внешний Ripstop Cordura</strong> — защита от ветра и разрыва</div>
+        <div class="callout" style="border-color:#a3e635;"><strong>02 · Нанопористая мембрана ePTFE</strong> — 28 000 мм / 30 000 г/м²</div>
+        <div class="callout" style="border-color:#ec4899;"><strong>03 · Термоотражающий графен</strong> — сохраняет 94% тепла</div>
+        <div class="callout" style="border-color:#f97316;"><strong>04 · Сетка циркуляции воздуха</strong> — комфорт при активном движении</div>
       </div>
 
-      <div class="brutal-box reveal reveal-delay-1" id="join" style="border-color:var(--acid);">
-        <div style="color:var(--acid);font-weight:700;font-size:12px;">КОНФИГУРАТОР КАРТЫ</div>
-        <h2 style="font-family:'Unbounded',sans-serif;margin:8px 0 16px;">Подбери членство</h2>
-        <select id="planSelect" style="width:100%;padding:12px;background:#0d0d0d;color:#fff;border:2px solid #333;margin-bottom:14px;">
-          <option value="14900">APEX BASE — 14 900 ₽ / мес</option>
-          <option value="24900">APEX PRO — 24 900 ₽ / мес (+ Крио)</option>
-          <option value="42000">APEX BLACK — 42 000 ₽ / мес (Личный коуч)</option>
-        </select>
-        <div id="planTotal" style="font-family:'Unbounded',sans-serif;font-size:28px;color:var(--acid);margin-bottom:16px;">14 900 ₽ / мес</div>
-        <button type="button" class="btn-acid" id="bookPass" style="width:100%;">Забронировать 1 бесплатный день</button>
-        <div id="passMsg" style="margin-top:10px;font-size:13.5px;color:var(--acid);"></div>
-      </div>
+      <div id="kryon3d" class="stage-3d" style="height:68vh;min-height:420px;background:radial-gradient(circle at 50% 45%, #0f172a, #030408);"></div>
     </section>
 
-    <section class="photos reveal">
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80" alt="Тренажёрный зал APEX CLUB"></div>
-      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80" alt="Силовая тренировка"></div>
+    <section class="photos">
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1400&q=80" alt="Техно-куртка KRYON"></div>
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1200&q=80" alt="Уличный технологичный образ"></div>
     </section>
   </div>
 
   <script src="../../assets/vendor/three.min.js"></script>
-  <script src="../../assets/js/three-scenes.js?v=3"></script>
-  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script src="../../assets/js/three-scenes.js?v=4"></script>
+  <script src="../../assets/js/showcase-base.js?v=4"></script>
   <script>
     (function () {
-      if (window.PRUD3D) window.PRUD3D.gymWeight(document.getElementById("apex3d"));
-      document.querySelectorAll(".s-tab").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          document.querySelectorAll(".s-tab").forEach(function (t) { t.classList.remove("is-active"); });
-          tab.classList.add("is-active");
-          var type = tab.getAttribute("data-type");
-          document.querySelectorAll(".class-row").forEach(function (r) {
-            r.style.display = (type === "all" || r.getAttribute("data-type") === type) ? "flex" : "none";
-          });
+      var mem3d = window.PRUD3D && window.PRUD3D.membraneExplode3D(document.getElementById("kryon3d"));
+      document.getElementById("expSlider").addEventListener("input", function (e) {
+        var val = parseInt(e.target.value, 10);
+        document.getElementById("expLbl").textContent = val + "%";
+        if (mem3d) mem3d.setExplode(val / 100);
+      });
+      document.querySelectorAll(".j-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          document.querySelectorAll(".j-card").forEach(function (c) { c.classList.remove("is-active"); });
+          card.classList.add("is-active");
+          var col = card.getAttribute("data-col");
+          card.style.borderColor = col;
+          if (mem3d) mem3d.setAccent(col);
         });
-      });
-      document.getElementById("planSelect").addEventListener("change", function (e) {
-        document.getElementById("planTotal").textContent = parseInt(e.target.value, 10).toLocaleString("ru-RU") + " ₽ / мес";
-      });
-      document.getElementById("bookPass").addEventListener("click", function () {
-        document.getElementById("passMsg").textContent = "✓ Гостевой пропуск активирован!";
       });
     })();
   </script>
