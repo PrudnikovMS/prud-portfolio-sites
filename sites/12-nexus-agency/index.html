@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS DIGITAL — 3D Хром и креативное агентство</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #060606; --pink: #ff2e93; --blue: #3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #fff; font-family: "Space Grotesk", sans-serif; overflow-x: hidden; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .brand { font-family: "Syne", sans-serif; font-weight: 800; font-size: 22px; }
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; padding: 36px 0; align-items: center; }
+    h1 { font-family: "Syne", sans-serif; font-size: clamp(36px, 5.4vw, 68px); line-height: 0.94; margin: 0 0 18px; letter-spacing: -0.04em; }
+    .grad { background: linear-gradient(90deg, var(--pink), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ticker { border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 12px 0; overflow: hidden; white-space: nowrap; margin-bottom: 34px; }
+    .ticker-in { display: inline-block; animation: prudMarquee 16s linear infinite; font-family: "Syne", sans-serif; font-size: 18px; color: #a1a1aa; }
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-bottom: 34px; }
+    .case-row { padding: 18px; border: 1px solid #222; border-radius: 16px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .case-row.is-active { border-color: var(--pink); background: rgba(255,46,147,0.08); }
+    .brief-box { background: #101014; border: 1px solid #26262e; border-radius: 22px; padding: 26px; }
+    .opt-pill { padding: 8px 14px; border-radius: 999px; border: 1px solid #333; background: transparent; color: #fff; cursor: pointer; margin: 4px 4px 4px 0; font-size: 13px; }
+    .opt-pill.is-active { background: linear-gradient(90deg, var(--pink), var(--blue)); border-color: transparent; }
+    .btn-nx { width: 100%; padding: 13px; border-radius: 12px; border: none; background: #fff; color: #000; font-weight: 700; cursor: pointer; margin-top: 14px; }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
+    .photos .photo-frame { height: 220px; border: 1px solid #222; }
+    @media (max-width: 860px) { .hero, .split, .photos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-site-slug="12-nexus-agency">
+  <div class="wrap">
+    <header>
+      <div class="brand">NEXUS<span style="color:var(--pink);">//</span></div>
+      <div style="font-size:13px;color:#999;">3D WebGL & Motion · Awwwards Style</div>
+      <button type="button" id="chromeWire" style="color:#fff;background:transparent;border:1px solid #333;padding:9px 16px;border-radius:999px;font-size:12.5px;cursor:pointer;">3D Сетка</button>
+    </header>
+
+    <section class="hero">
+      <div class="reveal">
+        <h1>МЫ ДЕЛАЕМ <span class="grad">ГРОМКИЙ</span> DIGITAL</h1>
+        <p style="color:#a1a1aa;font-size:16.5px;margin:0;">Флагманские промо-сайты, WebGL-сцены и брендинг для технологических компаний. Покрутите жидкую 3D-скульптуру справа.</p>
+      </div>
+      <div id="nexus3d" class="stage-3d"></div>
+    </section>
+  </div>
+
+  <div class="ticker"><div class="ticker-in">BRANDING · 3D MOTION · INTERACTIVE WEB · DESIGN SYSTEMS · KINETIC TYPOGRAPHY ·&nbsp; BRANDING · 3D MOTION · INTERACTIVE WEB · DESIGN SYSTEMS · KINETIC TYPOGRAPHY ·&nbsp;</div></div>
+
+  <div class="wrap">
+    <section class="split">
+      <div class="reveal">
+        <div class="case-row is-active" data-res="Конверсия +64% · Запуск за 14 дней"><div><strong>01 / KINETIK AI</strong><div style="font-size:13px;color:#888;">3D-лендинг + интерактивная демка</div></div><span>↗</span></div>
+        <div class="case-row" data-res="Охват 2.1M · Site of the Day"><div><strong>02 / SONIC WAVE</strong><div style="font-size:13px;color:#888;">Аудио-визуальный промо-портал</div></div><span>↗</span></div>
+        <div id="caseOutcome" style="margin-top:12px;padding:14px;border-radius:14px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);font-size:14px;">Результат: <strong>Конверсия +64% · Запуск за 14 дней</strong></div>
+      </div>
+
+      <div class="brief-box reveal reveal-delay-1" id="brief">
+        <div style="font-size:12px;color:var(--blue);font-weight:700;">ОЦЕНКА БЮДЖЕТА ОНЛАЙН</div>
+        <div style="margin-top:12px;">
+          <button type="button" class="opt-pill is-active" data-p="90000">Флагман-лендинг</button>
+          <button type="button" class="opt-pill" data-p="180000">Многостраничник (15+ стр.)</button>
+          <button type="button" class="opt-pill" data-p="240000">E-commerce + 3D</button>
+        </div>
+        <div id="nxPrice" style="font-family:'Syne',sans-serif;font-size:30px;margin:12px 0;">от 90 000 ₽</div>
+        <button type="button" class="btn-nx" id="sendBrief">Забронировать слот команды</button>
+        <div id="nxMsg" style="margin-top:10px;font-size:13px;color:#f472b6;"></div>
+      </div>
+    </section>
+
+    <section class="photos reveal">
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80" alt="Абстрактная 3D-графика и свет"></div>
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" alt="Интерактивные интерфейсы и ретро-футуризм"></div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var nx3d = window.PRUD3D && window.PRUD3D.chromeSculpture(document.getElementById("nexus3d"));
+      var wf = false;
+      document.getElementById("chromeWire").addEventListener("click", function () {
+        wf = !wf;
+        if (nx3d) nx3d.setWireframe(wf);
+      });
+      document.querySelectorAll(".case-row").forEach(function (row) {
+        row.addEventListener("click", function () {
+          document.querySelectorAll(".case-row").forEach(function (r) { r.classList.remove("is-active"); });
+          row.classList.add("is-active");
+          document.getElementById("caseOutcome").innerHTML = "Результат: <strong>" + row.getAttribute("data-res") + "</strong>";
+        });
+      });
+      document.querySelectorAll(".opt-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".opt-pill").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          document.getElementById("nxPrice").textContent = "от " + parseInt(btn.getAttribute("data-p"), 10).toLocaleString("ru-RU") + " ₽";
+        });
+      });
+      document.getElementById("sendBrief").addEventListener("click", function () {
+        document.getElementById("nxMsg").textContent = "✓ Бриф принят! Арт-директор подготовит мудборд за 24 ч.";
+      });
+    })();
+  </script>
+</body>
+</html>

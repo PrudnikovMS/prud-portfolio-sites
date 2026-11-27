@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER.AI — 3D Ядро автономных ИИ-агентов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #05060f; --surface: rgba(15, 19, 38, 0.72); --border: rgba(129, 140, 248, 0.22); --text: #eef2ff; --muted: #94a3b8; --indigo: #6366f1; --cyan: #22d3ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; overflow-x: hidden; }
+    .mesh { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(600px circle at 15% 15%, rgba(99, 102, 241, 0.25), transparent 60%), radial-gradient(500px circle at 85% 25%, rgba(34, 211, 238, 0.18), transparent 60%); }
+    .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .logo-orb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--cyan)); box-shadow: 0 0 18px var(--cyan); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; text-decoration: none; }
+    .btn-glow { background: linear-gradient(135deg, var(--indigo), var(--cyan)); border: none; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 48px 0; }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; margin: 0 0 16px; }
+    .sub { color: var(--muted); font-size: 16.5px; line-height: 1.6; margin: 0 0 22px; }
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; margin-bottom: 48px; }
+    .terminal { background: rgba(9, 12, 26, 0.88); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .term-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .term-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .term-tab { padding: 6px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .term-tab.is-active { background: rgba(99, 102, 241, 0.22); border-color: rgba(99,102,241,0.5); color: #fff; }
+    .term-body { padding: 20px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; line-height: 1.65; min-height: 200px; }
+    .term-prompt { color: var(--cyan); margin-bottom: 10px; }
+    .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 110px; }
+    .price-num { font-family: "Space Grotesk", sans-serif; font-size: 34px; font-weight: 700; margin: 12px 0; }
+    .switch { width: 50px; height: 28px; border-radius: 999px; background: rgba(99,102,241,0.35); border: 1px solid var(--border); position: relative; cursor: pointer; }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.22s ease; }
+    .switch.is-yearly::after { transform: translateX(22px); background: var(--cyan); }
+    @media (max-width: 900px) { .hero, .split, .pricing-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-site-slug="01-aether-ai">
+  <div class="mesh"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span class="logo-orb"></span> AETHER.AI</div>
+      <div style="font-size:13px;color:var(--muted);">3D Neural Core · 42ms Latency</div>
+      <a href="#pricing" class="btn btn-glow">Тарифы</a>
+    </header>
+
+    <section class="hero">
+      <div class="reveal">
+        <h1>Автономные ИИ-агенты с 3D-ядром оркестрации</h1>
+        <p class="sub">Генерация кода, аналитика CRM и автоответы клиентам в одном API. Переключайте режимы ниже — 3D-ядро нейросети меняет топологию в реальном времени.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;" id="aiModeBtns">
+          <button type="button" class="btn btn-glow term-tab is-active" data-mode="code">Генерация кода</button>
+          <button type="button" class="btn term-tab" data-mode="analytics">Аналитика</button>
+          <button type="button" class="btn term-tab" data-mode="support">Автоматизация</button>
+        </div>
+      </div>
+      <div id="aether3d" class="stage-3d"></div>
+    </section>
+
+    <section class="split">
+      <div class="terminal reveal">
+        <div class="term-head">
+          <strong style="font-size:13px;">Живая консоль AETHER Engine</strong>
+          <span style="font-size:11px;color:#22d3ee;font-family:'JetBrains Mono',monospace;">LIVE</span>
+        </div>
+        <div class="term-body">
+          <div class="term-prompt" id="termPrompt"></div>
+          <div id="termOutput" style="color:#cbd5e1;white-space:pre-wrap;"></div>
+        </div>
+      </div>
+      <div class="photo-frame reveal reveal-delay-1" style="height:260px;border:1px solid var(--border);">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80" alt="Нейросетевая инфраструктура">
+        <div style="position:absolute;left:16px;bottom:14px;background:rgba(5,6,15,0.82);padding:8px 14px;border-radius:10px;font-size:13px;">Кластер GPU H100 · Аптайм 99.98%</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:24px;">
+        <span>Помесячно</span>
+        <button type="button" class="switch" id="billingSwitch" aria-label="Период"></button>
+        <span>За год <strong style="color:var(--cyan);">(-25%)</strong></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="glass-card"><div>Start</div><div class="price-num" data-month="4 900 ₽" data-year="3 675 ₽">4 900 ₽</div><div style="color:var(--muted);font-size:14px;">3 агента · 500К токенов</div></div>
+        <div class="glass-card" style="border-color:var(--cyan);"><div style="color:var(--cyan);">Pro Scale ★</div><div class="price-num" data-month="14 900 ₽" data-year="11 175 ₽">14 900 ₽</div><div style="color:var(--muted);font-size:14px;">25 агентов + RAG память</div></div>
+        <div class="glass-card"><div>Enterprise</div><div class="price-num" data-month="49 000 ₽" data-year="36 750 ₽">49 000 ₽</div><div style="color:var(--muted);font-size:14px;">Выделенный контур On-Premise</div></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var core3d = window.PRUD3D && window.PRUD3D.neuralCore(document.getElementById("aether3d"));
+      var scenarios = {
+        code: { prompt: "$ aether run --agent=fullstack \"Собери REST API\"", output: "[00:00.12] Анализ схемы PostgreSQL...\n[00:00.41] Сгенерированы 4 эндпоинта + тесты\n✓ PR #418 готов к деплою." },
+        analytics: { prompt: "$ aether insight --source=crm --period=30d", output: "[00:00.18] Обработано 14 820 сделок\n• Конверсия +19.4%, ROI 340%\n✓ Отчёт отправлен в Telegram." },
+        support: { prompt: "$ aether workflow --trigger=ticket", output: "[00:00.09] Проверка заказа в СДЭК API...\n✓ Ответ сформирован за 1.1 сек." }
+      };
+      var promptEl = document.getElementById("termPrompt");
+      var outEl = document.getElementById("termOutput");
+      var timer;
+      function runType(key) {
+        clearInterval(timer);
+        promptEl.textContent = scenarios[key].prompt;
+        outEl.textContent = "";
+        var i = 0, txt = scenarios[key].output;
+        timer = setInterval(function () {
+          outEl.textContent += txt.charAt(i);
+          i++;
+          if (i >= txt.length) clearInterval(timer);
+        }, 16);
+      }
+      document.querySelectorAll("#aiModeBtns .term-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll("#aiModeBtns .term-tab").forEach(function (t) { t.classList.remove("is-active", "btn-glow"); });
+          tab.classList.add("is-active", "btn-glow");
+          var m = tab.getAttribute("data-mode");
+          runType(m);
+          if (core3d) core3d.setMode(m);
+        });
+      });
+      runType("code");
+
+      var sw = document.getElementById("billingSwitch");
+      sw.addEventListener("click", function () {
+        var y = sw.classList.toggle("is-yearly");
+        document.querySelectorAll(".price-num").forEach(function (el) { el.textContent = el.getAttribute(y ? "data-year" : "data-month"); });
+      });
+    })();
+  </script>
+</body>
+</html>

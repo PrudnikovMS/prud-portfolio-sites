@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORDIC DENT — 3D Лазер-скан и цифровая стоматология</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #ffffff; --ice: #eef6f9; --teal: #0d5c63; --ink: #0f172a; --muted: #52606d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #e2e8f0; }
+    .brand { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 20px; color: var(--teal); }
+    .btn-teal { background: var(--teal); color: #fff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13.5px; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; background: var(--ice); border-radius: 28px; padding: 36px; margin: 26px 0 36px; }
+    h1 { font-family: "Manrope", sans-serif; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.08; margin: 0 0 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 36px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; background: #fff; }
+    .proc-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 9px; cursor: pointer; }
+    .proc-item.is-checked { border-color: var(--teal); background: var(--ice); }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
+    .photos .photo-frame { height: 220px; }
+    @media (max-width: 860px) { .hero, .grid-2, .photos { grid-template-columns: 1fr; } .hero { padding: 24px; } }
+  </style>
+</head>
+<body data-site-slug="05-nordic-clinic">
+  <div class="wrap">
+    <header>
+      <div class="brand">✦ NORDIC DENT</div>
+      <div style="font-size:13.5px;color:var(--muted);">3D-сканирование прикуса · Москва</div>
+      <a href="#calc" class="btn-teal" style="text-decoration:none;">Смета лечения</a>
+    </header>
+
+    <section class="hero reveal">
+      <div>
+        <h1>Эстетическая стоматология с 3D-лазерным сканером</h1>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 18px;">Цифровое моделирование улыбки с точностью 12 микрон. Покрутите 3D-сканер справа или включите полигональную сетку модели.</p>
+        <button type="button" class="btn-teal" id="toggleScanWire">Переключить 3D-сетку (Mesh)</button>
+      </div>
+      <div id="dent3d" class="stage-3d" style="background:radial-gradient(circle at 50% 45%, #fff, #d6ecf4);border-color:#cbd5e1;"></div>
+    </section>
+
+    <section class="grid-2" id="calc">
+      <div class="card reveal">
+        <h2 style="font-family:'Manrope',sans-serif;margin:0 0 12px;">Онлайн-калькулятор сметы</h2>
+        <label class="proc-item is-checked"><input type="checkbox" checked data-price="6900"><span>Гигиена Airflow + 3D-снимок</span><strong>6 900 ₽</strong></label>
+        <label class="proc-item"><input type="checkbox" data-price="14500"><span>Лечение под микроскопом</span><strong>14 500 ₽</strong></label>
+        <label class="proc-item"><input type="checkbox" data-price="42000"><span>Керамический винир E.max</span><strong>42 000 ₽</strong></label>
+        <label class="proc-item"><input type="checkbox" data-price="59000"><span>Имплантация Straumann</span><strong>59 000 ₽</strong></label>
+      </div>
+      <div class="card reveal reveal-delay-1" style="background:var(--teal);color:#fff;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="font-size:13px;opacity:0.8;">Предварительная стоимость</div>
+          <div id="totalCost" style="font-family:'Manrope',sans-serif;font-size:42px;font-weight:800;margin:8px 0;">6 900 ₽</div>
+          <div id="installment" style="font-size:14px;opacity:0.9;">От 575 ₽ / мес. в рассрочку 0%</div>
+        </div>
+        <form id="medForm" style="margin-top:20px;display:grid;gap:10px;">
+          <input type="text" placeholder="Имя и телефон" required style="padding:12px;border-radius:10px;border:none;">
+          <button type="submit" style="padding:13px;border-radius:10px;border:none;background:#fff;color:var(--teal);font-weight:700;cursor:pointer;">Зафиксировать смету</button>
+          <div id="medDone" style="font-size:13.5px;color:#bbf7d0;"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="photos reveal">
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80" alt="Современный кабинет стоматологии"></div>
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="Точная 3D-диагностика и микроскопия"></div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var dent3d = window.PRUD3D && window.PRUD3D.dentalScan(document.getElementById("dent3d"));
+      var wf = false;
+      document.getElementById("toggleScanWire").addEventListener("click", function () {
+        wf = !wf;
+        if (dent3d) dent3d.setWireframe(wf);
+      });
+      var boxes = document.querySelectorAll(".proc-item input");
+      boxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          var sum = 0;
+          boxes.forEach(function (x) {
+            x.closest(".proc-item").classList.toggle("is-checked", x.checked);
+            if (x.checked) sum += parseInt(x.getAttribute("data-price"), 10);
+          });
+          document.getElementById("totalCost").textContent = sum.toLocaleString("ru-RU") + " ₽";
+          document.getElementById("installment").textContent = "От " + Math.round(sum / 12).toLocaleString("ru-RU") + " ₽ / мес. в рассрочку 0%";
+        });
+      });
+      document.getElementById("medForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("medDone").textContent = "✓ Запись подтверждена!";
+      });
+    })();
+  </script>
+</body>
+</html>

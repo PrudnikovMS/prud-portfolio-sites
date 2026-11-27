@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA BOTANICA — 3D Флаконы и органический уход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #faf5ef; --card: #f2eae0; --sage: #5f7161; --rose: #c98a7c; --ink: #272d28; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(39,45,40,0.12); }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 600; letter-spacing: 0.05em; }
+    .bag-btn { background: var(--sage); color: #fff; border: none; padding: 11px 20px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; padding: 42px 0; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(38px, 5vw, 62px); line-height: 1; margin: 0 0 14px; }
+    h1 em { color: var(--rose); font-style: italic; }
+    .quiz-box { background: #fff; border-radius: 24px; padding: 24px; border: 1px solid rgba(39,45,40,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+    .quiz-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .q-pill { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(39,45,40,0.2); background: transparent; cursor: pointer; font-size: 13.5px; }
+    .q-pill.is-active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 110px; }
+    .p-card { background: var(--card); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .p-card .photo-frame { height: 210px; margin-bottom: 14px; }
+    .add-btn { width: 100%; padding: 11px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; cursor: pointer; font-weight: 600; }
+    .add-btn:hover { background: var(--ink); color: #fff; }
+    .drawer { position: fixed; top: 0; right: -380px; width: 360px; max-width: 100vw; height: 100vh; z-index: 950; background: #fff; box-shadow: -20px 0 60px rgba(0,0,0,0.15); padding: 26px; display: flex; flex-direction: column; transition: right 0.3s ease; }
+    .drawer.is-open { right: 0; }
+    @media (max-width: 860px) { .hero, .shop-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-site-slug="07-aura-beauty">
+  <div class="wrap">
+    <header>
+      <div class="brand">AURA BOTANICA</div>
+      <div style="font-size:13px;color:var(--sage);">3D Обзор флакона 360° · Grasse & Алтай</div>
+      <button type="button" class="bag-btn" id="openBag">Корзина (<span id="bagCount">0</span>)</button>
+    </header>
+
+    <section class="hero reveal">
+      <div>
+        <h1>Уход как <em>тихий ритуал</em></h1>
+        <p style="color:#5a625b;line-height:1.65;margin:0 0 22px;">Холодный отжим растительных масел, церамиды и ферменты. Покрутите 3D-флакон справа и выберите формулу в каталоге, чтобы увидеть смену эссенции.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="bottleBtns">
+          <button type="button" class="q-pill is-active" data-hex="#c98a7c">Rose Serum</button>
+          <button type="button" class="q-pill" data-hex="#d99b52">Buckthorn Elixir</button>
+          <button type="button" class="q-pill" data-hex="#5f7161">Sage Essence</button>
+        </div>
+      </div>
+      <div id="aura3d" class="stage-3d" style="background:radial-gradient(circle at 50% 45%, #fff, #ebe1d4);border-color:rgba(39,45,40,0.14);"></div>
+    </section>
+
+    <section class="quiz-box reveal">
+      <div>
+        <strong style="font-size:16px;">Подбор ритуала по типу кожи:</strong>
+        <div style="font-size:13px;color:var(--sage);margin-top:4px;">Нажмите фильтр — подбор перестроит витрину</div>
+      </div>
+      <div class="quiz-pills">
+        <button type="button" class="q-pill is-active" data-skin="all">Все формулы</button>
+        <button type="button" class="q-pill" data-skin="dry">Сухая и чувствительная</button>
+        <button type="button" class="q-pill" data-skin="glow">Тусклая / Сияние</button>
+        <button type="button" class="q-pill" data-skin="balance">Комбинированная</button>
+      </div>
+    </section>
+
+    <section class="shop-grid" id="shopGrid"></section>
+  </div>
+
+  <aside class="drawer" id="bagDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:14px;">
+      <strong style="font-family:'Cormorant Garamond',serif;font-size:24px;">Ваш ритуал</strong>
+      <button type="button" id="closeBag" style="border:none;background:none;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div id="bagItems" style="flex:1;overflow:auto;padding:16px 0;"></div>
+    <div style="border-top:1px solid #eee;padding-top:14px;">
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;"><span>Итого:</span><span id="bagTotal">0 ₽</span></div>
+      <button type="button" id="checkoutBtn" class="bag-btn" style="width:100%;">Оформить заказ</button>
+      <div id="bagDone" style="margin-top:10px;font-size:13px;color:var(--sage);"></div>
+    </div>
+  </aside>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var bottle3d = window.PRUD3D && window.PRUD3D.cosmeticsBottle(document.getElementById("aura3d"));
+      var PRODUCTS = [
+        { id: 1, name: "Velvet Rose Serum", skin: "dry", vol: "30 мл", price: 3800, color: "#c98a7c", photo: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80", desc: "Сыворотка со скваланом и маслом дамасской розы." },
+        { id: 2, name: "Wild Sea Buckthorn Elixir", skin: "glow", vol: "50 мл", price: 4200, color: "#d99b52", photo: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80", desc: "Витамин C + алтайская облепиха для сияния кожи." },
+        { id: 3, name: "Sage Balance Essence", skin: "balance", vol: "100 мл", price: 2950, color: "#5f7161", photo: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80", desc: "Успокаивающий тонер с шалфеем и ниацинамидом." }
+      ];
+      var bag = [];
+      var activeSkin = "all";
+
+      document.querySelectorAll("#bottleBtns .q-pill").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#bottleBtns .q-pill").forEach(function (x) { x.classList.remove("is-active"); });
+          b.classList.add("is-active");
+          if (bottle3d) bottle3d.setProduct(b.getAttribute("data-hex"));
+        });
+      });
+
+      function renderProducts() {
+        var list = PRODUCTS.filter(function (p) { return activeSkin === "all" || p.skin === activeSkin; });
+        document.getElementById("shopGrid").innerHTML = list.map(function (p) {
+          return '<div class="p-card"><div class="photo-frame"><img src="' + p.photo + '" alt="' + p.name + '"></div>' +
+            '<div><div style="font-size:12px;color:var(--sage);">' + p.vol + '</div><h3 style="font-family:\'Cormorant Garamond\',serif;font-size:24px;margin:4px 0;">' + p.name + '</h3><p style="font-size:13.5px;color:#5a625b;margin:0 0 14px;">' + p.desc + '</p></div>' +
+            '<div><div style="font-weight:700;margin-bottom:10px;">' + p.price.toLocaleString("ru-RU") + ' ₽</div><button type="button" class="add-btn" data-id="' + p.id + '">В корзину + 3D</button></div></div>';
+        }).join("");
+      }
+
+      function renderBag() {
+        document.getElementById("bagCount").textContent = bag.reduce(function (s, i) { return s + i.qty; }, 0);
+        var sum = bag.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        document.getElementById("bagTotal").textContent = sum.toLocaleString("ru-RU") + " ₽";
+        document.getElementById("bagItems").innerHTML = bag.length ? bag.map(function (i) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f2f2f2;"><div><strong>' + i.name + '</strong><div style="font-size:12px;color:#666;">' + i.qty + ' × ' + i.price.toLocaleString("ru-RU") + ' ₽</div></div><button type="button" data-rm="' + i.id + '" style="border:none;background:#f4ece4;padding:4px 9px;border-radius:6px;cursor:pointer;">−</button></div>';
+        }).join("") : '<div style="color:#888;font-size:14px;">Корзина пока пуста</div>';
+      }
+
+      document.querySelectorAll(".quiz-pills .q-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".quiz-pills .q-pill").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          activeSkin = btn.getAttribute("data-skin");
+          renderProducts();
+        });
+      });
+
+      document.getElementById("shopGrid").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-id]");
+        if (!btn) return;
+        var id = parseInt(btn.getAttribute("data-id"), 10);
+        var prod = PRODUCTS.find(function (p) { return p.id === id; });
+        if (bottle3d) bottle3d.setProduct(prod.color);
+        var ex = bag.find(function (i) { return i.id === id; });
+        if (ex) ex.qty++; else bag.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+        renderBag();
+        document.getElementById("bagDrawer").classList.add("is-open");
+      });
+
+      document.getElementById("bagItems").addEventListener("click", function (e) {
+        var rm = e.target.closest("[data-rm]");
+        if (!rm) return;
+        var id = parseInt(rm.getAttribute("data-rm"), 10);
+        var idx = bag.findIndex(function (i) { return i.id === id; });
+        if (idx > -1) { if (bag[idx].qty > 1) bag[idx].qty--; else bag.splice(idx, 1); renderBag(); }
+      });
+
+      document.getElementById("openBag").addEventListener("click", function () { document.getElementById("bagDrawer").classList.add("is-open"); });
+      document.getElementById("closeBag").addEventListener("click", function () { document.getElementById("bagDrawer").classList.remove("is-open"); });
+      document.getElementById("checkoutBtn").addEventListener("click", function () {
+        if (bag.length) document.getElementById("bagDone").textContent = "✓ Заказ оформлен! Трек-номер отправлен в SMS.";
+      });
+      renderProducts();
+      renderBag();
+    })();
+  </script>
+</body>
+</html>

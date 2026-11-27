@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA ACADEMY — 3D Стек профессий в IT и AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #fcfcff; --violet: #4f46e5; --coral: #ff6b6b; --ink: #1e1b4b; --muted: #64748b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .brand { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 21px; color: var(--violet); }
+    .btn-v { background: var(--violet); color: #fff; border: none; padding: 12px 22px; border-radius: 14px; font-weight: 700; cursor: pointer; }
+    .hero { background: linear-gradient(135deg, #eef2ff 0%, #fff1f2 100%); border-radius: 30px; padding: 38px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; margin-bottom: 36px; }
+    h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.06; margin: 0 0 14px; }
+    .track-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .t-btn { padding: 10px 18px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-weight: 600; cursor: pointer; }
+    .t-btn.is-active { background: var(--violet); color: #fff; border-color: var(--violet); }
+    .curriculum { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .acc-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+    .acc-head { width: 100%; text-align: left; padding: 15px 18px; border: none; background: #fff; font-weight: 700; font-size: 14.5px; cursor: pointer; display: flex; justify-content: space-between; }
+    .acc-body { padding: 0 18px 14px; color: var(--muted); font-size: 13.5px; display: none; }
+    .acc-item.is-open .acc-body { display: block; }
+    .salary-card { background: var(--ink); color: #fff; border-radius: 22px; padding: 26px; }
+    .bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin: 8px 0 14px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--coral), #818cf8); transition: width 0.45s ease; }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
+    .photos .photo-frame { height: 220px; }
+    @media (max-width: 860px) { .hero, .curriculum, .photos { grid-template-columns: 1fr; } .hero { padding: 24px; } }
+  </style>
+</head>
+<body data-site-slug="10-nova-edu">
+  <div class="wrap">
+    <header>
+      <div class="brand">NOVA ACADEMY</div>
+      <div style="font-size:13.5px;color:var(--muted);">Трудоустройство 92% · 3D Карта навыков</div>
+      <a href="#tracks" class="btn-v" style="text-decoration:none;">Программа</a>
+    </header>
+
+    <section class="hero reveal">
+      <div>
+        <h1>Освойте IT-профессию на реальных проектах</h1>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 20px;">Ревью кода от сеньоров, командная работа и AI-инструменты с первого модуля. Покрутите 3D-орбиту модулей справа.</p>
+        <button type="button" class="btn-v" id="demoLessonBtn">Получить первый урок бесплатно</button>
+        <div id="lessonMsg" style="margin-top:10px;color:var(--violet);font-weight:600;font-size:13.5px;"></div>
+      </div>
+      <div id="nova3d" class="stage-3d" style="background:radial-gradient(circle at 50% 45%, #fff, #e0e7ff);border-color:#c7d2fe;"></div>
+    </section>
+
+    <section id="tracks">
+      <div class="track-tabs">
+        <button type="button" class="t-btn is-active" data-track="ai">AI-Разработка</button>
+        <button type="button" class="t-btn" data-track="ui">UI/UX & Product Design</button>
+        <button type="button" class="t-btn" data-track="front">Frontend Pro (Next.js)</button>
+      </div>
+      <div class="curriculum">
+        <div id="accWrap"></div>
+        <div class="salary-card reveal">
+          <div style="font-size:12px;color:#a5b4fc;font-weight:700;">ДОХОД ВЫПУСКНИКОВ</div>
+          <h3 id="trackTitle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;margin:8px 0 16px;">AI-Разработка</h3>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Junior</span><strong id="salJun">120 000 ₽</strong></div>
+          <div class="bar"><div class="bar-fill" id="barJun" style="width:45%;"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Middle</span><strong id="salMid">230 000 ₽</strong></div>
+          <div class="bar"><div class="bar-fill" id="barMid" style="width:76%;"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Senior</span><strong id="salSen">380 000 ₽+</strong></div>
+          <div class="bar"><div class="bar-fill" id="barSen" style="width:96%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="photos reveal">
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="Командный воркшоп студентов"></div>
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" alt="Код-ревью с ментором"></div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var edu3d = window.PRUD3D && window.PRUD3D.eduStack(document.getElementById("nova3d"));
+      var TRACKS = {
+        ai: { title: "AI-Разработка", jun: "120 000 ₽", mid: "230 000 ₽", sen: "380 000 ₽+", w: ["45%", "76%", "96%"], modules: [{ t: "Модуль 1 · Python, API и промпты", d: "Структурированный вывод и интеграции." }, { t: "Модуль 2 · Автономные агенты и RAG", d: "Векторный поиск и пайплайны n8n." }] },
+        ui: { title: "UI/UX & Product Design", jun: "105 000 ₽", mid: "195 000 ₽", sen: "320 000 ₽+", w: ["40%", "70%", "88%"], modules: [{ t: "Модуль 1 · Figma Pro и дизайн-системы", d: "Auto Layout, токены, UI-киты." }, { t: "Модуль 2 · UX-прототипы и 3D-веб", d: "CJM и кликабельные сценарии." }] },
+        front: { title: "Frontend Pro (Next.js)", jun: "115 000 ₽", mid: "220 000 ₽", sen: "350 000 ₽+", w: ["44%", "74%", "92%"], modules: [{ t: "Модуль 1 · TypeScript и CSS Grid", d: "Адаптивная вёрстка и WebGL." }, { t: "Модуль 2 · React 19 и Next.js", d: "SSR и оптимизация Core Web Vitals." }] }
+      };
+      var accWrap = document.getElementById("accWrap");
+      function loadTrack(key) {
+        var t = TRACKS[key];
+        document.getElementById("trackTitle").textContent = t.title;
+        document.getElementById("salJun").textContent = t.jun;
+        document.getElementById("salMid").textContent = t.mid;
+        document.getElementById("salSen").textContent = t.sen;
+        document.getElementById("barJun").style.width = t.w[0];
+        document.getElementById("barMid").style.width = t.w[1];
+        document.getElementById("barSen").style.width = t.w[2];
+        accWrap.innerHTML = t.modules.map(function (m, idx) {
+          return '<div class="acc-item' + (idx === 0 ? ' is-open' : '') + '"><button type="button" class="acc-head"><span>' + m.t + '</span><span>+</span></button><div class="acc-body">' + m.d + '</div></div>';
+        }).join("");
+      }
+      accWrap.addEventListener("click", function (e) {
+        var head = e.target.closest(".acc-head");
+        if (head) head.parentElement.classList.toggle("is-open");
+      });
+      document.querySelectorAll(".t-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".t-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          var k = btn.getAttribute("data-track");
+          loadTrack(k);
+          if (edu3d) edu3d.setTrack(k);
+        });
+      });
+      document.getElementById("demoLessonBtn").addEventListener("click", function () {
+        document.getElementById("lessonMsg").textContent = "✓ Доступ к первому уроку открыт!";
+      });
+      loadTrack("ai");
+    })();
+  </script>
+</body>
+</html>

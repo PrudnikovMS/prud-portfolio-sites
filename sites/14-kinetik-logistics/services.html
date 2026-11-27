@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги и тарифы — KINETIK LOGISTICS (Стр. 2/5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <link rel="stylesheet" href="./kinetik.css?v=3">
+</head>
+<body data-site-slug="14-kinetik-logistics">
+  <header class="k-header">
+    <div class="wrap k-header-in">
+      <a href="./index.html" class="k-brand"><span class="k-logo-box">K</span> KINETIK LOGISTICS</a>
+      <nav class="k-nav" aria-label="Разделы портала">
+        <a href="./index.html">Главная</a>
+        <a href="./services.html" class="is-current">Услуги и тарифы</a>
+        <a href="./tracking.html">Трекинг грузов</a>
+        <a href="./about.html">О компании</a>
+        <a href="./contacts.html">Контакты</a>
+      </nav>
+      <a href="./contacts.html" class="k-cta">Запросить КП</a>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:34px;">
+    <div class="k-kicker">● СТРАНИЦА 2 ИЗ 5 · ТАРИФНАЯ СЕТКА И КАЛЬКУЛЯТОР</div>
+    <h1 style="margin:0 0 24px;font-size:clamp(28px,4vw,42px);">Услуги и расчёт стоимости перевозки</h1>
+
+    <div class="k-grid-3">
+      <div class="k-card"><h3>Автоперевозки (FTL/LTL)</h3><p style="color:var(--muted);font-size:14px;">Еврофуры 20т и сборные грузы по всей РФ и СНГ. Температурный режим.</p><strong>от 68 ₽ / км</strong></div>
+      <div class="k-card"><h3>Авиафрахт Экспресс</h3><p style="color:var(--muted);font-size:14px;">Срочная доставка ценных и скоропортящихся партий за 24–36 часов.</p><strong>от 290 ₽ / кг</strong></div>
+      <div class="k-card"><h3>Контейнеры Ж/Д и Море</h3><p style="color:var(--muted);font-size:14px;">Импорт из Китая и Турции под ключ с таможенной очисткой.</p><strong>от 145 000 ₽ / 40HQ</strong></div>
+    </div>
+
+    <section class="k-card" style="background:var(--navy);color:#fff;">
+      <div class="k-kicker">ОНЛАЙН-КАЛЬКУЛЯТОР</div>
+      <h2 style="margin:4px 0 18px;">Рассчитайте ориентировочный бюджет рейса</h2>
+      <div class="k-grid-3">
+        <div>
+          <label style="font-size:13px;color:#cbd5e1;">Вид транспорта</label>
+          <select id="modeSel" style="width:100%;padding:12px;border-radius:10px;margin-top:6px;">
+            <option value="85">Автомагистраль (85 ₽/км)</option>
+            <option value="180">Экспресс-рефрижератор (180 ₽/км)</option>
+            <option value="320">Авиадоставка (320 ₽/км экв.)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:13px;color:#cbd5e1;">Расстояние: <strong id="distVal" style="color:#fb923c;">1 200 км</strong></label>
+          <input type="range" id="distRange" min="200" max="6000" step="100" value="1200" style="width:100%;margin-top:14px;accent-color:#f97316;">
+        </div>
+        <div>
+          <label style="font-size:13px;color:#cbd5e1;">Вес груза: <strong id="wtVal" style="color:#fb923c;">5 т</strong></label>
+          <input type="range" id="wtRange" min="1" max="20" step="1" value="5" style="width:100%;margin-top:14px;accent-color:#f97316;">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(255,255,255,0.14);padding-top:18px;">
+        <div>
+          <div style="font-size:13px;color:#94a3b8;">Предварительная стоимость с НДС 20%:</div>
+          <div id="freightTotal" style="font-size:34px;font-weight:800;color:#fb923c;">118 000 ₽</div>
+        </div>
+        <a href="./contacts.html" class="k-cta">Оформить заявку по расчёту →</a>
+      </div>
+    </section>
+
+    <footer class="k-footer">
+      <div>© 2026 KINETIK LOGISTICS · Многостраничный кейс PRUD Studio</div>
+      <div>Страница 2 из 5 · Услуги и тарифы</div>
+    </footer>
+  </main>
+
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      function calc() {
+        var rate = parseInt(document.getElementById("modeSel").value, 10);
+        var dist = parseInt(document.getElementById("distRange").value, 10);
+        var wt = parseInt(document.getElementById("wtRange").value, 10);
+        document.getElementById("distVal").textContent = dist.toLocaleString("ru-RU") + " км";
+        document.getElementById("wtVal").textContent = wt + " т";
+        var total = Math.round(rate * dist * (0.85 + wt * 0.06));
+        document.getElementById("freightTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
+      }
+      document.getElementById("modeSel").addEventListener("change", calc);
+      document.getElementById("distRange").addEventListener("input", calc);
+      document.getElementById("wtRange").addEventListener("input", calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

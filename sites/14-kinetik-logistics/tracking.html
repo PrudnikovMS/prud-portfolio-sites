@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трекинг грузов — KINETIK LOGISTICS (Стр. 3/5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <link rel="stylesheet" href="./kinetik.css?v=3">
+</head>
+<body data-site-slug="14-kinetik-logistics">
+  <header class="k-header">
+    <div class="wrap k-header-in">
+      <a href="./index.html" class="k-brand"><span class="k-logo-box">K</span> KINETIK LOGISTICS</a>
+      <nav class="k-nav" aria-label="Разделы портала">
+        <a href="./index.html">Главная</a>
+        <a href="./services.html">Услуги и тарифы</a>
+        <a href="./tracking.html" class="is-current">Трекинг грузов</a>
+        <a href="./about.html">О компании</a>
+        <a href="./contacts.html">Контакты</a>
+      </nav>
+      <a href="./contacts.html" class="k-cta">Запросить КП</a>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:34px;">
+    <div class="k-kicker">● СТРАНИЦА 3 ИЗ 5 · 3D КОНТЕЙНЕР 40HQ И GPS-ТЕЛЕМЕТРИЯ</div>
+    <h1 style="margin:0 0 18px;font-size:clamp(28px,4vw,42px);">Отслеживание груза в реальном времени</h1>
+
+    <div class="k-card" style="margin-bottom:22px;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="trackInput" value="KN-2026-8841" style="flex:1;min-width:220px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;">
+        <button type="button" id="trackBtn" class="k-cta">Проверить статус</button>
+        <button type="button" class="k-btn-dark sample-code" data-code="KN-2026-8841" style="background:#f1f5f9;color:var(--navy);">KN-2026-8841</button>
+        <button type="button" class="k-btn-dark sample-code" data-code="KN-2026-4102" style="background:#f1f5f9;color:var(--navy);">KN-2026-4102</button>
+      </div>
+    </div>
+
+    <div class="k-grid-2">
+      <div id="trackOut" class="k-card"></div>
+      <div id="container3d" class="stage-3d" style="background:radial-gradient(circle at 50% 45%, #1e293b, #0f172a);"></div>
+    </div>
+
+    <footer class="k-footer">
+      <div>© 2026 KINETIK LOGISTICS · Многостраничный кейс PRUD Studio</div>
+      <div>Страница 3 из 5 · Трекинг грузов</div>
+    </footer>
+  </main>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      if (window.PRUD3D) window.PRUD3D.cargoContainer(document.getElementById("container3d"));
+      var DB = {
+        "KN-2026-8841": {
+          route: "Москва (РЦ Южный) → Екатеринбург",
+          status: "В пути · Опережение графика на 2 часа",
+          eta: "Завтра, 11:30",
+          steps: ["✓ 26.11 09:10 — Груз принят и опломбирован (Москва)", "✓ 26.11 18:40 — Пройден транзитный хаб Казань", "● 27.11 11:50 — Движение по М-12 (+4°C)", "○ Ожидание — Выгрузка в Екатеринбурге"]
+        },
+        "KN-2026-4102": {
+          route: "Шанхай → Владивосток → Новосибирск",
+          status: "Таможенная очистка завершена",
+          eta: "Через 3 дня",
+          steps: ["✓ 18.11 — Погрузка 40HQ в порту Шанхай", "✓ 24.11 — Выпуск ДТ во Владивостоке", "● 27.11 — Перегрузка на ж/д платформу Транссиба", "○ Ожидание — Выдача в Новосибирске"]
+        }
+      };
+      function show(code) {
+        var key = (code || "").trim().toUpperCase();
+        var item = DB[key] || DB["KN-2026-8841"];
+        document.getElementById("trackOut").innerHTML =
+          '<div class="k-kicker">НАКЛАДНАЯ ' + key + '</div><h2 style="margin:4px 0 6px;">' + item.route + '</h2>' +
+          '<div style="color:var(--orange);font-weight:700;margin-bottom:14px;">' + item.status + ' · ETA: ' + item.eta + '</div>' +
+          item.steps.map(function (s) { return '<div style="padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:14px;">' + s + '</div>'; }).join("");
+      }
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("code")) document.getElementById("trackInput").value = params.get("code");
+      document.getElementById("trackBtn").addEventListener("click", function () { show(document.getElementById("trackInput").value); });
+      document.querySelectorAll(".sample-code").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("trackInput").value = b.getAttribute("data-code");
+          show(b.getAttribute("data-code"));
+        });
+      });
+      show(document.getElementById("trackInput").value);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULSE BANK — 3D Металлическая карта и необанк</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #080a0f; --card: #11151f; --border: rgba(255,255,255,0.09); --lime: #a3e635; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .logo { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .logo-badge { width: 12px; height: 12px; border-radius: 3px; background: var(--lime); box-shadow: 0 0 16px var(--lime); }
+    .btn-lime { background: var(--lime); color: #081207; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 36px 0; align-items: center; }
+    h1 { font-family: "Unbounded", sans-serif; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; margin: 0 0 16px; }
+    .skin-pills { display: flex; gap: 8px; margin-top: 14px; }
+    .skin-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #fff; font-size: 12.5px; cursor: pointer; }
+    .skin-btn.is-active { background: var(--lime); color: #000; border-color: var(--lime); font-weight: 700; }
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 16px 0 110px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+    .box-wide { grid-column: span 2; }
+    .kpi { font-family: "Unbounded", sans-serif; font-size: 32px; color: var(--lime); margin: 10px 0 4px; }
+    @media (max-width: 880px) { .hero, .bento { grid-template-columns: 1fr; } .box-wide { grid-column: auto; } }
+  </style>
+</head>
+<body data-site-slug="04-pulse-fintech">
+  <div class="wrap">
+    <header>
+      <div class="logo"><span class="logo-badge"></span> PULSE BANK</div>
+      <div style="color:var(--muted);font-size:13px;">3D Металлическая карта 360° · 18% на остаток</div>
+      <button type="button" class="btn-lime" id="openAcc">Открыть счёт</button>
+    </header>
+
+    <section class="hero">
+      <div class="reveal">
+        <h1>Необанк со скоростью <span style="color:var(--lime);">реал-тайм</span></h1>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 14px;">Покрутите металлическую 3D-карту на 360° — с обратной стороны видна магнитная полоса и гравировка. Меняйте скин сплава:</p>
+        <div class="skin-pills">
+          <button type="button" class="skin-btn is-active" data-skin="obsidian">Obsidian</button>
+          <button type="button" class="skin-btn" data-skin="emerald">Emerald</button>
+          <button type="button" class="skin-btn" data-skin="titanium">Titanium</button>
+        </div>
+        <div id="accStatus" style="margin-top:14px;color:var(--lime);font-size:13.5px;font-weight:600;"></div>
+      </div>
+      <div id="pulse3d" class="stage-3d"></div>
+    </section>
+
+    <section class="bento">
+      <div class="box box-wide reveal">
+        <div style="font-size:12px;color:var(--lime);font-weight:700;">КАЛЬКУЛЯТОР ДОХОДНОСТИ БИЗНЕСА</div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-size:21px;margin:8px 0 4px;">Сколько заработают свободные остатки?</h2>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:14px;">
+          <span>Средний остаток:</span><strong id="balLabel" style="color:var(--lime);">3 000 000 ₽</strong>
+        </div>
+        <input type="range" id="balRange" min="500000" max="25000000" step="250000" value="3000000" style="width:100%;accent-color:var(--lime);margin:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div><div style="font-size:12px;color:var(--muted);">Доход за год (18% годовых)</div><div class="kpi" id="yieldOut">+540 000 ₽</div></div>
+          <button type="button" class="btn-lime" id="calcApply">Зафиксировать 18%</button>
+        </div>
+      </div>
+
+      <div class="photo-frame reveal reveal-delay-1" style="min-height:220px;border:1px solid var(--border);">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1400&q=80" alt="Бесконтактная оплата и бизнес-аналитика">
+      </div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var card3d = window.PRUD3D && window.PRUD3D.metalCard(document.getElementById("pulse3d"));
+      document.querySelectorAll(".skin-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".skin-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          if (card3d) card3d.setTheme(btn.getAttribute("data-skin"));
+        });
+      });
+
+      var range = document.getElementById("balRange");
+      range.addEventListener("input", function () {
+        var val = parseInt(range.value, 10);
+        document.getElementById("balLabel").textContent = val.toLocaleString("ru-RU") + " ₽";
+        document.getElementById("yieldOut").textContent = "+" + Math.round(val * 0.18).toLocaleString("ru-RU") + " ₽";
+      });
+
+      function ok() { document.getElementById("accStatus").textContent = "✓ Заявка на счёт со ставкой 18% оформлена!"; }
+      document.getElementById("openAcc").addEventListener("click", ok);
+      document.getElementById("calcApply").addEventListener("click", ok);
+    })();
+  </script>
+</body>
+</html>

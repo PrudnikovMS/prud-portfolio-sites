@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX CLUB — 3D Биохакинг и фитнес-клуб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #0d0d0d; --acid: #e2ff00; --text: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; }
+    .marquee { background: var(--acid); color: #0d0d0d; overflow: hidden; white-space: nowrap; padding: 10px 0; font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 13px; }
+    .marquee-track { display: inline-block; animation: prudMarquee 18s linear infinite; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 2px solid #262626; }
+    .brand { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 22px; }
+    .btn-acid { background: var(--acid); color: #000; border: 2px solid var(--acid); padding: 12px 22px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer; text-transform: uppercase; }
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; padding: 42px 0; border-bottom: 2px solid #262626; align-items: center; }
+    h1 { font-family: "Unbounded", sans-serif; font-size: clamp(32px, 5vw, 60px); line-height: 0.98; margin: 0 0 16px; text-transform: uppercase; }
+    .brutal-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; padding: 30px 0; }
+    .brutal-box { border: 2px solid #2b2b2b; padding: 24px; background: #141414; }
+    .sched-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .s-tab { border: 2px solid #333; background: transparent; color: #fff; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .s-tab.is-active { background: var(--acid); color: #000; border-color: var(--acid); }
+    .class-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #262626; align-items: center; }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
+    .photos .photo-frame { height: 220px; border-radius: 0; border: 2px solid #262626; }
+    @media (max-width: 860px) { .hero, .brutal-grid, .photos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-site-slug="08-apex-fitness">
+  <div class="marquee"><div class="marquee-track">APEX BIOHACKING CLUB · HIIT · КРИОСАУНА −140°C · СИЛОВОЙ ПЕРФОРМАНС · БОКС · VO2 MAX ·&nbsp; APEX BIOHACKING CLUB · HIIT · КРИОСАУНА −140°C · СИЛОВОЙ ПЕРФОРМАНС · БОКС · VO2 MAX ·&nbsp;</div></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">APEX<span style="color:var(--acid);">.</span>CLUB</div>
+      <div style="font-size:13px;color:#999;">Москва-Сити · 06:00 – 00:00</div>
+      <a href="#join" class="btn-acid" style="text-decoration:none;">Гостевой визит</a>
+    </header>
+
+    <section class="hero">
+      <div class="reveal">
+        <h1>Твоя пиковая форма <span style="color:var(--acid);">без оправданий</span></h1>
+        <p style="color:#b3b3b3;font-size:16.5px;margin:0;">Закрытый клуб с тренировками по телеметрии, криокамерой и оборудованием Eleiko. Покрутите 3D-снаряд с кольцами пульса справа.</p>
+      </div>
+      <div id="apex3d" class="stage-3d" style="border-radius:0;border:2px solid #2b2b2b;"></div>
+    </section>
+
+    <section class="brutal-grid">
+      <div class="brutal-box reveal">
+        <h2 style="font-family:'Unbounded',sans-serif;margin:0 0 14px;">Расписание на сегодня</h2>
+        <div class="sched-tabs">
+          <button type="button" class="s-tab is-active" data-type="all">Все</button>
+          <button type="button" class="s-tab" data-type="hiit">HIIT</button>
+          <button type="button" class="s-tab" data-type="strength">Силовые</button>
+          <button type="button" class="s-tab" data-type="recovery">Recovery</button>
+        </div>
+        <div>
+          <div class="class-row" data-type="hiit"><div><strong>08:30 · METCON BURN</strong><div style="font-size:13px;color:#888;">Тренер Макс · 45 мин</div></div><span style="color:var(--acid);font-weight:700;">4 места</span></div>
+          <div class="class-row" data-type="strength"><div><strong>12:00 · POWER BARBELL</strong><div style="font-size:13px;color:#888;">Тренер Денис · Eleiko</div></div><span style="color:var(--acid);font-weight:700;">6 мест</span></div>
+          <div class="class-row" data-type="recovery"><div><strong>19:00 · КРИО + ГИПЕРБАРИКА</strong><div style="font-size:13px;color:#888;">Восстановление ЦНС</div></div><span style="color:var(--acid);font-weight:700;">2 места</span></div>
+        </div>
+      </div>
+
+      <div class="brutal-box reveal reveal-delay-1" id="join" style="border-color:var(--acid);">
+        <div style="color:var(--acid);font-weight:700;font-size:12px;">КОНФИГУРАТОР КАРТЫ</div>
+        <h2 style="font-family:'Unbounded',sans-serif;margin:8px 0 16px;">Подбери членство</h2>
+        <select id="planSelect" style="width:100%;padding:12px;background:#0d0d0d;color:#fff;border:2px solid #333;margin-bottom:14px;">
+          <option value="14900">APEX BASE — 14 900 ₽ / мес</option>
+          <option value="24900">APEX PRO — 24 900 ₽ / мес (+ Крио)</option>
+          <option value="42000">APEX BLACK — 42 000 ₽ / мес (Личный коуч)</option>
+        </select>
+        <div id="planTotal" style="font-family:'Unbounded',sans-serif;font-size:28px;color:var(--acid);margin-bottom:16px;">14 900 ₽ / мес</div>
+        <button type="button" class="btn-acid" id="bookPass" style="width:100%;">Забронировать 1 бесплатный день</button>
+        <div id="passMsg" style="margin-top:10px;font-size:13.5px;color:var(--acid);"></div>
+      </div>
+    </section>
+
+    <section class="photos reveal">
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80" alt="Тренажёрный зал APEX CLUB"></div>
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80" alt="Силовая тренировка"></div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      if (window.PRUD3D) window.PRUD3D.gymWeight(document.getElementById("apex3d"));
+      document.querySelectorAll(".s-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".s-tab").forEach(function (t) { t.classList.remove("is-active"); });
+          tab.classList.add("is-active");
+          var type = tab.getAttribute("data-type");
+          document.querySelectorAll(".class-row").forEach(function (r) {
+            r.style.display = (type === "all" || r.getAttribute("data-type") === type) ? "flex" : "none";
+          });
+        });
+      });
+      document.getElementById("planSelect").addEventListener("change", function (e) {
+        document.getElementById("planTotal").textContent = parseInt(e.target.value, 10).toLocaleString("ru-RU") + " ₽ / мес";
+      });
+      document.getElementById("bookPass").addEventListener("click", function () {
+        document.getElementById("passMsg").textContent = "✓ Гостевой пропуск активирован!";
+      });
+    })();
+  </script>
+</body>
+</html>

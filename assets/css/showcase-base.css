@@ -1,0 +1,275 @@
+/* PRUD Studio — Shared Showcase Base Utilities & Floating Portfolio Dock */
+:root {
+  --prud-dock-bg: rgba(11, 13, 20, 0.84);
+  --prud-dock-border: rgba(255, 255, 255, 0.14);
+  --prud-dock-text: #f3f4f8;
+  --prud-dock-muted: #9ca3af;
+  --prud-dock-accent: #7c5cff;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Grid Blowout Protection for Responsive & 3D Containers */
+.hero > *,
+.config > *,
+.split > *,
+.tryon-sec > *,
+.bento > *,
+.exp-grid > *,
+.grid-2 > *,
+.k-grid-2 > *,
+.k-grid-3 > *,
+.brutal-grid > *,
+.curriculum > *,
+.calc-panel > *,
+.stage-box {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* Shared Motion Keyframes */
+@keyframes prudFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes prudPulseGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes prudShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes prudMarquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.anim-float {
+  animation: prudFloat 5.5s ease-in-out infinite;
+}
+
+/* Shared 3D WebGL Interactive Stage & Stock Photo Framing */
+.stage-3d {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 390px;
+  border-radius: 20px;
+  overflow: hidden;
+  contain: layout size paint;
+  cursor: grab;
+  touch-action: none;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.28));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stage-3d:active {
+  cursor: grabbing;
+}
+
+.stage-3d canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.stage-3d__hud {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.05);
+}
+
+/* Floating Portfolio Navigation Dock */
+.prud-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--prud-dock-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--prud-dock-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--prud-dock-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  max-width: calc(100vw - 24px);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prud-dock.is-collapsed {
+  padding: 6px 10px;
+  gap: 6px;
+}
+
+.prud-dock.is-collapsed .prud-dock__center,
+.prud-dock.is-collapsed .prud-dock__nav-btn {
+  display: none;
+}
+
+.prud-dock__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--prud-dock-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.prud-dock__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.prud-dock__btn--home {
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.32), rgba(56, 189, 248, 0.22));
+  border-color: rgba(124, 92, 255, 0.45);
+}
+
+.prud-dock__btn--toggle {
+  padding: 7px 10px;
+  color: var(--prud-dock-muted);
+}
+
+.prud-dock__center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  min-width: 0;
+}
+
+.prud-dock__num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a5b4fc;
+  background: rgba(124, 92, 255, 0.18);
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
+.prud-dock__title {
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.prud-dock__style {
+  font-size: 11px;
+  color: var(--prud-dock-muted);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  padding-left: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .prud-dock__style,
+  .prud-dock__title {
+    display: none;
+  }
+  .prud-dock {
+    bottom: 12px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .prud-dock__btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .anim-float {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

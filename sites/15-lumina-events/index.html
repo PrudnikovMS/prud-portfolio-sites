@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINA FEST 2026 — 3D Сцена, лазеры и лайнап</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <style>
+    :root { --bg: #070312; --purple: #a855f7; --cyan: #22d3ee; --pink: #ec4899; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #f5f3ff; font-family: "Inter", sans-serif; }
+    .glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(600px circle at 20% 20%, rgba(168,85,247,0.28), transparent 60%), radial-gradient(600px circle at 85% 30%, rgba(34,211,238,0.22), transparent 60%); }
+    .wrap { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .brand { font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 20px; background: linear-gradient(90deg, var(--cyan), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .btn-neon { background: linear-gradient(90deg, var(--purple), var(--pink)); color: #fff; border: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 36px 0; align-items: center; }
+    h1 { font-family: "Unbounded", sans-serif; font-size: clamp(32px, 4.8vw, 58px); line-height: 0.98; margin: 0 0 16px; }
+    .countdown { display: inline-flex; gap: 16px; padding: 12px 20px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
+    .cd-item strong { font-family: "Unbounded", sans-serif; font-size: 22px; display: block; color: var(--cyan); }
+    .cd-item span { font-size: 10px; color: #cbd5e1; }
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-bottom: 32px; }
+    .card { background: rgba(18, 10, 38, 0.8); border: 1px solid rgba(168,85,247,0.28); border-radius: 22px; padding: 24px; }
+    .stage-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .st-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #fff; cursor: pointer; font-size: 13px; }
+    .st-btn.is-active { background: var(--cyan); color: #070312; border-color: var(--cyan); font-weight: 700; }
+    .artist { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tier { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .tier.is-active { border-color: var(--pink); background: rgba(236,72,153,0.14); }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 110px; }
+    .photos .photo-frame { height: 220px; border: 1px solid rgba(168,85,247,0.28); }
+    @media (max-width: 860px) { .hero, .split, .photos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-site-slug="15-lumina-events">
+  <div class="glow"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">LUMINA 2026</div>
+      <div style="font-size:13px;color:#cbd5e1;">18–20 ИЮЛЯ · 3D Лазерное шоу</div>
+      <a href="#tickets" class="btn-neon" style="text-decoration:none;">Купить билет</a>
+    </header>
+
+    <section class="hero reveal">
+      <div>
+        <h1>3 НОЧИ СВЕТА И ЭЛЕКТРОНИКИ</h1>
+        <p style="color:#cbd5e1;margin:0 0 18px;">Переключайте сцены внизу — 3D-эквалайзер и лазерные лучи перестраиваются под атмосферу танцпола.</p>
+        <div class="countdown">
+          <div class="cd-item"><strong>42</strong><span>ДНЕЙ</span></div>
+          <div class="cd-item"><strong>14</strong><span>ЧАСОВ</span></div>
+          <div class="cd-item"><strong>38</strong><span>МИНУТ</span></div>
+          <div class="cd-item"><strong id="cdSecs">51</strong><span>СЕКУНД</span></div>
+        </div>
+      </div>
+      <div id="lumina3d" class="stage-3d"></div>
+    </section>
+
+    <section class="split">
+      <div class="card reveal">
+        <h2 style="font-family:'Unbounded',sans-serif;margin:0 0 14px;">Лайнап сцен</h2>
+        <div class="stage-tabs">
+          <button type="button" class="st-btn is-active" data-stage="main">Main Stage</button>
+          <button type="button" class="st-btn" data-stage="tech">Techno Bunker</button>
+          <button type="button" class="st-btn" data-stage="ambient">Ambient Forest</button>
+        </div>
+        <div id="lineupList"></div>
+      </div>
+
+      <div class="card reveal reveal-delay-1" id="tickets">
+        <h2 style="font-family:'Unbounded',sans-serif;margin:0 0 14px;">Выберите билет</h2>
+        <div class="tier is-active" data-price="6900"><div><strong>STANDARD PASS</strong><div style="font-size:12px;color:#cbd5e1;">3 дня и 4 сцены</div></div><strong>6 900 ₽</strong></div>
+        <div class="tier" data-price="13900"><div><strong>VIP LOUNGE</strong><div style="font-size:12px;color:#cbd5e1;">Подиум у сцены + бар</div></div><strong>13 900 ₽</strong></div>
+        <div class="tier" data-price="29000"><div><strong>BACKSTAGE + КЭМП</strong><div style="font-size:12px;color:#cbd5e1;">За кулисы и глэмпинг</div></div><strong>29 000 ₽</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0;">
+          <span>Итого (<span id="qtyVal">1</span> шт.):</span>
+          <strong id="tSum" style="font-family:'Unbounded',sans-serif;font-size:22px;color:var(--cyan);">6 900 ₽</strong>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="qtyMinus" class="st-btn">−</button>
+          <button type="button" id="qtyPlus" class="st-btn">+</button>
+          <button type="button" id="buyTicket" class="btn-neon" style="flex:1;">Оформить билет</button>
+        </div>
+        <div id="tMsg" style="margin-top:10px;font-size:13px;color:var(--cyan);"></div>
+      </div>
+    </section>
+
+    <section class="photos reveal">
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1400&q=80" alt="Главная сцена фестиваля"></div>
+      <div class="photo-frame"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80" alt="Лазерное шоу и атмосфера ночи"></div>
+    </section>
+  </div>
+
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var st3d = window.PRUD3D && window.PRUD3D.festivalStage(document.getElementById("lumina3d"));
+      var LINEUP = {
+        main: [{ n: "MIRA & KRONOS (Live AV)", t: "Пятница · 23:30" }, { n: "SOLAR PULSE ORCHESTRA", t: "Суббота · 01:00" }],
+        tech: [{ n: "MONOLITH 909", t: "Пятница · 02:00" }, { n: "VERA DARKWAVE", t: "Суббота · 03:30" }],
+        ambient: [{ n: "FOREST ECHOES", t: "Пятница · 21:00" }, { n: "NEBULA STRINGS", t: "Суббота · 05:00" }]
+      };
+      function renderLineup(st) {
+        document.getElementById("lineupList").innerHTML = LINEUP[st].map(function (a) {
+          return '<div class="artist"><strong>' + a.n + '</strong><span style="color:var(--cyan);font-size:13px;">' + a.t + '</span></div>';
+        }).join("");
+      }
+      document.querySelectorAll(".st-btn[data-stage]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".st-btn[data-stage]").forEach(function (x) { x.classList.remove("is-active"); });
+          b.classList.add("is-active");
+          var s = b.getAttribute("data-stage");
+          renderLineup(s);
+          if (st3d) st3d.setStage(s);
+        });
+      });
+      renderLineup("main");
+
+      var unitPrice = 6900, qty = 1;
+      function updateTotal() {
+        document.getElementById("qtyVal").textContent = qty;
+        document.getElementById("tSum").textContent = (unitPrice * qty).toLocaleString("ru-RU") + " ₽";
+      }
+      document.querySelectorAll(".tier").forEach(function (t) {
+        t.addEventListener("click", function () {
+          document.querySelectorAll(".tier").forEach(function (x) { x.classList.remove("is-active"); });
+          t.classList.add("is-active");
+          unitPrice = parseInt(t.getAttribute("data-price"), 10);
+          updateTotal();
+        });
+      });
+      document.getElementById("qtyMinus").addEventListener("click", function () { if (qty > 1) { qty--; updateTotal(); } });
+      document.getElementById("qtyPlus").addEventListener("click", function () { qty++; updateTotal(); });
+      document.getElementById("buyTicket").addEventListener("click", function () {
+        document.getElementById("tMsg").textContent = "✓ Билеты (" + qty + " шт.) забронированы!";
+      });
+      var sec = 51;
+      setInterval(function () {
+        sec = sec > 0 ? sec - 1 : 59;
+        document.getElementById("cdSecs").textContent = sec < 10 ? "0" + sec : sec;
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

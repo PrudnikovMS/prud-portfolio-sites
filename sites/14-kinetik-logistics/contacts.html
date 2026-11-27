@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты и филиалы — KINETIK LOGISTICS (Стр. 5/5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <link rel="stylesheet" href="./kinetik.css?v=3">
+</head>
+<body data-site-slug="14-kinetik-logistics">
+  <header class="k-header">
+    <div class="wrap k-header-in">
+      <a href="./index.html" class="k-brand"><span class="k-logo-box">K</span> KINETIK LOGISTICS</a>
+      <nav class="k-nav" aria-label="Разделы портала">
+        <a href="./index.html">Главная</a>
+        <a href="./services.html">Услуги и тарифы</a>
+        <a href="./tracking.html">Трекинг грузов</a>
+        <a href="./about.html">О компании</a>
+        <a href="./contacts.html" class="is-current">Контакты</a>
+      </nav>
+      <a href="./contacts.html" class="k-cta">Запросить КП</a>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:34px;">
+    <div class="k-kicker">● СТРАНИЦА 5 ИЗ 5 · РЕГИОНАЛЬНЫЕ ХАБЫ И ЗАЯВКА</div>
+    <h1 style="margin:0 0 22px;font-size:clamp(28px,4vw,42px);">Свяжитесь с отделом B2B-логистики</h1>
+
+    <div class="k-grid-2">
+      <div class="k-card">
+        <h3>Филиалы и логистические хабы</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
+          <button type="button" class="k-btn-dark hub-btn" data-hub="msk">Москва</button>
+          <button type="button" class="k-btn-dark hub-btn" data-hub="spb" style="background:#f1f5f9;color:var(--navy);">Санкт-Петербург</button>
+          <button type="button" class="k-btn-dark hub-btn" data-hub="vvo" style="background:#f1f5f9;color:var(--navy);">Владивосток</button>
+        </div>
+        <div id="hubInfo" style="padding:18px;border-radius:14px;background:#f8fafc;border:1px solid var(--border);"></div>
+      </div>
+
+      <div class="k-card">
+        <h3>Заявка на коммерческое предложение</h3>
+        <form id="b2bForm" style="display:grid;gap:12px;margin-top:14px;">
+          <input type="text" placeholder="Название компании / ИНН" required style="padding:12px;border-radius:10px;border:1px solid var(--border);">
+          <input type="email" placeholder="Корпоративный Email" required style="padding:12px;border-radius:10px;border:1px solid var(--border);">
+          <input type="text" placeholder="Маршрут и объём (например, 10 паллет в Казань)" required style="padding:12px;border-radius:10px;border:1px solid var(--border);">
+          <button type="submit" class="k-cta" style="padding:14px;">Отправить заявку в отдел ВЭД</button>
+          <div id="b2bDone" style="color:#059669;font-weight:600;font-size:14px;"></div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="k-footer">
+      <div>© 2026 KINETIK LOGISTICS · Многостраничный кейс PRUD Studio</div>
+      <div>Страница 5 из 5 · Контакты</div>
+    </footer>
+  </main>
+
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    (function () {
+      var HUBS = {
+        msk: "<strong>Центральный офис и РЦ «Южный»</strong><br>г. Москва, Варшавское шоссе, 132А<br>Тел: +7 (495) 000-42-10 · msk@kinetik-logistics.ru",
+        spb: "<strong>Северо-Западный терминал</strong><br>г. Санкт-Петербург, Шушары, Московское ш., 46<br>Тел: +7 (812) 000-42-15 · spb@kinetik-logistics.ru",
+        vvo: "<strong>Дальневосточный портовый хаб</strong><br>г. Владивосток, ул. Стрельникова, 9<br>Тел: +7 (423) 000-42-20 · vvo@kinetik-logistics.ru"
+      };
+      var info = document.getElementById("hubInfo");
+      info.innerHTML = HUBS.msk;
+      document.querySelectorAll(".hub-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".hub-btn").forEach(function (x) { x.style.background = "#f1f5f9"; x.style.color = "#0f172a"; });
+          b.style.background = "#0f172a"; b.style.color = "#fff";
+          info.innerHTML = HUBS[b.getAttribute("data-hub")];
+        });
+      });
+      document.getElementById("b2bForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("b2bDone").textContent = "✓ Заявка №4829 принята! Персональный менеджер свяжется в течение 15 минут.";
+      });
+    })();
+  </script>
+</body>
+</html>

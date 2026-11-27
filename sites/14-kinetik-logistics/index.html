@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETIK LOGISTICS — Главная | 3D Глобус и B2B-портал (5 стр.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=3">
+  <link rel="stylesheet" href="./kinetik.css?v=3">
+</head>
+<body data-site-slug="14-kinetik-logistics">
+  <header class="k-header">
+    <div class="wrap k-header-in">
+      <a href="./index.html" class="k-brand"><span class="k-logo-box">K</span> KINETIK LOGISTICS</a>
+      <nav class="k-nav" aria-label="Разделы портала">
+        <a href="./index.html" class="is-current">Главная</a>
+        <a href="./services.html">Услуги и тарифы</a>
+        <a href="./tracking.html">Трекинг грузов</a>
+        <a href="./about.html">О компании</a>
+        <a href="./contacts.html">Контакты</a>
+      </nav>
+      <a href="./contacts.html" class="k-cta">Запросить КП</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="k-hero k-hero--split reveal">
+      <div>
+        <div class="k-kicker">● СТРАНИЦА 1 ИЗ 5 · МУЛЬТИМОДАЛЬНАЯ B2B-ЛОГИСТИКА</div>
+        <h1>Глобальные грузоперевозки с гарантией SLA 99.4%</h1>
+        <p style="color:#cbd5e1;margin:0 0 22px;">Покрутите 3D-глобус с летящими маршрутами доставки, рассчитайте ставку на странице «Услуги» или проверьте 3D-контейнер на странице «Трекинг».</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="./services.html" class="k-cta">Калькулятор и тарифы →</a>
+          <a href="./tracking.html" class="k-btn-dark" style="background:rgba(255,255,255,0.12);">3D Трекинг груза</a>
+        </div>
+      </div>
+      <div id="globe3d" class="stage-3d" style="height:340px;"></div>
+    </section>
+
+    <section class="k-grid-2">
+      <div class="photo-frame" style="height:240px;border:1px solid var(--border);"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80" alt="Логистический распределительный центр"></div>
+      <div class="photo-frame" style="height:240px;border:1px solid var(--border);"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80" alt="Морские контейнерные перевозки"></div>
+    </section>
+
+    <section class="k-grid-2">
+      <div class="k-card reveal">
+        <div class="k-kicker">РАЗДЕЛЫ ПОРТАЛА (5 СТРАНИЦ)</div>
+        <h2 style="margin:4px 0 12px;">Навигация по многостраничному сайту</h2>
+        <div style="display:grid;gap:10px;">
+          <a href="./services.html" style="padding:12px;border-radius:10px;background:#f1f5f9;font-weight:600;">02. Услуги и калькулятор доставки →</a>
+          <a href="./tracking.html" style="padding:12px;border-radius:10px;background:#f1f5f9;font-weight:600;">03. Онлайн-трекинг + 3D-контейнер →</a>
+          <a href="./about.html" style="padding:12px;border-radius:10px;background:#f1f5f9;font-weight:600;">04. О компании, флот и кейсы →</a>
+          <a href="./contacts.html" style="padding:12px;border-radius:10px;background:#f1f5f9;font-weight:600;">05. Филиалы и форма B2B-заявки →</a>
+        </div>
+      </div>
+      <div class="k-card reveal reveal-delay-1" style="background:var(--navy);color:#fff;">
+        <div class="k-kicker">ЭКСПРЕСС-ПРОВЕРКА ТРЕКА</div>
+        <h2 style="margin:4px 0 10px;">Проверить статус груза</h2>
+        <p style="color:#94a3b8;font-size:14px;">Введите тестовый код <code style="color:#fb923c;">KN-2026-8841</code> и перейдите к детальной карте и 3D-контейнеру.</p>
+        <form action="./tracking.html" method="get" style="display:flex;gap:10px;margin-top:16px;">
+          <input name="code" value="KN-2026-8841" style="flex:1;padding:12px;border-radius:10px;border:none;">
+          <button type="submit" class="k-cta">Найти</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="k-footer">
+      <div>© 2026 KINETIK LOGISTICS · Многостраничный кейс PRUD Studio</div>
+      <div>Страница 1 из 5 · Главная</div>
+    </footer>
+  </main>
+  <script src="../../assets/vendor/three.min.js"></script>
+  <script src="../../assets/js/three-scenes.js?v=3"></script>
+  <script src="../../assets/js/showcase-base.js?v=3"></script>
+  <script>
+    if (window.PRUD3D) window.PRUD3D.cargoGlobe(document.getElementById("globe3d"));
+  </script>
+</body>
+</html>
