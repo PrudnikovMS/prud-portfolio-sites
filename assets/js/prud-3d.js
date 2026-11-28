@@ -600,24 +600,24 @@ export function mountCar3D(container, opts = {}) {
 
     curCockpit += (targetCockpit - curCockpit) * Math.min(1, dt * 4.5);
     if (glassMesh) {
-      glassMesh.position.y = glassBaseY + curCockpit * 0.36;
+      glassMesh.position.y = glassBaseY;
       glassMesh.position.z = 0;
       glassMesh.rotation.x = 0;
       if (glassMesh.material) {
         glassMesh.material.transparent = true;
-        glassMesh.material.opacity = 1 - curCockpit * 0.65;
+        glassMesh.material.opacity = 1 - curCockpit * 0.85;
       }
     }
     if (steeringWheel) {
-      steeringWheel.rotation.z = Math.sin(elapsed * 1.4) * 0.14 + curCockpit * 0.35;
+      steeringWheel.rotation.z = Math.sin(elapsed * 1.4) * 0.14 + curCockpit * 0.45;
     }
-    interiorLight.intensity = curCockpit * 4.8;
+    interiorLight.intensity = curCockpit * 6.0;
 
     if (!dragging && scrollStage === 1) {
-      // Gently orbit to showcase open glass canopy & leather cabin while keeping full car framed
-      const targetPos = new THREE.Vector3(2.8, 1.95, 3.45);
+      // Smoothly elevate view while keeping 100% of the supercar inside the frame
+      const targetPos = new THREE.Vector3(3.45, 2.05, 4.15);
       studio.camera.position.lerp(targetPos, Math.min(1, dt * 1.8));
-      studio.controls.target.lerp(new THREE.Vector3(0, 0.62, 0.05), Math.min(1, dt * 2.2));
+      studio.controls.target.lerp(new THREE.Vector3(0, 0.55, 0), Math.min(1, dt * 2.2));
     }
   });
 
