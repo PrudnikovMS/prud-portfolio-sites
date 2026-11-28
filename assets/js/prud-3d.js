@@ -600,20 +600,24 @@ export function mountCar3D(container, opts = {}) {
 
     curCockpit += (targetCockpit - curCockpit) * Math.min(1, dt * 4.5);
     if (glassMesh) {
-      glassMesh.position.y = glassBaseY + curCockpit * 0.54;
-      glassMesh.position.z = curCockpit * 0.28;
-      glassMesh.rotation.x = -curCockpit * 0.42;
+      glassMesh.position.y = glassBaseY + curCockpit * 0.36;
+      glassMesh.position.z = 0;
+      glassMesh.rotation.x = 0;
+      if (glassMesh.material) {
+        glassMesh.material.transparent = true;
+        glassMesh.material.opacity = 1 - curCockpit * 0.65;
+      }
     }
     if (steeringWheel) {
       steeringWheel.rotation.z = Math.sin(elapsed * 1.4) * 0.14 + curCockpit * 0.35;
     }
-    interiorLight.intensity = curCockpit * 4.2;
+    interiorLight.intensity = curCockpit * 4.8;
 
     if (!dragging && scrollStage === 1) {
-      // Gently orbit to showcase open glass canopy & leather cabin
-      const targetPos = new THREE.Vector3(2.3, 1.75, 2.75);
+      // Gently orbit to showcase open glass canopy & leather cabin while keeping full car framed
+      const targetPos = new THREE.Vector3(2.8, 1.95, 3.45);
       studio.camera.position.lerp(targetPos, Math.min(1, dt * 1.8));
-      studio.controls.target.lerp(new THREE.Vector3(0, 0.72, 0.1), Math.min(1, dt * 2.2));
+      studio.controls.target.lerp(new THREE.Vector3(0, 0.62, 0.05), Math.min(1, dt * 2.2));
     }
   });
 
