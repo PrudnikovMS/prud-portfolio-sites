@@ -3,108 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELVET & EMBER — Авторский ресторан и винный бар</title>
+  <title>VELVET & EMBER — Патриаршие · 3D бокал 360° и бронь стола</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root { --bg: #120e0c; --card: #1b1412; --gold: #d4af7a; --text: #f7efe6; --muted: #b5a79b; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", sans-serif; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(212,175,122,0.2); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px 86px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(212,175,122,0.2); }
     .brand { font-family: "Playfair Display", serif; font-size: 24px; color: var(--gold); letter-spacing: 0.08em; }
-    .btn-gold { background: var(--gold); color: #120e0c; border: none; padding: 12px 22px; border-radius: 4px; font-weight: 600; font-size: 13px; text-transform: uppercase; cursor: pointer; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 42px 0; align-items: center; }
-    h1 { font-family: "Playfair Display", serif; font-size: clamp(36px, 4.8vw, 60px); font-weight: 500; margin: 0 0 14px; }
+    .btn-gold { background: var(--gold); color: #120e0c; border: none; padding: 12px 22px; border-radius: 6px; font-weight: 700; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 32px 0; align-items: center; }
+    h1 { font-family: "Playfair Display", serif; font-size: clamp(34px, 4.4vw, 54px); font-weight: 500; margin: 0 0 14px; }
     h1 em { color: var(--gold); font-style: italic; }
-    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 36px; }
-    .photos .photo-frame { height: 220px; border: 1px solid rgba(212,175,122,0.2); }
-    .menu-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .glass-stage { height: 420px; background: radial-gradient(circle at 50% 45%, rgba(212,175,122,0.14), #0c0908 78%); border: 1px solid rgba(212,175,122,0.28); }
+    .menu-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 26px 0 20px; }
     .m-tab { background: transparent; border: 1px solid rgba(212,175,122,0.28); color: var(--muted); padding: 9px 20px; border-radius: 999px; cursor: pointer; font-size: 13.5px; }
-    .m-tab.is-active { background: var(--gold); color: #120e0c; border-color: var(--gold); font-weight: 600; }
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 36px; }
-    .dish { background: var(--card); border: 1px solid rgba(212,175,122,0.14); padding: 18px 20px; border-radius: 10px; display: flex; justify-content: space-between; gap: 14px; }
-    .reserve-box { margin-bottom: 110px; background: linear-gradient(135deg, #1e1513, #291418); border: 1px solid rgba(212,175,122,0.3); border-radius: 16px; padding: 30px; }
+    .m-tab.is-active { background: var(--gold); color: #120e0c; border-color: var(--gold); font-weight: 700; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 30px; }
+    .dish { background: var(--card); border: 1px solid rgba(212,175,122,0.16); padding: 18px 20px; border-radius: 12px; display: flex; justify-content: space-between; gap: 14px; }
+    .reserve-box { background: linear-gradient(135deg, #1e1513, #291418); border: 1px solid rgba(212,175,122,0.34); border-radius: 18px; padding: 28px; }
     .form-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
-    input, select { padding: 12px 14px; background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,122,0.25); color: #fff; border-radius: 6px; font-family: inherit; }
-    @media (max-width: 820px) { .hero, .photos, .menu-grid, .form-row { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    input, select { padding: 12px 14px; background: rgba(0,0,0,0.4); border: 1px solid rgba(212,175,122,0.28); color: #fff; border-radius: 6px; font-family: inherit; }
+    @media (max-width: 820px) { .hero, .menu-grid, .form-row { grid-template-columns: 1fr; } .glass-stage { height: 360px; } }
   </style>
 </head>
 <body data-site-slug="03-velvet-bistro">
   <div class="wrap">
     <header>
       <div class="brand">VELVET & EMBER</div>
-      <div style="font-size:13px;color:var(--muted);">Патриаршие пруды · 12:00 – 00:00</div>
-      <a href="#reserve" class="btn-gold" style="text-decoration:none;">Бронь стола</a>
+      <div style="font-size:12.5px;color:var(--muted);">Москва · Малая Бронная, 24 · Парковка гостям</div>
+      <a href="#reserve" class="btn-gold">Забронировать стол</a>
     </header>
 
+    <!-- AIDA: ATTENTION + INTEREST (360° PBR Crystal Wine Glass) -->
     <section class="hero">
       <div>
-        <h1>Вкус <em>живого огня</em> и редких винтажей</h1>
-        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Выдержанная говядина на берёзовых углях, авторские коктейли и более 240 позиций биодинамических вин.</p>
-        <a href="#menu" class="btn-gold" style="text-decoration:none;display:inline-block;">Смотреть меню ↓</a>
+        <div style="font-size:12px;color:var(--gold);letter-spacing:0.14em;margin-bottom:8px;">ПАТРИАРШИЕ ПРУДЫ · ЖИВЫЕ УГЛИ И КАМЕРА DRY AGED</div>
+        <h1>Вечер, который запомнится надолго: <em>живой огонь</em> и 240 винтажей</h1>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 16px;">Покрутите хрустальный бокал на 360° и выберите пейринг от шеф-сомелье — сегодня вечером осталось всего 4 свободных стола у открытого гриля.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="wineBtns">
+          <button type="button" class="m-tab is-active" data-col="#7f1d1d" data-note="Barolo 2018 · Ноты спелой вишни и трюфеля — идеально к рибаю Dry Aged">🍷 Barolo 2018</button>
+          <button type="button" class="m-tab" data-col="#eab308" data-note="Chablis Premier Cru · Минеральность и цитрус — к гребешку Хоккайдо">🥂 Chablis 1er Cru</button>
+          <button type="button" class="m-tab" data-col="#c2410c" data-note="Копчёный негрони «Эмбер» · Выдержан в обожжённой дубовой бочке">🥃 Коктейль Эмбер</button>
+        </div>
+        <div id="wineNote" style="margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(212,175,122,0.08);border:1px solid rgba(212,175,122,0.28);font-size:13.5px;color:#fde68a;">
+          Barolo 2018 · Ноты спелой вишни и трюфеля — идеально к рибаю Dry Aged
+        </div>
       </div>
-      <div class="photo-frame" data-tilt style="height:360px;border:1px solid rgba(212,175,122,0.28);">
-        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80" alt="Барная подача VELVET & EMBER">
-        <canvas id="emberFx" class="fx-canvas"></canvas>
-      </div>
-    </section>
 
-    <section class="photos">
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" alt="Стейки на открытом огне"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80" alt="Винная коллекция"></div>
+      <div class="stage-3d glass-stage" id="wineStage">
+        <canvas id="emberFx" class="fx-canvas"></canvas>
+        <div class="stage-loader"><div class="stage-loader__dot"></div><span>Загружаем 3D-бокал...</span></div>
+        <div class="stage-hud-top">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">ХРУСТАЛЬ · ЗАЛ DRY AGED</span>
+          <button type="button" class="stage-ctrl-btn" id="wScaleBtn">📏 1:1 (235 мм)</button>
+        </div>
+        <div class="scale-caliper" id="wCaliper">
+          <div class="scale-caliper__bar"><span>235 мм</span><span>720 мл бургунди</span><span>Ручная выдувка</span></div>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите бокал 360°</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="wZoomIn">+</button>
+            <button type="button" class="stage-ctrl-btn" id="wZoomOut">−</button>
+            <button type="button" class="stage-ctrl-btn" id="wReset">Сброс</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="menu">
       <div class="menu-tabs">
-        <button type="button" class="m-tab is-active" data-cat="starters">Закуски</button>
-        <button type="button" class="m-tab" data-cat="mains">На углях</button>
-        <button type="button" class="m-tab" data-cat="wine">Винная карта</button>
+        <button type="button" class="m-tab is-active" data-cat="starters">Закуски к вину</button>
+        <button type="button" class="m-tab" data-cat="mains">Стейки на берёзовых углях</button>
+        <button type="button" class="m-tab" data-cat="wine">Винная карта (по бокалам)</button>
       </div>
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
+    <!-- AIDA: DESIRE + ACTION -->
+    <div class="aida-band">
+      <div class="aida-pill"><strong>Рейтинг 4.9 на Яндекс Картах</strong><span>Более 1 400 отзывов гостей о кухне и сервисе</span></div>
+      <div class="aida-pill"><strong>Приветственный амюз-буш</strong><span>Комплимент от шефа каждому гостю при брони с сайта</span></div>
+      <div class="aida-pill"><strong>Винная комната на 10 гостей</strong><span>Закрытые деловые ужины и дни рождения со своим сомелье</span></div>
+      <div class="aida-pill"><strong>Подтверждение за 2 минуты</strong><span>Моментальный SMS-билет без предоплаты</span></div>
+    </div>
+
     <section class="reserve-box" id="reserve">
-      <h2 style="font-family:'Playfair Display',serif;margin:0 0 6px;font-size:28px;">Забронировать вечерний стол</h2>
+      <h2 style="font-family:'Playfair Display',serif;margin:0 0 6px;font-size:28px;">Забронировать стол на Патриарших</h2>
+      <p style="margin:0;color:var(--muted);font-size:13.5px;">При брони онлайн дарим бокал игристого кремана каждому гостю.</p>
       <form id="bookForm" class="form-row">
-        <input type="text" placeholder="Имя гостя" required>
-        <select id="zoneSelect"><option>Зал у открытой кухни</option><option>Бархатная ложа</option><option>Винная комната</option></select>
-        <select id="guestsSelect"><option>2 гостя</option><option>4 гостя</option><option>6 гостей</option></select>
+        <input type="text" placeholder="Ваше имя" required>
+        <select id="zoneSelect"><option>Зал у открытого гриля</option><option>Бархатная ложа у окна</option><option>Приватная винная комната</option></select>
+        <select id="guestsSelect"><option>2 гостя · 19:30</option><option>4 гостя · 20:00</option><option>6 гостей · 21:00</option></select>
         <button type="submit" class="btn-gold">Подтвердить бронь</button>
       </form>
-      <div id="bookResult" style="margin-top:12px;color:var(--gold);font-size:14px;"></div>
+      <div id="bookResult" style="margin-top:12px;color:#4ade80;font-size:14px;font-weight:600;"></div>
     </section>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      if (window.PRUDFX) window.PRUDFX.start(document.getElementById("emberFx"), "embers", "#d4af7a");
-      var MENU = {
-        starters: [{ n: "Тартар из оленины с трюфелем", d: "Бриошь на закваске, брусника, пармезан", p: "1 450 ₽" }, { n: "Гребешок Хоккайдо", d: "Икра щуки, крем из цветной капусты", p: "1 690 ₽" }],
-        mains: [{ n: "Рибай Dry Aged 45 дней", d: "На берёзовых углях, соус кампот", p: "4 900 ₽" }, { n: "Утиная грудка с инжиром", d: "Пюре из сельдерея, вишнёвый демиглас", p: "1 980 ₽" }],
-        wine: [{ n: "Barolo Serralunga d'Alba 2018", d: "Пьемонт, Италия · Ноты вишни и кожи", p: "2 200 ₽ / бокал" }, { n: "Chablis Premier Cru", d: "Бургундия, Франция · Минеральность, цитрус", p: "1 950 ₽ / бокал" }]
-      };
-      function renderMenu(cat) {
-        document.getElementById("menuGrid").innerHTML = MENU[cat].map(function (i) {
-          return '<div class="dish"><div><h3 style="font-family:\'Playfair Display\',serif;margin:0 0 4px;">' + i.n + '</h3><p style="margin:0;font-size:13px;color:var(--muted);">' + i.d + '</p></div><div style="color:var(--gold);font-weight:600;white-space:nowrap;">' + i.p + '</div></div>';
-        }).join("");
-      }
-      document.querySelectorAll("#menu .m-tab").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          document.querySelectorAll("#menu .m-tab").forEach(function (t) { t.classList.remove("is-active"); });
-          tab.classList.add("is-active");
-          renderMenu(tab.getAttribute("data-cat"));
-        });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountWineGlass3D } from "../../assets/js/prud-3d.js?v=7";
+
+    if (window.PRUDFX) window.PRUDFX.start(document.getElementById("emberFx"), "embers", "#d4af7a");
+    const wineApi = mountWineGlass3D(document.getElementById("wineStage"), "#7f1d1d");
+
+    document.querySelectorAll("#wineBtns .m-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#wineBtns .m-tab").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        document.getElementById("wineNote").textContent = b.getAttribute("data-note");
+        if (wineApi) wineApi.setWine(b.getAttribute("data-col"));
       });
-      renderMenu("starters");
-      document.getElementById("bookForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        document.getElementById("bookResult").textContent = "✓ Стол забронирован: " + document.getElementById("zoneSelect").value + ", " + document.getElementById("guestsSelect").value;
+    });
+
+    document.getElementById("wScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("wCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("wZoomIn").addEventListener("click", () => wineApi && wineApi.zoomIn());
+    document.getElementById("wZoomOut").addEventListener("click", () => wineApi && wineApi.zoomOut());
+    document.getElementById("wReset").addEventListener("click", () => wineApi && wineApi.resetView());
+
+    const MENU = {
+      starters: [{ n: "Тартар из воронежской вырезки", d: "Чёрный трюфель, бриошь, выдержанный пармезан", p: "1 450 ₽" }, { n: "Мурманский гребешок на углях", d: "Крем из цветной капусты, икра щуки", p: "1 690 ₽" }],
+      mains: [{ n: "Рибай Dry Aged 45 дней", d: "Мраморная выдержка на берёзовых углях, соус кампот", p: "4 900 ₽" }, { n: "Утиная грудка с инжиром", d: "Пюре из сельдерея, вишнёвый демиглас", p: "1 980 ₽" }],
+      wine: [{ n: "Barolo Serralunga d'Alba 2018", d: "Пьемонт · Ноты вишни, кожи и специй (Coravin)", p: "2 200 ₽ / бокал" }, { n: "Chablis Premier Cru", d: "Бургундия · Хрустящая минеральность (Coravin)", p: "1 950 ₽ / бокал" }]
+    };
+    function renderMenu(cat) {
+      document.getElementById("menuGrid").innerHTML = MENU[cat].map((i) => (
+        '<div class="dish"><div><h3 style="font-family:\'Playfair Display\',serif;margin:0 0 4px;">' + i.n + '</h3><p style="margin:0;font-size:13px;color:var(--muted);">' + i.d + '</p></div><div style="color:var(--gold);font-weight:700;white-space:nowrap;">' + i.p + '</div></div>'
+      )).join("");
+    }
+    document.querySelectorAll("#menu .m-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#menu .m-tab").forEach((t) => t.classList.remove("is-active"));
+        tab.classList.add("is-active");
+        renderMenu(tab.getAttribute("data-cat"));
       });
-    })();
+    });
+    renderMenu("starters");
+    document.getElementById("bookForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("bookResult").textContent = "✓ Стол забронирован (" + document.getElementById("zoneSelect").value + ", " + document.getElementById("guestsSelect").value + ") + комплимент креман!";
+    });
   </script>
 </body>
 </html>

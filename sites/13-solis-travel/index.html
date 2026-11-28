@@ -3,31 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOLIS EXPEDITIONS — Авторские экспедиции по России</title>
+  <title>SOLIS EXPEDITIONS — 3D Глобус перелётов · Камчатка, Алтай, Байкал</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
-    :root { --bg: #0b161e; --card: rgba(20, 38, 52, 0.72); --amber: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
+    :root { --bg: #0b161e; --card: rgba(20, 38, 52, 0.78); --amber: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "Manrope", sans-serif; }
     .sky { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(700px circle at 80% 10%, rgba(245,158,11,0.16), transparent 60%); }
-    .wrap { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; }
-    .btn-amber { background: var(--amber); color: #1a1203; border: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .hero { padding: 40px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
-    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(36px, 5vw, 60px); line-height: 0.98; margin: 0 0 14px; }
-    .dest-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
-    .d-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); color: #fff; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px 86px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 700; letter-spacing: 0.08em; }
+    .btn-amber { background: var(--amber); color: #1a1203; border: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .hero { padding: 32px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(34px, 4.6vw, 56px); line-height: 0.98; margin: 0 0 12px; }
+    .dest-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .d-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #fff; cursor: pointer; font-weight: 600; font-size: 13px; }
     .d-btn.is-active { background: var(--amber); color: #1a1203; border-color: var(--amber); }
-    .exp-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-bottom: 32px; }
-    .glass { background: var(--card); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 26px; }
+    .globe-stage { height: 420px; background: radial-gradient(circle at 50% 45%, rgba(245,158,11,0.14), #071018 78%); border: 1px solid rgba(255,255,255,0.14); }
+    .exp-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; margin-bottom: 24px; }
+    .glass { background: var(--card); border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 26px; }
     .day-row { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14.5px; }
-    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 110px; }
-    .photos .photo-frame { height: 200px; border: 1px solid rgba(255,255,255,0.12); }
-    @media (max-width: 860px) { .hero, .exp-grid, .photos { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    input, select { width: 100%; padding: 12px; border-radius: 10px; background: #0b161e; color: #fff; border: 1px solid rgba(255,255,255,0.2); font-family: inherit; }
+    @media (max-width: 860px) { .hero, .exp-grid { grid-template-columns: 1fr; } .globe-stage { height: 350px; } }
   </style>
 </head>
 <body data-site-slug="13-solis-travel">
@@ -35,23 +43,37 @@
   <div class="wrap">
     <header>
       <div class="brand">SOLIS</div>
-      <div style="font-size:13px;color:var(--muted);">Глэмпинг и экспедиции · Группы до 8 чел.</div>
-      <a href="#calc" class="btn-amber" style="text-decoration:none;">Рассчитать тур</a>
+      <div style="font-size:12.5px;color:var(--muted);">Камерные группы до 8 чел · Все перелёты и гиды под ключ</div>
+      <a href="#calc" class="btn-amber">Забронировать место</a>
     </header>
 
+    <!-- AIDA: ATTENTION + INTEREST (Interactive 3D Earth Globe with Flight Arcs) -->
     <section class="hero">
       <div>
-        <div style="color:var(--amber);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px;">Камчатка · Алтай · Байкал</div>
-        <h1>Места, где время останавливается</h1>
-        <p style="color:var(--muted);margin:0;">Переключайте регион — меняются маршрут по дням, фотография и стоимость экспедиции.</p>
+        <div style="color:var(--amber);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;margin-bottom:8px;">КАМЧАТКА · АЛТАЙ · БАЙКАЛ · БЕЗ ПАКЕТНОГО ШУМА</div>
+        <h1>7 дней перезагрузки в местах, куда не доезжают туристы</h1>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 12px;">Выберите направление — 3D-глобус повернётся к региону России с маршрутом из Москвы, а программа и смета пересчитаются мгновенно.</p>
         <div class="dest-tabs">
-          <button type="button" class="d-btn is-active" data-dest="kamchatka">Камчатка</button>
-          <button type="button" class="d-btn" data-dest="altai">Алтай</button>
-          <button type="button" class="d-btn" data-dest="baikal">Байкал</button>
+          <button type="button" class="d-btn is-active" data-dest="kamchatka">🌋 Камчатка (Ми-8)</button>
+          <button type="button" class="d-btn" data-dest="altai">🏔️ Алтай (Премиум-лодж)</button>
+          <button type="button" class="d-btn" data-dest="baikal">❄️ Байкал (Хивус)</button>
         </div>
+        <div style="font-size:13px;color:#fde68a;font-weight:600;">🔥 Осталось 3 места на ближайший вылет · Оплата частями или от юрлица</div>
       </div>
-      <div class="photo-frame" data-tilt style="height:350px;border:1px solid rgba(255,255,255,0.14);">
-        <img id="solisHeroImg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" alt="Экспедиция SOLIS">
+
+      <div class="stage-3d globe-stage" id="globeStage">
+        <div class="stage-loader"><div class="stage-loader__dot"></div><span>Загружаем 3D-глобус маршрутов...</span></div>
+        <div class="stage-hud-top">
+          <span class="stage-ctrl-btn" style="pointer-events:none;" id="routeHud">МОСКВА → КАМЧАТКА · 6 780 КМ</span>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите глобус 360°</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="gZoomIn">+</button>
+            <button type="button" class="stage-ctrl-btn" id="gZoomOut">−</button>
+            <button type="button" class="stage-ctrl-btn" id="gReset">Сброс</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -62,60 +84,71 @@
       </div>
 
       <div class="glass" id="calc">
-        <div style="color:var(--amber);font-size:12px;font-weight:700;">КАЛЬКУЛЯТОР ЭКСПЕДИЦИИ</div>
-        <label style="display:block;font-size:13.5px;margin:14px 0 8px;">Участников: <strong id="gVal" style="color:var(--amber);">2</strong></label>
-        <input type="range" id="gRange" min="1" max="8" value="2" style="width:100%;accent-color:var(--amber);margin-bottom:14px;">
-        <select id="tierSel" style="width:100%;padding:12px;border-radius:10px;background:#0b161e;color:#fff;border:1px solid rgba(255,255,255,0.2);margin-bottom:14px;">
-          <option value="1">Эко-глэмпинг Comfort</option>
-          <option value="1.35">Private Lodge + вертолёт</option>
+        <div style="color:var(--amber);font-size:12px;font-weight:700;">РАСЧЁТ И БРОНЬ ЭКСПЕДИЦИИ</div>
+        <label style="display:block;font-size:13.5px;margin:12px 0 6px;">Участников: <strong id="gVal" style="color:var(--amber);">2</strong></label>
+        <input type="range" id="gRange" min="1" max="8" value="2" style="width:100%;accent-color:var(--amber);margin-bottom:12px;padding:0;">
+        <select id="tierSel" style="margin-bottom:12px;">
+          <option value="1">Эко-глэмпинг Comfort (всё включено на месте)</option>
+          <option value="1.35">Private Lodge + вертолётная прогулка</option>
         </select>
-        <div id="tripPrice" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--amber);margin-bottom:14px;">370 000 ₽</div>
-        <button type="button" id="bookTrip" class="btn-amber" style="width:100%;">Забронировать места</button>
-        <div id="tripMsg" style="margin-top:10px;font-size:13px;color:#fde68a;"></div>
+        <div id="tripPrice" style="font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--amber);margin-bottom:12px;">370 000 ₽</div>
+        <form id="tripForm" style="display:grid;gap:8px;">
+          <input type="tel" placeholder="+7 (999) 000-00-00" required>
+          <button type="submit" class="btn-amber" style="width:100%;">Забронировать места · Предоплата 20%</button>
+          <div id="tripMsg" style="font-size:13px;color:#4ade80;font-weight:600;"></div>
+        </form>
       </div>
     </section>
 
-    <section class="photos">
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" alt="Горные хребты и перевалы"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Долина и зеркальное озеро"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80" alt="Треккинг по маршруту"></div>
-    </section>
+    <div class="aida-band">
+      <div class="aida-pill"><strong>Всё включено на маршруте</strong><span>Трансферы на внедорожниках, шеф-повар, баня и входные билеты</span></div>
+      <div class="aida-pill"><strong>Регистрация в МЧС</strong><span>Спутниковая связь Garmin InReach и опытные гиды-альпинисты</span></div>
+      <div class="aida-pill"><strong>Перенос дат без штрафа</strong><span>Гибкие условия, если поменяются рабочие планы</span></div>
+      <div class="aida-pill"><strong>Счёт на ООО или физлицо</strong><span>Закрывающие документы или оплата картой РФ</span></div>
+    </div>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      var DATA = {
-        kamchatka: { title: "Камчатка: вулканы и океан", base: 185000, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80", days: ["День 1–2 · Халактырский пляж на Тихом океане", "День 3–4 · Кратер Мутновского вулкана и термы", "День 5–7 · Долина гейзеров на Ми-8"] },
-        altai: { title: "Алтай: перевал Кату-Ярык", base: 145000, img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80", days: ["День 1–2 · Чуйский тракт и слияние Чуи", "День 3–4 · Гейзерное озеро и ледники Актру", "День 5–6 · Купольный SPA-лагерь в тайге"] },
-        baikal: { title: "Байкал: прозрачный лёд Ольхона", base: 129000, img: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80", days: ["День 1–2 · Экспедиция на хивусе по гротам", "День 3–4 · Ужин на льду от шефа и баня", "День 5 · Мыс Хобой на закате"] }
-      };
-      var current = "kamchatka";
-      function render() {
-        var d = DATA[current];
-        document.getElementById("destTitle").textContent = d.title;
-        document.getElementById("solisHeroImg").src = d.img;
-        document.getElementById("itinerary").innerHTML = d.days.map(function (t) { return '<div class="day-row">' + t + '</div>'; }).join("");
-        var g = parseInt(document.getElementById("gRange").value, 10);
-        var m = parseFloat(document.getElementById("tierSel").value);
-        document.getElementById("gVal").textContent = g;
-        document.getElementById("tripPrice").textContent = Math.round(d.base * g * m).toLocaleString("ru-RU") + " ₽";
-      }
-      document.querySelectorAll(".d-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll(".d-btn").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          current = b.getAttribute("data-dest");
-          render();
-        });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountGlobe3D } from "../../assets/js/prud-3d.js?v=7";
+
+    const globeApi = mountGlobe3D(document.getElementById("globeStage"));
+
+    const DATA = {
+      kamchatka: { title: "Камчатка: вулканы и океан", hud: "МОСКВА → КАМЧАТКА · 6 780 КМ", base: 185000, days: ["День 1–2 · Чёрный песок Халактырского пляжа на Тихом океане", "День 3–4 · Восхождение на Мутновский вулкан и горячие источники", "День 5–7 · Долина гейзеров и Курильское озеро на Ми-8"] },
+      altai: { title: "Алтай: перевал Кату-Ярык и ледники", hud: "МОСКВА → АЛТАЙ · 3 620 КМ", base: 145000, days: ["День 1–2 · Чуйский тракт и слияние рек Чуя и Катунь", "День 3–4 · Гейзерное озеро и треккинг к ледникам Актру", "День 5–6 · Панорамный купольный SPA-лодж в кедровой тайге"] },
+      baikal: { title: "Байкал: прозрачный лёд Ольхона", hud: "МОСКВА → БАЙКАЛ · 4 210 КМ", base: 129000, days: ["День 1–2 · Экспедиция на судне хивус по ледяным гротам", "День 3–4 · Ужин на льду от шеф-повара и баня на берегу", "День 5 · Мыс Хобой и встреча заката среди торосов"] }
+    };
+    let current = "kamchatka";
+    function render() {
+      const d = DATA[current];
+      document.getElementById("destTitle").textContent = d.title;
+      document.getElementById("routeHud").textContent = d.hud;
+      document.getElementById("itinerary").innerHTML = d.days.map((t) => '<div class="day-row">' + t + '</div>').join("");
+      const g = parseInt(document.getElementById("gRange").value, 10);
+      const m = parseFloat(document.getElementById("tierSel").value);
+      document.getElementById("gVal").textContent = g;
+      document.getElementById("tripPrice").textContent = Math.round(d.base * g * m).toLocaleString("ru-RU") + " ₽";
+    }
+    document.querySelectorAll(".d-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".d-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        current = b.getAttribute("data-dest");
+        render();
+        if (globeApi) globeApi.focusRegion(current);
       });
-      document.getElementById("gRange").addEventListener("input", render);
-      document.getElementById("tierSel").addEventListener("change", render);
-      document.getElementById("bookTrip").addEventListener("click", function () {
-        document.getElementById("tripMsg").textContent = "✓ Места зарезервированы!";
-      });
-      render();
-    })();
+    });
+    document.getElementById("gZoomIn").addEventListener("click", () => globeApi && globeApi.zoomIn());
+    document.getElementById("gZoomOut").addEventListener("click", () => globeApi && globeApi.zoomOut());
+    document.getElementById("gReset").addEventListener("click", () => globeApi && globeApi.resetView());
+    document.getElementById("gRange").addEventListener("input", render);
+    document.getElementById("tierSel").addEventListener("change", render);
+    document.getElementById("tripForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("tripMsg").textContent = "✓ Места зарезервированы! Выслали программу и договор в WhatsApp/Telegram.";
+    });
+    render();
   </script>
 </body>
 </html>

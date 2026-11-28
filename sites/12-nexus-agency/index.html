@@ -3,86 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXUS HUD — Sci-Fi UI и цифровая студия</title>
+  <title>NEXUS HUD — 3D Sci-Fi шлем и веб-продакшн под ключ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #040407; color: #f8fafc; font-family: "JetBrains Mono", monospace; }
-    .hero-100 { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; padding: 80px 6vw 50px; overflow: hidden; }
-    .corner { position: absolute; width: 26px; height: 26px; border-color: rgba(255,255,255,0.3); border-style: solid; pointer-events: none; z-index: 6; }
-    .c-tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
-    .c-tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
-    .c-bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
-    .c-br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+    body { margin: 0; background: #040407; color: #f8fafc; font-family: "Inter", sans-serif; }
+    .hero-100 { position: relative; min-height: calc(100vh - 50px); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 36px 6vw 40px; overflow: hidden; }
     .hud-copy { position: relative; z-index: 6; }
-    h1 { font-family: "Syne", sans-serif; font-size: clamp(36px, 5.4vw, 72px); line-height: 0.94; margin: 0 0 16px; }
+    h1 { font-family: "Syne", sans-serif; font-size: clamp(32px, 4.6vw, 56px); line-height: 0.98; margin: 0 0 16px; }
     .el-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
-    .el-btn { padding: 12px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(10,12,20,0.75); color: #fff; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .el-btn { padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(10,12,20,0.8); color: #fff; font-weight: 700; cursor: pointer; font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
     .el-btn.is-active { background: #f59e0b; color: #000; border-color: #f59e0b; }
     .el-btn.is-storm.is-active { background: #38bdf8; color: #000; border-color: #38bdf8; }
-    .hud-stage { position: relative; z-index: 5; height: 470px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 28px 80px rgba(0,0,0,0.7); }
-    .hud-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .below { max-width: 1180px; margin: 0 auto; padding: 40px 24px 110px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .below .photo-frame { height: 240px; border: 1px solid rgba(255,255,255,0.12); }
-    @media (max-width: 860px) { .hero-100, .below { grid-template-columns: 1fr; } .hud-stage { height: 340px; } }
+    .helmet-stage { height: 490px; background: radial-gradient(circle at 50% 45%, rgba(245,158,11,0.16), #05060b 75%); border: 1px solid rgba(255,255,255,0.2); z-index: 5; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; }
+    .lead-box { background: #0c0e16; border: 1px solid rgba(245,158,11,0.35); border-radius: 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    input, select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.4); color: #fff; font-family: inherit; }
+    @media (max-width: 860px) { .hero-100, .lead-box { grid-template-columns: 1fr; } .helmet-stage { height: 380px; } }
   </style>
 </head>
 <body data-site-slug="12-nexus-agency">
+  <!-- AIDA: ATTENTION + INTEREST (Real 3D PBR Helmet + Dynamic Atmosphere) -->
   <section class="hero-100">
     <canvas id="nexusFx" class="fx-canvas"></canvas>
-    <div class="corner c-tl"></div><div class="corner c-tr"></div>
-    <div class="corner c-bl"></div><div class="corner c-br"></div>
 
     <div class="hud-copy">
-      <div id="hudStatus" style="font-size:12px;color:#fbbf24;margin-bottom:10px;">● MODE: STARK MOLTEN GOLD</div>
-      <h1 id="hudTitle">I AM<br>FUTURE WEB.</h1>
-      <p style="color:#94a3b8;font-size:14.5px;line-height:1.65;max-width:480px;">Флагманские сайты для технологических брендов: переключайте стихию ниже, чтобы сменить режим HUD-сцены и частиц.</p>
+      <div id="hudStatus" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#fbbf24;margin-bottom:10px;">● РЕЖИМ: РАСПЛАВЛЕННОЕ ЗОЛОТО · ПРОДАКШН РФ</div>
+      <h1 id="hudTitle">Сайты, после которых конкуренты устарели на 5 лет</h1>
+      <p style="color:#94a3b8;font-size:15px;line-height:1.65;max-width:490px;">
+        Крутите боевой 3D-шлем на 360° и переключайте стихию света. Мы внедряем такой же WebGL-уровень для заводов, IT-компаний и флагманских брендов России по договору с ООО/ИП.
+      </p>
       <div class="el-btns">
-        <button type="button" class="el-btn is-active" data-el="fire">🔥 STARK FIRE (Искры)</button>
-        <button type="button" class="el-btn is-storm" data-el="storm">⚡ STORM PLASMA (Молнии)</button>
+        <button type="button" class="el-btn is-active" data-el="fire">🔥 ОГНЕННЫЙ ПРОРЫВ</button>
+        <button type="button" class="el-btn is-storm" data-el="storm">⚡ ШТОРМОВАЯ ПЛАЗМА</button>
       </div>
-      <a href="#cases" style="color:#fff;font-size:13px;text-decoration:none;border-bottom:1px solid #fbbf24;padding-bottom:3px;">Смотреть кейсы агентства ↓</a>
+      <a href="#offer" style="display:inline-block;background:#fbbf24;color:#05060b;padding:13px 24px;border-radius:10px;font-weight:800;text-decoration:none;font-size:13.5px;">Получить 3D-прототип за 48 часов →</a>
     </div>
 
-    <div class="hud-stage" data-tilt>
-      <img id="nexusHeroImg" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80" alt="Космическая и технологичная сцена NEXUS">
+    <div class="stage-3d helmet-stage" id="helmetStage">
+      <div class="stage-loader"><div class="stage-loader__dot"></div><span>Загружаем 3D-шлем PBR...</span></div>
+      <div class="stage-hud-top">
+        <span class="stage-ctrl-btn" style="pointer-events:none;">WEBGL PBR · 360° ИНСПЕКЦИЯ</span>
+        <button type="button" class="stage-ctrl-btn" id="hScaleBtn">📏 1:1 (285 мм)</button>
+      </div>
+      <div class="scale-caliper" id="hCaliper">
+        <div class="scale-caliper__bar"><span>285 мм высота</span><span>Карбон + Титан</span><span>60 FPS</span></div>
+      </div>
+      <div class="stage-hud-bottom">
+        <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Вращайте шлем мышью</span>
+        <div class="stage-ctrl-group">
+          <button type="button" class="stage-ctrl-btn" id="hZoomIn">+</button>
+          <button type="button" class="stage-ctrl-btn" id="hZoomOut">−</button>
+          <button type="button" class="stage-ctrl-btn" id="hReset">Сброс</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="below" id="cases">
-    <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80" alt="3D Абстрактная форма и свет"></div>
-    <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" alt="Киберпанк интерфейс и WebGL"></div>
+  <!-- AIDA: DESIRE + ACTION -->
+  <section class="wrap" id="offer">
+    <div class="aida-band">
+      <div class="aida-pill"><strong>×2.3 к конверсии в лид</strong><span>Вовлечённость 3D-сцены удерживает 84% трафика из Директа</span></div>
+      <div class="aida-pill"><strong>Договор с ООО и ИП</strong><span>Закрывающие акты через Диадок / ЭДО без бумажной волокиты</span></div>
+      <div class="aida-pill"><strong>Прототип до оплаты</strong><span>Увидите готовый первый экран с вашим товаром через 48 часов</span></div>
+      <div class="aida-pill"><strong>152-ФЗ и метрика РФ</strong><span>Подключим Яндекс.Метрику, цели и защиту персональных данных</span></div>
+    </div>
+
+    <div class="lead-box">
+      <div>
+        <div style="font-size:12px;color:#fbbf24;font-weight:700;">ОЦЕНКА ЗАПУСКА ВАШЕГО ФЛАГМАНА</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:30px;margin:8px 0;">Рассчитаем смету и сроки под ваш бренд</h2>
+        <p style="color:#94a3b8;line-height:1.6;margin:0;">От промо-лендинга с 3D-товаром до корпоративного портала на 25+ страниц. Средний срок — от 5 до 14 рабочих дней.</p>
+      </div>
+      <form id="nexusForm" style="display:grid;gap:10px;">
+        <select>
+          <option>WOW-лендинг с 3D-продуктом 360° (от 140 000 ₽)</option>
+          <option>Интернет-магазин с 3D-примерочной (от 220 000 ₽)</option>
+          <option>Многостраничный B2B-портал (от 280 000 ₽)</option>
+        </select>
+        <input type="text" placeholder="Ваше имя и компания" required>
+        <input type="tel" placeholder="+7 (999) 000-00-00 или @telegram" required>
+        <button type="submit" style="background:#fbbf24;color:#05060b;border:none;padding:14px;border-radius:10px;font-weight:800;cursor:pointer;">Запросить концепт за 48 часов</button>
+        <div id="nexusDone" style="color:#4ade80;font-weight:600;font-size:13.5px;"></div>
+      </form>
+    </div>
   </section>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      var fx = window.PRUDFX && window.PRUDFX.start(document.getElementById("nexusFx"), "embers", "#fbbf24");
-      var img = document.getElementById("nexusHeroImg");
-      document.querySelectorAll(".el-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll(".el-btn").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          var el = b.getAttribute("data-el");
-          if (el === "storm") {
-            if (fx) { fx.setMode("lightning"); fx.setColor("#38bdf8"); }
-            img.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80";
-            document.getElementById("hudStatus").textContent = "● MODE: STORM PLASMA";
-            document.getElementById("hudStatus").style.color = "#38bdf8";
-            document.getElementById("hudTitle").innerHTML = "THUNDER<br>AT 60 FPS.";
-          } else {
-            if (fx) { fx.setMode("embers"); fx.setColor("#fbbf24"); }
-            img.src = "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80";
-            document.getElementById("hudStatus").textContent = "● MODE: STARK MOLTEN GOLD";
-            document.getElementById("hudStatus").style.color = "#fbbf24";
-            document.getElementById("hudTitle").innerHTML = "I AM<br>FUTURE WEB.";
-          }
-        });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountGLBShowcase } from "../../assets/js/prud-3d.js?v=7";
+
+    const fx = window.PRUDFX && window.PRUDFX.start(document.getElementById("nexusFx"), "embers", "#fbbf24");
+    const helmetApi = mountGLBShowcase(
+      document.getElementById("helmetStage"),
+      "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
+      { cameraPos: [0, 0.15, 3.3], scale: 2.2, rimColor: "#fbbf24" }
+    );
+
+    document.querySelectorAll(".el-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        const el = b.getAttribute("data-el");
+        if (el === "storm") {
+          if (fx) { fx.setMode("lightning"); fx.setColor("#38bdf8"); }
+          if (helmetApi) helmetApi.setLighting("#38bdf8", "#e0f2fe");
+          document.getElementById("hudStatus").textContent = "● РЕЖИМ: ШТОРМОВАЯ ПЛАЗМА · 60 FPS";
+          document.getElementById("hudStatus").style.color = "#38bdf8";
+          document.getElementById("helmetStage").style.background = "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.18), #05060b 75%)";
+        } else {
+          if (fx) { fx.setMode("embers"); fx.setColor("#fbbf24"); }
+          if (helmetApi) helmetApi.setLighting("#fbbf24", "#ffffff");
+          document.getElementById("hudStatus").textContent = "● РЕЖИМ: РАСПЛАВЛЕННОЕ ЗОЛОТО · ПРОДАКШН РФ";
+          document.getElementById("hudStatus").style.color = "#fbbf24";
+          document.getElementById("helmetStage").style.background = "radial-gradient(circle at 50% 45%, rgba(245,158,11,0.16), #05060b 75%)";
+        }
       });
-    })();
+    });
+
+    document.getElementById("hScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("hCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("hZoomIn").addEventListener("click", () => helmetApi && helmetApi.zoomIn());
+    document.getElementById("hZoomOut").addEventListener("click", () => helmetApi && helmetApi.zoomOut());
+    document.getElementById("hReset").addEventListener("click", () => helmetApi && helmetApi.resetView());
+    document.getElementById("nexusForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("nexusDone").textContent = "✓ Заявка принята! Первый 3D-прототип покажем в течение 48 часов.";
+    });
   </script>
 </body>
 </html>

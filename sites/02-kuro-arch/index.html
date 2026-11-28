@@ -3,57 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KURO ARCH — Архитектурное бюро</title>
+  <title>KURO ARCH — Виллы в РФ и 3D-мебель 360°</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root { --bg: #f4f1ea; --ink: #141414; --muted: #5c574f; --accent: #b85d3b; --line: rgba(20, 20, 20, 0.14); }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Manrope", sans-serif; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; }
-    .btn-editorial { padding: 10px 20px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
-    .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; padding: 44px 0; border-bottom: 1px solid var(--line); align-items: center; }
-    h1 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(38px, 5vw, 66px); line-height: 0.96; margin: 0 0 16px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px 86px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 700; letter-spacing: 0.06em; }
+    .btn-editorial { padding: 11px 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; cursor: pointer; font-weight: 600; }
+    .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; padding: 36px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    h1 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(36px, 4.8vw, 60px); line-height: 0.96; margin: 0 0 14px; }
     h1 em { font-style: italic; color: var(--accent); }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; padding: 30px 0 20px; align-items: center; justify-content: space-between; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; padding: 26px 0 18px; align-items: center; justify-content: space-between; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13px; cursor: pointer; color: var(--muted); }
     .tab-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 110px; }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
     .proj-card { border-top: 1px solid var(--line); padding-top: 14px; }
-    .proj-card .photo-frame { height: 240px; border-radius: 6px; margin-bottom: 12px; }
-    .proj-meta { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
+    .proj-card .photo-frame { height: 230px; border-radius: 6px; margin-bottom: 12px; }
+    .proj-meta { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; font-weight: 700; }
     .proj-title { font-family: "Cormorant Garamond", serif; font-size: 26px; margin: 0 0 6px; }
-    @media (max-width: 860px) { .hero, .projects { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    .chair-sec { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; padding: 34px 0; align-items: center; }
+    .chair-stage { height: 390px; background: radial-gradient(circle at 50% 45%, #ffffff, #e4ded3 78%); border: 1px solid var(--line); }
+    @media (max-width: 860px) { .hero, .projects, .chair-sec { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-site-slug="02-kuro-arch">
   <div class="wrap">
     <header>
       <div class="brand">KURO ARCH</div>
-      <div style="font-size:13px;color:var(--muted);">Архитектурное бюро полного цикла</div>
-      <a href="#works" class="btn-editorial">Проекты</a>
+      <div style="font-size:12.5px;color:var(--muted);">Член СРО · Москва и Сочи · Гарантия сметы в договоре</div>
+      <a href="#chair3d" class="btn-editorial">3D Мебель + Смета</a>
     </header>
 
+    <!-- AIDA: ATTENTION -->
     <section class="hero">
       <div>
-        <h1>Тишина форм, <em>свет</em> и честный бетон</h1>
-        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Проектируем частные виллы, клубные пентхаусы и камерные галереи с авторским надзором в Москве и Сочи.</p>
+        <div style="font-size:12px;letter-spacing:0.12em;color:var(--accent);font-weight:700;margin-bottom:8px;">ЧАСТНЫЕ РЕЗИДЕНЦИИ ОТ 300 ДО 1 200 М²</div>
+        <h1>Тишина форм, <em>свет</em> и смета без доплат в процессе</h1>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">Проектируем частные виллы, клубные пентхаусы и авторскую мебель с жёсткой фиксацией бюджета и сроков сдачи под ключ в Москве, Подмосковье и Сочи.</p>
+        <a href="#works" class="btn-editorial">Смотреть реализованные дома ↓</a>
       </div>
       <div class="photo-frame" data-tilt style="height:370px;border-radius:10px;">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Современная бетонная вилла">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Современная бетонная вилла KURO ARCH">
       </div>
     </section>
 
+    <!-- AIDA: INTEREST -->
     <section id="works">
       <div class="filter-bar">
-        <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);">Реализованные объекты</div>
+        <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:700;">Реализованные объекты в РФ</div>
         <div class="tabs">
-          <button type="button" class="tab-btn is-active" data-cat="all">Все</button>
+          <button type="button" class="tab-btn is-active" data-cat="all">Все объекты</button>
           <button type="button" class="tab-btn" data-cat="villa">Виллы</button>
           <button type="button" class="tab-btn" data-cat="penthouse">Пентхаусы</button>
           <button type="button" class="tab-btn" data-cat="public">Резиденции</button>
@@ -65,7 +79,7 @@
           <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Villa Monolith"></div>
           <div class="proj-meta">Вилла · Барвиха · 680 м²</div>
           <h3 class="proj-title">Villa Monolith</h3>
-          <p style="font-size:13.5px;color:var(--muted);margin:0;">Травертин, панорамное остекление и консольная терраса над лесом.</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">Травертин, панорамное остекление и консольная терраса с подогревом над лесом.</p>
         </article>
         <article class="proj-card" data-cat="penthouse">
           <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Silk & Slate Residence"></div>
@@ -77,23 +91,65 @@
           <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Sora Horizon House"></div>
           <div class="proj-meta">Резиденция · Сочи · 920 м²</div>
           <h3 class="proj-title">Sora Horizon House</h3>
-          <p style="font-size:13.5px;color:var(--muted);margin:0;">Безрамное остекление, инфинити-бассейн и террасный ландшафт.</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">Безрамное остекление, круглогодичный инфинити-бассейн и террасный ландшафт.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- 360° Designer Furniture Object from Interior + AIDA ACTION -->
+    <section class="chair-sec" id="chair3d">
+      <div class="stage-3d chair-stage" id="chairStage">
+        <div class="stage-loader"><div class="stage-loader__dot" style="border-color:rgba(20,20,20,0.2);border-top-color:#141414;"></div><span style="color:#141414;">Загружаем 3D-кресло из интерьера...</span></div>
+        <div class="stage-hud-top">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">КРЕСЛО KURO №04 · БАРХАТ + ЯСЕНЬ</span>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите кресло на 360°</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="chZoomIn">+</button>
+            <button type="button" class="stage-ctrl-btn" id="chZoomOut">−</button>
+            <button type="button" class="stage-ctrl-btn" id="chReset">Сброс</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;letter-spacing:0.12em;color:var(--accent);font-weight:700;">ПРЕДМЕТНЫЙ ДИЗАЙН + АВТОРСКИЙ НАДЗОР</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;margin:8px 0 12px;">От архитектоники фасада до каждого кресла в гостиной</h2>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 16px;">Покрутите дизайнерское бархатное кресло из наших интерьеров. Для каждого проекта делаем полную 3D-модель, рабочую документацию и поэтапный график стройки.</p>
+        <button type="button" id="kuroReqBtn" class="btn-editorial">Запросить эскиз и расчёт сметы</button>
+        <div id="kuroMsg" style="margin-top:12px;font-weight:600;color:var(--accent);font-size:14px;"></div>
       </div>
     </section>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    document.querySelectorAll(".tab-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("is-active"); });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountGLBShowcase } from "../../assets/js/prud-3d.js?v=7";
+
+    const chairApi = mountGLBShowcase(
+      document.getElementById("chairStage"),
+      "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/SheenChair/glTF-Binary/SheenChair.glb",
+      { lazy: true, cameraPos: [1.6, 1.15, 2.5], scale: 2.0, rimColor: "#b85d3b", autoRotateSpeed: 1.0 }
+    );
+
+    document.getElementById("chZoomIn").addEventListener("click", () => chairApi && chairApi.zoomIn());
+    document.getElementById("chZoomOut").addEventListener("click", () => chairApi && chairApi.zoomOut());
+    document.getElementById("chReset").addEventListener("click", () => chairApi && chairApi.resetView());
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
-        var cat = btn.getAttribute("data-cat");
-        document.querySelectorAll(".proj-card").forEach(function (card) {
+        const cat = btn.getAttribute("data-cat");
+        document.querySelectorAll(".proj-card").forEach((card) => {
           card.style.display = (cat === "all" || card.getAttribute("data-cat") === cat) ? "block" : "none";
         });
       });
+    });
+
+    document.getElementById("kuroReqBtn").addEventListener("click", () => {
+      document.getElementById("kuroMsg").textContent = "✓ Заявка принята! Главный архитектор бюро свяжется для обсуждения участка или объекта.";
     });
   </script>
 </body>

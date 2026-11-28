@@ -3,91 +3,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROAST LAB — Wake The Beans · Specialty Coffee</title>
+  <title>ROAST LAB — Сыплются зёрна арабики + 3D пачка 360°</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root { --cream: #f5efe6; --espresso: #1f140e; --caramel: #92400e; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--cream); color: var(--espresso); font-family: "Manrope", sans-serif; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(31,20,14,0.14); }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 700; letter-spacing: 0.06em; }
-    .pill-btn { background: var(--espresso); color: var(--cream); border: none; padding: 11px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .hero-100 { min-height: 84vh; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 28px 0; }
-    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 6vw, 82px); line-height: 0.92; margin: 0 0 18px; }
-    .roasts { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
-    .r-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(31,20,14,0.28); background: transparent; cursor: pointer; font-weight: 600; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(31,20,14,0.14); position: relative; z-index: 6; }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 700; letter-spacing: 0.06em; }
+    .pill-btn { background: var(--espresso); color: var(--cream); border: none; padding: 12px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; }
+    .hero-wrap { position: relative; overflow: hidden; }
+    #beansPourCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .hero-100 { position: relative; z-index: 4; min-height: calc(100vh - 110px); display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; padding: 24px 0 42px; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(38px, 5vw, 68px); line-height: 0.95; margin: 0 0 14px; }
+    .roasts { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .r-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(31,20,14,0.3); background: rgba(255,255,255,0.75); cursor: pointer; font-weight: 600; font-size: 13px; }
     .r-btn.is-active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
-    .coffee-stage { position: relative; height: 460px; border-radius: 28px; overflow: hidden; box-shadow: 0 28px 65px rgba(31,20,14,0.22); }
-    .coffee-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brew-spec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; padding: 14px; background: #fff; border-radius: 16px; border: 1px solid rgba(31,20,14,0.1); }
-    .ed-grid { display: grid; grid-template-columns: 0.3fr 1fr 1fr; gap: 24px; align-items: center; padding: 36px 0 110px; border-top: 1px solid rgba(31,20,14,0.14); }
-    .ed-num { font-family: "Cormorant Garamond", serif; font-size: 72px; color: var(--caramel); line-height: 1; }
-    .ed-grid .photo-frame { height: 240px; }
-    @media (max-width: 860px) { .hero-100, .ed-grid { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    .pack-stage { height: 470px; background: radial-gradient(circle at 50% 45%, #fff9f0, #dfd1bc 80%); border: 1px solid rgba(31,20,14,0.18); box-shadow: 0 28px 65px rgba(31,20,14,0.18); }
+    .brew-spec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; padding: 14px; background: #fff; border-radius: 16px; border: 1px solid rgba(31,20,14,0.12); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0; }
+    .cmp-card { padding: 24px; border-radius: 20px; background: #fff; border: 1px solid rgba(31,20,14,0.12); }
+    .order-banner { background: var(--espresso); color: var(--cream); border-radius: 24px; padding: 30px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; margin-bottom: 90px; }
+    select, input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(245,239,230,0.25); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; }
+    option { color: #1f140e; }
+    @media (max-width: 880px) { .hero-100, .compare-grid, .order-banner { grid-template-columns: 1fr; } .pack-stage { height: 390px; } }
   </style>
 </head>
 <body data-site-slug="10-nova-edu">
   <div class="wrap">
     <header>
       <div class="brand">ROAST LAB</div>
-      <div style="font-size:13px;color:var(--caramel);font-weight:600;">Specialty Coffee · Свежая обжарка</div>
-      <a href="#sub" class="pill-btn" style="text-decoration:none;">Подписка на зерно</a>
+      <div style="font-size:12.5px;color:var(--caramel);font-weight:700;">Ростерия в Москве · Обжарка каждый вторник и пятницу</div>
+      <a href="#sub" class="pill-btn">Набор 3 пачки · 1 490 ₽</a>
     </header>
-
-    <section class="hero-100">
-      <div>
-        <div style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--caramel);margin-bottom:10px;">Ethiopia · Colombia · Micro-lots</div>
-        <h1>WAKE THE BEANS</h1>
-        <p style="color:#5c483b;line-height:1.65;margin:0 0 14px;">Выберите способ заваривания — мы автоматически подберём помол, температуру воды и профиль обжарки под вашу чашку.</p>
-        <div class="roasts">
-          <button type="button" class="r-btn is-active" data-temp="93°C" data-ratio="1 : 2.1" data-grind="Мелкий (Эспрессо)" data-img="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80">Эспрессо</button>
-          <button type="button" class="r-btn" data-temp="95°C" data-ratio="1 : 16" data-grind="Средний (V60)" data-img="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80">Воронка V60</button>
-          <button type="button" class="r-btn" data-temp="91°C" data-ratio="1 : 14" data-grind="Средне-мелкий" data-img="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=80">Светлый фильтр</button>
-        </div>
-        <div class="brew-spec">
-          <div><div style="font-size:11px;color:#786557;">Температура</div><strong id="bTemp">93°C</strong></div>
-          <div><div style="font-size:11px;color:#786557;">Пропорция</div><strong id="bRatio">1 : 2.1</strong></div>
-          <div><div style="font-size:11px;color:#786557;">Помол</div><strong id="bGrind">Мелкий (Эспрессо)</strong></div>
-        </div>
-        <button type="button" class="pill-btn" id="buyCoffee">Заказать дегустационный сет · 1 490 ₽</button>
-        <div id="coffeeMsg" style="margin-top:10px;font-size:13.5px;color:var(--caramel);font-weight:600;"></div>
-      </div>
-
-      <div class="coffee-stage" data-tilt>
-        <img id="coffeeHeroImg" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80" alt="Пролив спешелти кофе">
-        <canvas id="steamFx" class="fx-canvas"></canvas>
-      </div>
-    </section>
-
-    <section class="ed-grid" id="sub">
-      <div class="ed-num">02</div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80" alt="Спешелти кофе и латте-арт"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=80" alt="Свежеобжаренные зёрна арабики"></div>
-    </section>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      if (window.PRUDFX) window.PRUDFX.start(document.getElementById("steamFx"), "steam", "#ffffff");
-      document.querySelectorAll(".r-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll(".r-btn").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          document.getElementById("bTemp").textContent = b.getAttribute("data-temp");
-          document.getElementById("bRatio").textContent = b.getAttribute("data-ratio");
-          document.getElementById("bGrind").textContent = b.getAttribute("data-grind");
-          document.getElementById("coffeeHeroImg").src = b.getAttribute("data-img");
-        });
+  <!-- AIDA: ATTENTION + INTEREST (Pouring Arabica Beans Physics + 3D Craft Pack 360°) -->
+  <section class="hero-wrap">
+    <canvas id="beansPourCanvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-100">
+        <div>
+          <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:8px;">Q-SCORE 87.5+ · АРАБИКА 100%</div>
+          <h1>Кофе вчерашней обжарки: магазинный больше не захочется</h1>
+          <p style="color:#4a392d;line-height:1.6;margin:0 0 12px;">
+            Нажмите кнопку или листайте страницу — насыпаются живые зёрна арабики, а рядом крутится 3D-пачка 250 г в реальном масштабе с русским гидом по завариванию на обороте.
+          </p>
+          <div class="roasts">
+            <button type="button" class="r-btn is-active" data-lot="ethiopia" data-temp="95°C" data-ratio="1 : 16" data-grind="Средний (V60)">Эфиопия Иргачеффе</button>
+            <button type="button" class="r-btn" data-lot="colombia" data-temp="93°C" data-ratio="1 : 2.1" data-grind="Мелкий (Эспрессо)">Колумбия Уила</button>
+            <button type="button" class="r-btn" data-lot="brazil" data-temp="91°C" data-ratio="1 : 11" data-grind="В пыль (Турка)">Бразилия Можиана</button>
+          </div>
+          <div class="brew-spec">
+            <div><div style="font-size:11px;color:#786557;">Вода</div><strong id="bTemp">95°C</strong></div>
+            <div><div style="font-size:11px;color:#786557;">Пропорция</div><strong id="bRatio">1 : 16</strong></div>
+            <div><div style="font-size:11px;color:#786557;">Помол</div><strong id="bGrind">Средний (V60)</strong></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="pill-btn" id="pourMoreBtn">☕ Насыпать ещё зёрен</button>
+            <a href="#sub" style="color:var(--espresso);font-weight:700;font-size:13.5px;text-decoration:underline;">Заказать дегустационный сет →</a>
+          </div>
+        </div>
+
+        <div class="stage-3d pack-stage" id="packStage">
+          <div class="stage-loader"><div class="stage-loader__dot" style="border-color:rgba(31,20,14,0.2);border-top-color:#1f140e;"></div><span style="color:#1f140e;">Загружаем 3D-пачку 250 г...</span></div>
+          <div class="stage-hud-top">
+            <span class="stage-ctrl-btn" style="pointer-events:none;" id="lotHud">ЭФИОПИЯ · 250 Г</span>
+            <button type="button" class="stage-ctrl-btn" id="packScaleBtn">📏 1:1 (210 мм)</button>
+          </div>
+          <div class="scale-caliper" id="packCaliper">
+            <div class="scale-caliper__bar"><span>210 мм</span><span>Ширина 135 мм</span><span>250 г</span></div>
+          </div>
+          <div class="stage-hud-bottom">
+            <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите пачку на 360°</span>
+            <div class="stage-ctrl-group">
+              <button type="button" class="stage-ctrl-btn" id="packBackBtn">Рецепт на обороте</button>
+              <button type="button" class="stage-ctrl-btn" id="packZoomIn">+</button>
+              <button type="button" class="stage-ctrl-btn" id="packZoomOut">−</button>
+              <button type="button" class="stage-ctrl-btn" id="packResetBtn">Сброс</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AIDA: DESIRE + ACTION -->
+  <section class="wrap" style="padding-top:34px;">
+    <div class="compare-grid">
+      <div class="cmp-card" style="opacity:0.78;">
+        <div style="font-size:12px;color:#786557;font-weight:700;">КОФЕ ИЗ МАСС-МАРКЕТА</div>
+        <h3 style="margin:6px 0 8px;">6–11 месяцев на складе до покупки</h3>
+        <p style="font-size:14px;color:#5c483b;margin:0;">Горький пережар, скрывающий дефекты сырья, выдохшиеся масла и ноль аромата уже через неделю после открытия пачки.</p>
+      </div>
+      <div class="cmp-card" style="border:2px solid var(--espresso);">
+        <div style="font-size:12px;color:var(--caramel);font-weight:700;">ROAST LAB · СВЕЖАЯ ОБЖАРКА</div>
+        <h3 style="margin:6px 0 8px;">Отправляем через 24 часа после ростера</h3>
+        <p style="font-size:14px;color:#5c483b;margin:0;">Плотная ореховая крема, естественная сладость без сахара, клапан дегазации и бесплатный индивидуальный помол под ваш девайс.</p>
+      </div>
+    </div>
+
+    <div class="order-banner" id="sub">
+      <div>
+        <div style="font-size:12px;color:#fde68a;font-weight:700;letter-spacing:0.12em;">ХИТ ПЕРВОГО ЗАКАЗА · −25%</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:38px;margin:6px 0 10px;">Дегустационный трио-сет · 750 г за 1 490 ₽</h2>
+        <p style="color:#d6cbbd;margin:0 0 14px;font-size:14.5px;">3 пачки по 250 г (Эфиопия + Колумбия + Бразилия). Не понравится вкус — вернём деньги без споров.</p>
+        <div style="font-size:13px;color:#fde68a;">🚚 Бесплатно в ПВЗ СДЭК по всей России</div>
+      </div>
+      <form id="coffeeForm" style="display:grid;gap:10px;">
+        <select id="grindChoose">
+          <option>В зёрнах (цельное зерно)</option>
+          <option>Помол под турку / джезву</option>
+          <option>Помол под гейзерную / эспрессо</option>
+          <option>Помол под капельную / воронку V60</option>
+        </select>
+        <input type="text" placeholder="Город и имя (например, Дмитрий, Екатеринбург)" required>
+        <input type="tel" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" id="buyCoffee" class="pill-btn" style="background:#f59e0b;color:#1f140e;font-weight:700;">Заказать трио-сет · 1 490 ₽</button>
+        <div id="coffeeMsg" style="font-size:13.5px;color:#fde68a;font-weight:600;"></div>
+      </form>
+    </div>
+  </section>
+
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountCoffeePack3D, mountCoffeeBeansPour } from "../../assets/js/prud-3d.js?v=7";
+
+    const LOTS = {
+      ethiopia: { shortName: "ЭФИОПИЯ", region: "ИРГАЧЕФФЕ · МЫТАЯ", notes: "Бергамот · Жасмин · Персик", color: "#7c2d12", hud: "ЭФИОПИЯ · 250 Г" },
+      colombia: { shortName: "КОЛУМБИЯ", region: "УИЛА · СУПРЕМО", notes: "Молочный шоколад · Карамель · Слива", color: "#431407", hud: "КОЛУМБИЯ · 250 Г" },
+      brazil: { shortName: "БРАЗИЛИЯ", region: "МОЖИАНА · НАТУРАЛЬНАЯ", notes: "Фундук · Какао · Печёное яблоко", color: "#92400e", hud: "БРАЗИЛИЯ · 250 Г" }
+    };
+
+    const beansFx = mountCoffeeBeansPour(document.getElementById("beansPourCanvas"));
+    const packApi = mountCoffeePack3D(document.getElementById("packStage"), LOTS.ethiopia);
+
+    let lastPourScroll = 0;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastPourScroll) > 120) {
+        lastPourScroll = y;
+        if (beansFx) beansFx.pourBurst(18);
+      }
+    }, { passive: true });
+
+    document.getElementById("pourMoreBtn").addEventListener("click", () => {
+      if (beansFx) beansFx.pourBurst(45);
+    });
+
+    document.querySelectorAll(".r-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".r-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        document.getElementById("bTemp").textContent = b.getAttribute("data-temp");
+        document.getElementById("bRatio").textContent = b.getAttribute("data-ratio");
+        document.getElementById("bGrind").textContent = b.getAttribute("data-grind");
+        const lot = LOTS[b.getAttribute("data-lot")];
+        document.getElementById("lotHud").textContent = lot.hud;
+        if (packApi) packApi.setLot(lot);
+        if (beansFx) beansFx.pourBurst(24);
       });
-      document.getElementById("buyCoffee").addEventListener("click", function () {
-        document.getElementById("coffeeMsg").textContent = "✓ Сет свежей обжарки оформлен! Отправка завтра утром.";
-      });
-    })();
+    });
+
+    document.getElementById("packScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("packCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("packBackBtn").addEventListener("click", () => packApi && packApi.showBack());
+    document.getElementById("packZoomIn").addEventListener("click", () => packApi && packApi.zoomIn());
+    document.getElementById("packZoomOut").addEventListener("click", () => packApi && packApi.zoomOut());
+    document.getElementById("packResetBtn").addEventListener("click", () => packApi && packApi.resetView());
+
+    document.getElementById("coffeeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("coffeeMsg").textContent = "✓ Трио-сет оформлен (" + document.getElementById("grindChoose").value + ")! Обжарим завтра и вышлем СДЭК.";
+    });
   </script>
 </body>
 </html>

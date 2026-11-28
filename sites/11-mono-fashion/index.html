@@ -3,169 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MONO STUDIO — 100vh Fashion Lookbook & Studio</title>
+  <title>MONO STUDIO — Капсула на моделях + 3D очки 360°</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #fff; color: #0a0a0a; font-family: "Inter", sans-serif; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; border-bottom: 1px solid #0a0a0a; position: sticky; top: 0; background: #fff; z-index: 40; }
-    .brand { font-family: "Syne", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 0.08em; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-bottom: 1px solid #0a0a0a; position: sticky; top: 0; background: #fff; z-index: 40; }
+    .brand { font-family: "Syne", sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.08em; }
     .cart-btn { border: 1px solid #0a0a0a; background: #0a0a0a; color: #fff; padding: 9px 18px; font-size: 12.5px; font-weight: 600; text-transform: uppercase; cursor: pointer; }
-    .tryon-100 { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: calc(100vh - 64px); border-bottom: 1px solid #0a0a0a; }
-    .look-stage { padding: 28px; background: #f4f4f5; border-right: 1px solid #0a0a0a; display: grid; place-items: center; }
-    .look-frame { width: 100%; max-width: 460px; height: 520px; border: 1px solid #0a0a0a; overflow: hidden; background: #fff; }
-    .look-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 0.35s ease; }
-    .tryon-controls { padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
-    h1 { font-family: "Syne", sans-serif; font-size: clamp(28px, 3.8vw, 48px); line-height: 0.96; margin: 0 0 12px; text-transform: uppercase; }
-    .ctrl-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #52525b; margin: 14px 0 8px; font-weight: 700; }
+    .tryon-100 { display: grid; grid-template-columns: 1.02fr 0.98fr; min-height: calc(100vh - 104px); border-bottom: 1px solid #0a0a0a; }
+    .look-stage { padding: 26px; background: #f4f4f5; border-right: 1px solid #0a0a0a; display: grid; place-items: center; }
+    .look-frame { position: relative; width: 100%; max-width: 470px; height: 530px; border: 1px solid #0a0a0a; overflow: hidden; background: #fff; }
+    .look-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: filter 0.35s ease; }
+    .tryon-controls { padding: 28px 34px; display: flex; flex-direction: column; justify-content: space-between; }
+    h1 { font-family: "Syne", sans-serif; font-size: clamp(26px, 3.3vw, 42px); line-height: 1.02; margin: 0 0 10px; text-transform: uppercase; }
+    .ctrl-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #52525b; margin: 12px 0 7px; font-weight: 700; }
     .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .g-pill { padding: 9px 14px; border: 1px solid #0a0a0a; background: #fff; color: #0a0a0a; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .g-pill { padding: 8px 14px; border: 1px solid #0a0a0a; background: #fff; color: #0a0a0a; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .g-pill.is-active { background: #0a0a0a; color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid #0a0a0a; margin-bottom: 105px; }
-    .item { border-right: 1px solid #0a0a0a; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
-    .item:nth-child(2n) { border-right: none; }
-    .item .photo-frame { height: 280px; border-radius: 0; margin-bottom: 16px; border: 1px solid #e4e4e7; }
+    .sec-3d { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; padding: 38px 28px; border-bottom: 1px solid #0a0a0a; align-items: center; background: #0d0e12; color: #fff; }
+    .glasses-stage { height: 400px; background: radial-gradient(circle at 50% 45%, #232634, #090a0e 78%); border: 1px solid rgba(255,255,255,0.16); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #0a0a0a; }
+    .item { border-right: 1px solid #0a0a0a; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .item:nth-child(3n) { border-right: none; }
+    .item .photo-frame { height: 290px; border-radius: 0; margin-bottom: 14px; border: 1px solid #e4e4e7; }
+    .item .photo-frame img { object-position: top center; }
+    .proof-light { padding: 30px 28px 90px; background: #fafafa; }
     .drawer { position: fixed; top: 0; right: -380px; width: 360px; max-width: 100vw; height: 100vh; background: #fff; border-left: 1px solid #0a0a0a; z-index: 950; padding: 24px; display: flex; flex-direction: column; transition: right 0.28s ease; }
     .drawer.is-open { right: 0; }
-    @media (max-width: 860px) { .tryon-100, .grid { grid-template-columns: 1fr; } .look-stage { border-right: none; border-bottom: 1px solid #0a0a0a; } .item { border-right: none; border-bottom: 1px solid #0a0a0a; } .brand { margin-left: 0; } }
+    @media (max-width: 880px) { .tryon-100, .sec-3d, .grid { grid-template-columns: 1fr; } .look-stage { border-right: none; border-bottom: 1px solid #0a0a0a; } .item { border-right: none; border-bottom: 1px solid #0a0a0a; } }
   </style>
 </head>
 <body data-site-slug="11-mono-fashion">
   <header class="topbar">
-    <div class="brand">MONO</div>
-    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;">Capsule Drop AW26 · Editorial Studio</div>
+    <div class="brand">MONO STUDIO</div>
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">Примерка курьером по РФ · Долями 0%</div>
     <button type="button" class="cart-btn" id="openCart">Корзина (<span id="cCount">0</span>)</button>
   </header>
 
+  <!-- AIDA: ATTENTION + INTEREST (Real Models Wearing Capsule + Live Size/Tone Switch) -->
   <section class="tryon-100">
     <div class="look-stage">
       <div class="look-frame" data-tilt>
-        <img id="lookImg" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80" alt="MONO Capsule Look">
+        <img id="lookImg" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80" alt="Модель в тренче MONO STUDIO">
+        <div class="stage-3d__hud" id="lookCaption">Модель 176 см · Размер RU 44 (S/M) · 100% габардин</div>
       </div>
     </div>
     <div class="tryon-controls">
       <div>
-        <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.12em;color:#71717a;margin-bottom:6px;">Интерактивный лукбук</div>
-        <h1>Form Follows Silence</h1>
-        <p style="font-size:14px;color:#52525b;margin:0 0 12px;">Переключайте образы капсулы, выбирайте размер и тон коллекции — карточка реагирует на наклон в 3D.</p>
-        <div class="ctrl-label">1. Образ из коллекции</div>
+        <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.12em;color:#52525b;margin-bottom:6px;font-weight:700;">ОСЕННЕ-ЗИМНЯЯ КАПСУЛА · СШИТО В ПЕТЕРБУРГЕ</div>
+        <h1>Капсула, в которой выглядишь дорого за 1 минуту</h1>
+        <p style="font-size:14px;color:#52525b;line-height:1.55;margin:0 0 10px;">Все вещи показаны на реальных людях с точным ростом и посадкой. Выберите образ, российский размер RU и сравните оттенки.</p>
+        <div class="ctrl-label">1. Образ на модели</div>
         <div class="pill-row">
-          <button type="button" class="g-pill top-btn is-active" data-name="Oversize Trench 01" data-price="34900" data-img="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80">Oversize Trench</button>
-          <button type="button" class="g-pill top-btn" data-name="Heavy Box Hoodie" data-price="16500" data-img="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80">Heavy Hoodie</button>
-          <button type="button" class="g-pill top-btn" data-name="Structured Wool Coat" data-price="42000" data-img="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80">Wool Coat</button>
-          <button type="button" class="g-pill top-btn" data-name="Street Tech Capsule" data-price="28900" data-img="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80">Street Capsule</button>
+          <button type="button" class="g-pill top-btn is-active" data-name="Оверсайз-тренч «Нева»" data-price="34900" data-cap="Модель 176 см · Размер RU 44 · Водостойкий габардин" data-img="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80">Оверсайз-тренч</button>
+          <button type="button" class="g-pill top-btn" data-name="Худи Heavy Box 520 г/м²" data-price="16500" data-cap="Модель 174 см · Размер RU 44 · Органический футер" data-img="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80">Худи 520 г/м²</button>
+          <button type="button" class="g-pill top-btn" data-name="Шерстяное пальто «Эрмитаж»" data-price="42000" data-cap="Модель 178 см · Размер RU 46 · 100% итальянская шерсть" data-img="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=80">Шерстяное пальто</button>
+          <button type="button" class="g-pill top-btn" data-name="Пиджачный костюм «Деловой сет»" data-price="38900" data-cap="Модель 184 см · Размер RU 50 · Смесовая шерсть" data-img="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80">Мужской костюм</button>
         </div>
-        <div class="ctrl-label">2. Цветовой фильтр студии</div>
+        <div class="ctrl-label">2. Цветокоррекция лукбука</div>
         <div class="pill-row">
-          <button type="button" class="g-pill filter-btn is-active" data-fil="none">Original</button>
-          <button type="button" class="g-pill filter-btn" data-fil="grayscale(100%) contrast(1.12)">Monochrome B&W</button>
-          <button type="button" class="g-pill filter-btn" data-fil="sepia(25%) contrast(1.05)">Warm Stone</button>
+          <button type="button" class="g-pill filter-btn is-active" data-fil="none">Натуральный цвет</button>
+          <button type="button" class="g-pill filter-btn" data-fil="grayscale(100%) contrast(1.12)">Графитовый Ч/Б</button>
+          <button type="button" class="g-pill filter-btn" data-fil="sepia(25%) contrast(1.05)">Тёплый камень</button>
         </div>
-        <div class="ctrl-label">3. Размер</div>
+        <div class="ctrl-label">3. Российский размер (RU)</div>
         <div class="pill-row">
-          <button type="button" class="g-pill fit-btn" data-sz="S">S</button>
-          <button type="button" class="g-pill fit-btn is-active" data-sz="M">M</button>
-          <button type="button" class="g-pill fit-btn" data-sz="L">L</button>
-          <button type="button" class="g-pill fit-btn" data-sz="XL">XL</button>
+          <button type="button" class="g-pill fit-btn" data-sz="RU 42 (XS)">RU 42</button>
+          <button type="button" class="g-pill fit-btn is-active" data-sz="RU 44–46 (S/M)">RU 44–46</button>
+          <button type="button" class="g-pill fit-btn" data-sz="RU 48 (L)">RU 48</button>
+          <button type="button" class="g-pill fit-btn" data-sz="RU 50–52 (XL)">RU 50–52</button>
         </div>
       </div>
-      <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e4e4e7;display:flex;justify-content:space-between;align-items:center;gap:12px;">
-        <div><div style="font-size:12px;color:#71717a;">Выбранный айтем</div><strong id="outfitSummary">Oversize Trench 01 (M) · 34 900 ₽</strong></div>
-        <button type="button" class="cart-btn" id="addOutfitBtn">В корзину</button>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #e4e4e7;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px;color:#52525b;" id="splitLbl">Или Долями: 4 × 8 725 ₽ без %</div>
+          <strong id="outfitSummary">Оверсайз-тренч «Нева» (RU 44–46) · 34 900 ₽</strong>
+        </div>
+        <button type="button" class="cart-btn" id="addOutfitBtn">В корзину с примеркой</button>
       </div>
     </div>
   </section>
 
+  <!-- Real 360° PBR 3D Accessory from the Collection -->
+  <section class="sec-3d">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a3e635;margin-bottom:8px;">АКСЕССУАР КАПСУЛЫ В 3D · 360°</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:32px;margin:0 0 12px;">Очки MONO × титановая оправа в реальном масштабе</h2>
+      <p style="color:#cbd5e1;line-height:1.6;margin:0 0 16px;">Покрутите дизайнерские очки на 360°: поляризационные линзы UV400, титановые заушники весом 21 г. Идеально дополняют тренч или пальто.</p>
+      <button type="button" class="cart-btn" id="addGlassesBtn" style="background:#fff;color:#0a0a0a;border-color:#fff;">Добавить очки · 12 900 ₽</button>
+    </div>
+    <div class="stage-3d glasses-stage" id="glassesStage">
+      <div class="stage-loader"><div class="stage-loader__dot"></div><span>Загружаем 3D-очки...</span></div>
+      <div class="stage-hud-top">
+        <span class="stage-ctrl-btn" style="pointer-events:none;">MONO TITANIUM · UV400</span>
+        <button type="button" class="stage-ctrl-btn" id="glScaleBtn">📏 1:1 (144 мм)</button>
+      </div>
+      <div class="scale-caliper" id="glCaliper">
+        <div class="scale-caliper__bar"><span>144 мм ширина</span><span>Дужка 142 мм</span><span>21 грамм</span></div>
+      </div>
+      <div class="stage-hud-bottom">
+        <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Тяните, чтобы осмотреть очки</span>
+        <div class="stage-ctrl-group">
+          <button type="button" class="stage-ctrl-btn" id="glZoomIn">+</button>
+          <button type="button" class="stage-ctrl-btn" id="glZoomOut">−</button>
+          <button type="button" class="stage-ctrl-btn" id="glReset">Сброс</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Real-Model Capsule Grid -->
   <section class="grid" id="fashionGrid"></section>
+
+  <!-- AIDA: DESIRE -->
+  <section class="proof-light">
+    <div class="aida-band">
+      <div class="aida-pill aida-pill--light"><strong>Примерка по Москве и РФ</strong><span>Привезём 2 размера на выбор — оплата только за подошедший</span></div>
+      <div class="aida-pill aida-pill--light"><strong>Возврат за 30 дней</strong><span>Полный возврат средств на карту в день обращения</span></div>
+      <div class="aida-pill aida-pill--light"><strong>Оплата Долями / СБП</strong><span>4 платежа по 25% без переплат и кредитных договоров</span></div>
+      <div class="aida-pill aida-pill--light"><strong>Натуральные ткани</strong><span>Итальянская шерсть и плотный хлопок, которые не скатываются</span></div>
+    </div>
+  </section>
 
   <aside class="drawer" id="cartDrawer">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0a0a0a;padding-bottom:12px;">
-      <strong style="font-family:'Syne',sans-serif;">BAG</strong>
+      <strong style="font-family:'Syne',sans-serif;">КОРЗИНА MONO</strong>
       <button type="button" id="closeCart" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
     </div>
     <div id="cartList" style="flex:1;overflow:auto;padding:14px 0;"></div>
     <div style="border-top:1px solid #0a0a0a;padding-top:14px;">
-      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;"><span>ИТОГО</span><span id="cartSum">0 ₽</span></div>
-      <button type="button" id="buyBtn" class="cart-btn" style="width:100%;padding:13px;">Оформить заказ</button>
-      <div id="buyMsg" style="margin-top:10px;font-size:12.5px;"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;"><span>ИТОГО</span><span id="cartSum">0 ₽</span></div>
+      <div style="font-size:12px;color:#52525b;margin-bottom:12px;" id="cartSplit">СБП или Долями</div>
+      <button type="button" id="buyBtn" class="cart-btn" style="width:100%;padding:13px;">Оформить с примеркой</button>
+      <div id="buyMsg" style="margin-top:10px;font-size:12.5px;color:#15803d;font-weight:600;"></div>
     </div>
   </aside>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      var cur = { name: "Oversize Trench 01", price: 34900, size: "M" };
-      var lookImg = document.getElementById("lookImg");
-      function updSum() {
-        document.getElementById("outfitSummary").textContent = cur.name + " (" + cur.size + ") · " + cur.price.toLocaleString("ru-RU") + " ₽";
-      }
-      document.querySelectorAll(".top-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll(".top-btn").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          cur.name = b.getAttribute("data-name");
-          cur.price = parseInt(b.getAttribute("data-price"), 10);
-          lookImg.src = b.getAttribute("data-img");
-          updSum();
-        });
-      });
-      document.querySelectorAll(".filter-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll(".filter-btn").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          lookImg.style.filter = b.getAttribute("data-fil");
-        });
-      });
-      document.querySelectorAll(".fit-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll(".fit-btn").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          cur.size = b.getAttribute("data-sz");
-          updSum();
-        });
-      });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountGLBShowcase } from "../../assets/js/prud-3d.js?v=7";
 
-      var ITEMS = [
-        { id: 1, name: "Oversize Trench 01", price: 34900, photo: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80" },
-        { id: 2, name: "Heavy Box Hoodie", price: 16500, photo: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80" }
-      ];
-      var cart = [];
-      function renderCart() {
-        document.getElementById("cCount").textContent = cart.length;
-        var sum = cart.reduce(function (a, b) { return a + b.price; }, 0);
-        document.getElementById("cartSum").textContent = sum.toLocaleString("ru-RU") + " ₽";
-        document.getElementById("cartList").innerHTML = cart.length ? cart.map(function (c, i) {
-          return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;"><div><strong>' + c.name + '</strong><div style="font-size:12px;color:#666;">' + c.price.toLocaleString("ru-RU") + ' ₽</div></div><button type="button" data-del="' + i + '" style="border:none;background:none;cursor:pointer;">✕</button></div>';
-        }).join("") : '<div style="color:#777;font-size:13.5px;">Корзина пока пуста</div>';
-      }
-      document.getElementById("fashionGrid").innerHTML = ITEMS.map(function (it) {
-        return '<div class="item"><div class="photo-frame" data-tilt><img src="' + it.photo + '" alt="' + it.name + '"></div><div><div style="font-weight:700;font-size:19px;">' + it.name + '</div><div style="color:#52525b;margin:4px 0 12px;">' + it.price.toLocaleString("ru-RU") + ' ₽</div><button type="button" class="cart-btn add-item" data-id="' + it.id + '" style="width:100%;">В корзину</button></div></div>';
-      }).join("");
-      document.getElementById("addOutfitBtn").addEventListener("click", function () {
-        cart.push({ name: cur.name + " (" + cur.size + ")", price: cur.price });
-        renderCart();
-        document.getElementById("cartDrawer").classList.add("is-open");
+    const glassesApi = mountGLBShowcase(
+      document.getElementById("glassesStage"),
+      "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb",
+      { cameraPos: [0.6, 0.35, 2.75], scale: 2.35, rimColor: "#a3e635", autoRotateSpeed: 1.1 }
+    );
+
+    document.getElementById("glScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("glCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("glZoomIn").addEventListener("click", () => glassesApi && glassesApi.zoomIn());
+    document.getElementById("glZoomOut").addEventListener("click", () => glassesApi && glassesApi.zoomOut());
+    document.getElementById("glReset").addEventListener("click", () => glassesApi && glassesApi.resetView());
+
+    const cur = { name: "Оверсайз-тренч «Нева»", price: 34900, size: "RU 44–46 (S/M)" };
+    const lookImg = document.getElementById("lookImg");
+    function updSum() {
+      document.getElementById("outfitSummary").textContent = cur.name + " (" + cur.size + ") · " + cur.price.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("splitLbl").textContent = "Или Долями: 4 × " + Math.round(cur.price / 4).toLocaleString("ru-RU") + " ₽ без %";
+    }
+    document.querySelectorAll(".top-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".top-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        cur.name = b.getAttribute("data-name");
+        cur.price = parseInt(b.getAttribute("data-price"), 10);
+        lookImg.src = b.getAttribute("data-img");
+        document.getElementById("lookCaption").textContent = b.getAttribute("data-cap");
+        updSum();
       });
-      document.getElementById("fashionGrid").addEventListener("click", function (e) {
-        var add = e.target.closest(".add-item");
-        if (!add) return;
-        var prod = ITEMS.find(function (x) { return x.id === parseInt(add.getAttribute("data-id"), 10); });
-        cart.push({ name: prod.name, price: prod.price });
-        renderCart();
-        document.getElementById("cartDrawer").classList.add("is-open");
+    });
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        lookImg.style.filter = b.getAttribute("data-fil");
       });
-      document.getElementById("cartList").addEventListener("click", function (e) {
-        var del = e.target.closest("[data-del]");
-        if (del) { cart.splice(parseInt(del.getAttribute("data-del"), 10), 1); renderCart(); }
+    });
+    document.querySelectorAll(".fit-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".fit-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        cur.size = b.getAttribute("data-sz");
+        updSum();
       });
-      document.getElementById("openCart").addEventListener("click", function () { document.getElementById("cartDrawer").classList.add("is-open"); });
-      document.getElementById("closeCart").addEventListener("click", function () { document.getElementById("cartDrawer").classList.remove("is-open"); });
-      document.getElementById("buyBtn").addEventListener("click", function () { if (cart.length) document.getElementById("buyMsg").textContent = "✓ Заказ оформлен!"; });
-      renderCart();
-    })();
+    });
+
+    const ITEMS = [
+      { id: 1, name: "Тренч «Нева» Беж", sub: "Модель 176 см · 100% хлопок", price: 34900, photo: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80" },
+      { id: 2, name: "Пальто «Эрмитаж»", sub: "Модель 178 см · Итальянская шерсть", price: 42000, photo: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80" },
+      { id: 3, name: "Худи Heavy Box", sub: "Модель 174 см · Футер 520 г/м²", price: 16500, photo: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80" }
+    ];
+    const cart = [];
+    function renderCart() {
+      document.getElementById("cCount").textContent = cart.length;
+      const sum = cart.reduce((a, b) => a + b.price, 0);
+      document.getElementById("cartSum").textContent = sum.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("cartSplit").textContent = sum ? "Долями: 4 × " + Math.round(sum / 4).toLocaleString("ru-RU") + " ₽ · Бесплатно СДЭК" : "Добавьте вещи для примерки";
+      document.getElementById("cartList").innerHTML = cart.length ? cart.map((c, i) => (
+        '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;"><div><strong>' + c.name + '</strong><div style="font-size:12px;color:#666;">' + c.price.toLocaleString("ru-RU") + ' ₽</div></div><button type="button" data-del="' + i + '" style="border:none;background:none;cursor:pointer;">✕</button></div>'
+      )).join("") : '<div style="color:#777;font-size:13.5px;">Корзина пока пуста</div>';
+    }
+    document.getElementById("fashionGrid").innerHTML = ITEMS.map((it) => (
+      '<div class="item"><div class="photo-frame" data-tilt><img src="' + it.photo + '" alt="' + it.name + '"></div><div><div style="font-size:12px;color:#52525b;">' + it.sub + '</div><div style="font-weight:700;font-size:19px;margin-top:4px;">' + it.name + '</div><div style="color:#52525b;margin:4px 0 12px;">' + it.price.toLocaleString("ru-RU") + ' ₽</div><button type="button" class="cart-btn add-item" data-id="' + it.id + '" style="width:100%;">Добавить в корзину</button></div></div>'
+    )).join("");
+
+    document.getElementById("addOutfitBtn").addEventListener("click", () => {
+      cart.push({ name: cur.name + " (" + cur.size + ")", price: cur.price });
+      renderCart(); document.getElementById("cartDrawer").classList.add("is-open");
+    });
+    document.getElementById("addGlassesBtn").addEventListener("click", () => {
+      cart.push({ name: "Очки MONO Titanium UV400", price: 12900 });
+      renderCart(); document.getElementById("cartDrawer").classList.add("is-open");
+    });
+    document.getElementById("fashionGrid").addEventListener("click", (e) => {
+      const add = e.target.closest(".add-item");
+      if (!add) return;
+      const prod = ITEMS.find((x) => x.id === parseInt(add.getAttribute("data-id"), 10));
+      cart.push({ name: prod.name, price: prod.price });
+      renderCart(); document.getElementById("cartDrawer").classList.add("is-open");
+    });
+    document.getElementById("cartList").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-del]");
+      if (del) { cart.splice(parseInt(del.getAttribute("data-del"), 10), 1); renderCart(); }
+    });
+    document.getElementById("openCart").addEventListener("click", () => document.getElementById("cartDrawer").classList.add("is-open"));
+    document.getElementById("closeCart").addEventListener("click", () => document.getElementById("cartDrawer").classList.remove("is-open"));
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      if (cart.length) document.getElementById("buyMsg").textContent = "✓ Заказ оформлен! Курьер привезёт размеры на примерку.";
+    });
+    renderCart();
   </script>
 </body>
 </html>

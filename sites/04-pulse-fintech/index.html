@@ -3,143 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PULSE BANK — Цифровой необанк для бизнеса</title>
+  <title>PULSE BANK — 3D Металл-карта МИР 360° и 19% для ИП и ООО</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
-    :root { --bg: #080a0f; --card: #11151f; --border: rgba(255,255,255,0.09); --lime: #a3e635; --text: #f8fafc; --muted: #94a3b8; }
+    :root { --bg: #080a0f; --card: #11151f; --border: rgba(255,255,255,0.1); --lime: #a3e635; --text: #f8fafc; --muted: #94a3b8; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 86px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); }
     .logo { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 19px; display: flex; align-items: center; gap: 10px; }
     .logo-badge { width: 12px; height: 12px; border-radius: 3px; background: var(--lime); box-shadow: 0 0 16px var(--lime); }
-    .btn-lime { background: var(--lime); color: #081207; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 36px 0; align-items: center; }
-    h1 { font-family: "Unbounded", sans-serif; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; margin: 0 0 16px; }
+    .btn-lime { background: var(--lime); color: #081207; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 32px 0; align-items: center; }
+    h1 { font-family: "Unbounded", sans-serif; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.08; margin: 0 0 14px; }
     .skin-pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-    .skin-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #fff; font-size: 12.5px; cursor: pointer; }
+    .skin-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-size: 12.5px; cursor: pointer; font-weight: 600; }
     .skin-btn.is-active { background: var(--lime); color: #000; border-color: var(--lime); font-weight: 700; }
-
-    /* Realistic CSS 3D Flippable Metal Card */
-    .card-scene { perspective: 1100px; display: grid; place-items: center; }
-    .flip-card {
-      width: 100%; max-width: 410px; aspect-ratio: 1.6/1; position: relative;
-      transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
-    }
-    .flip-card.is-flipped { transform: rotateY(180deg); }
-    .card-face {
-      position: absolute; inset: 0; border-radius: 22px; padding: 26px; backface-visibility: hidden;
-      display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 28px 70px rgba(0,0,0,0.65);
-      background: linear-gradient(135deg, #1b2232, #0b0e17);
-    }
-    .card-face.theme-emerald { background: linear-gradient(135deg, #064e3b, #022c22); }
-    .card-face.theme-titanium { background: linear-gradient(135deg, #334155, #0f172a); }
-    .card-back { transform: rotateY(180deg); }
-
-    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 16px 0 110px; }
+    .card-3d-stage { height: 400px; background: radial-gradient(circle at 50% 45%, rgba(163,230,53,0.12), #090b12 78%); border: 1px solid var(--border); }
+    .bento { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
     .box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
-    .box-wide { grid-column: span 2; }
-    .kpi { font-family: "Unbounded", sans-serif; font-size: 32px; color: var(--lime); margin: 10px 0 4px; }
-    @media (max-width: 880px) { .hero, .bento { grid-template-columns: 1fr; } .box-wide { grid-column: auto; } .logo { margin-left: 0; } }
+    .kpi { font-family: "Unbounded", sans-serif; font-size: 32px; color: var(--lime); margin: 8px 0; }
+    input[type="text"], input[type="tel"] { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.35); color: #fff; font-family: inherit; }
+    @media (max-width: 880px) { .hero, .bento { grid-template-columns: 1fr; } .card-3d-stage { height: 340px; } }
   </style>
 </head>
 <body data-site-slug="04-pulse-fintech">
   <div class="wrap">
     <header>
-      <div class="logo"><span class="logo-badge"></span> PULSE BANK</div>
-      <div style="color:var(--muted);font-size:13px;">Для ИП и ООО · 18% на остаток</div>
-      <button type="button" class="btn-lime" id="openAcc">Открыть счёт</button>
+      <div class="logo"><span class="logo-badge"></span> PULSE БАНК</div>
+      <div style="color:var(--muted);font-size:12.5px;">ЦБ РФ Лицензия · Бесплатное РКО · Интеграция с 1С</div>
+      <a href="#openBox" class="btn-lime">Открыть счёт за 5 минут</a>
     </header>
 
+    <!-- AIDA: ATTENTION + INTEREST (Real 360° PBR Beveled Metal Card) -->
     <section class="hero">
       <div>
-        <h1>Необанк со скоростью <span style="color:var(--lime);">реал-тайм</span></h1>
-        <p style="color:var(--muted);line-height:1.6;margin:0 0 14px;">Нажмите на карту справа, чтобы перевернуть её на 180°, или смените металлический сплав:</p>
+        <div style="font-size:12px;color:var(--lime);font-weight:700;letter-spacing:0.1em;margin-bottom:8px;">ДЛЯ ИП И ООО В РОССИИ · 0 ₽ ОБСЛУЖИВАНИЕ</div>
+        <h1>РКО со скоростью реал-тайм и <span style="color:var(--lime);">19% на остаток</span></h1>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 14px;">Крутите корпоративную металлическую карту МИР на 360°, переворачивайте на 180° и выбирайте сплав. Бесплатная доставка карты курьером по РФ на следующий день.</p>
         <div class="skin-pills">
-          <button type="button" class="skin-btn is-active" data-skin="">Obsidian</button>
-          <button type="button" class="skin-btn" data-skin="theme-emerald">Emerald</button>
-          <button type="button" class="skin-btn" data-skin="theme-titanium">Titanium</button>
-          <button type="button" class="skin-btn" id="flipBtn">↻ Перевернуть карту</button>
+          <button type="button" class="skin-btn is-active" data-skin="obsidian">Чёрный титан</button>
+          <button type="button" class="skin-btn" data-skin="emerald">Изумрудная сталь</button>
+          <button type="button" class="skin-btn" data-skin="titanium">Матовая платина</button>
+          <button type="button" class="skin-btn" id="flipBtn">↻ Перевернуть 180°</button>
         </div>
-        <div id="accStatus" style="margin-top:14px;color:var(--lime);font-size:13.5px;font-weight:600;"></div>
       </div>
 
-      <div class="card-scene">
-        <div class="flip-card" id="flipCard" title="Нажмите, чтобы перевернуть карту">
-          <div class="card-face card-front">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-family:'Unbounded',sans-serif;">PULSE BUSINESS</strong>
-              <span style="font-size:11px;color:var(--lime);">METAL</span>
-            </div>
-            <div style="width:44px;height:32px;border-radius:6px;background:linear-gradient(135deg,#fde047,#ca8a04);"></div>
-            <div style="font-size:20px;letter-spacing:0.14em;font-weight:600;">4288 •••• •••• 9014</div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;opacity:0.8;"><span>PRUD STUDIO</span><span>11/30</span></div>
-          </div>
-          <div class="card-face card-back">
-            <div style="height:40px;background:#050608;margin:0 -26px;"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.1);padding:10px 14px;border-radius:8px;">
-              <span style="font-size:12px;color:var(--muted);">CVV CODE</span>
-              <strong style="letter-spacing:0.2em;">842</strong>
-            </div>
-            <div style="font-size:11.5px;color:var(--muted);">Круглосуточная поддержка бизнеса 24/7 · 8-800-555-35-00</div>
+      <div class="stage-3d card-3d-stage" id="cardStage">
+        <div class="stage-loader"><div class="stage-loader__dot"></div><span>Загружаем 3D-карту...</span></div>
+        <div class="stage-hud-top">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">ЦЕЛЬНЫЙ МЕТАЛЛ 18 Г · МИР</span>
+          <button type="button" class="stage-ctrl-btn" id="cScaleBtn">📏 1:1 (85.6 × 54 мм)</button>
+        </div>
+        <div class="scale-caliper" id="cCaliper">
+          <div class="scale-caliper__bar"><span>54.0 мм</span><span>Ширина 85.6 мм</span><span>18 г сталь</span></div>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите карту 360°</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="cZoomIn">+</button>
+            <button type="button" class="stage-ctrl-btn" id="cZoomOut">−</button>
+            <button type="button" class="stage-ctrl-btn" id="cReset">Сброс</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="bento">
-      <div class="box box-wide">
-        <div style="font-size:12px;color:var(--lime);font-weight:700;">КАЛЬКУЛЯТОР ДОХОДНОСТИ БИЗНЕСА</div>
-        <h2 style="font-family:'Unbounded',sans-serif;font-size:21px;margin:8px 0 4px;">Сколько заработают свободные остатки?</h2>
+    <!-- AIDA: DESIRE + ACTION -->
+    <div class="aida-band">
+      <div class="aida-pill"><strong>0 ₽ переводы юрлицам</strong><span>Без скрытых комиссий до 5 млн ₽/мес и СБП B2B 24/7</span></div>
+      <div class="aida-pill"><strong>Автоналог и 1С / ЭДО</strong><span>Автоматическая сверка с ФНС, расчёт УСН и акты в 1 клик</span></div>
+      <div class="aida-pill"><strong>До 19% на остаток</strong><span>Ежедневное начисление процента на свободные деньги компании</span></div>
+      <div class="aida-pill"><strong>Резерв счёта за 5 мин</strong><span>Реквизиты приходят сразу — принимайте оплаты уже сегодня</span></div>
+    </div>
+
+    <section class="bento" id="openBox">
+      <div class="box">
+        <div style="font-size:12px;color:var(--lime);font-weight:700;">КАЛЬКУЛЯТОР ДОХОДА КОМПАНИИ</div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-size:20px;margin:8px 0 4px;">Сколько заработают свободные остатки на счёте?</h2>
         <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:14px;">
-          <span>Средний остаток:</span><strong id="balLabel" style="color:var(--lime);">3 000 000 ₽</strong>
+          <span>Средний остаток в месяц:</span><strong id="balLabel" style="color:var(--lime);">3 000 000 ₽</strong>
         </div>
         <input type="range" id="balRange" min="500000" max="25000000" step="250000" value="3000000" style="width:100%;accent-color:var(--lime);margin:12px 0;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div><div style="font-size:12px;color:var(--muted);">Доход за год (18% годовых)</div><div class="kpi" id="yieldOut">+540 000 ₽</div></div>
-          <button type="button" class="btn-lime" id="calcApply">Зафиксировать 18%</button>
-        </div>
+        <div><div style="font-size:12px;color:var(--muted);">Дополнительный доход за год (19% годовых):</div><div class="kpi" id="yieldOut">+570 000 ₽</div></div>
       </div>
 
-      <div class="photo-frame" data-tilt style="min-height:220px;border:1px solid var(--border);">
-        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1400&q=80" alt="Бесконтактная оплата и бизнес-аналитика">
+      <div class="box">
+        <div style="font-size:12px;color:var(--lime);font-weight:700;margin-bottom:8px;">ПОДАТЬ ЗАЯВКУ НА СЧЁТ И МЕТАЛЛ-КАРТУ</div>
+        <form id="bankForm" style="display:grid;gap:10px;">
+          <input type="text" placeholder="ИНН компании или ИП" required>
+          <input type="tel" placeholder="+7 (999) 000-00-00" required>
+          <button type="submit" class="btn-lime" style="width:100%;padding:14px;">Получить реквизиты за 5 минут</button>
+          <div id="accStatus" style="color:var(--lime);font-size:13.5px;font-weight:600;"></div>
+        </form>
       </div>
     </section>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      var card = document.getElementById("flipCard");
-      card.addEventListener("click", function () { card.classList.toggle("is-flipped"); });
-      document.getElementById("flipBtn").addEventListener("click", function () { card.classList.toggle("is-flipped"); });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountCard3D } from "../../assets/js/prud-3d.js?v=7";
 
-      document.querySelectorAll(".skin-btn[data-skin]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".skin-btn[data-skin]").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          var sk = btn.getAttribute("data-skin");
-          card.querySelectorAll(".card-face").forEach(function (f) {
-            f.classList.remove("theme-emerald", "theme-titanium");
-            if (sk) f.classList.add(sk);
-          });
-        });
-      });
+    const ALLOYS = {
+      obsidian: { c1: "#1a202c", c2: "#090c14", c3: "#1e293b", accent: "#a3e635", label: "ЧЁРНЫЙ ТИТАН · МИР ПРЕМИУМ" },
+      emerald: { c1: "#064e3b", c2: "#022c22", c3: "#065f46", accent: "#34d399", label: "ИЗУМРУДНАЯ СТАЛЬ · 18 Г" },
+      titanium: { c1: "#475569", c2: "#1e293b", c3: "#334155", accent: "#38bdf8", label: "МАТОВАЯ ПЛАТИНА · МИР" }
+    };
 
-      var range = document.getElementById("balRange");
-      range.addEventListener("input", function () {
-        var val = parseInt(range.value, 10);
-        document.getElementById("balLabel").textContent = val.toLocaleString("ru-RU") + " ₽";
-        document.getElementById("yieldOut").textContent = "+" + Math.round(val * 0.18).toLocaleString("ru-RU") + " ₽";
+    const cardApi = mountCard3D(document.getElementById("cardStage"), ALLOYS.obsidian);
+
+    document.getElementById("flipBtn").addEventListener("click", () => cardApi && cardApi.flip180());
+    document.querySelectorAll(".skin-btn[data-skin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".skin-btn[data-skin]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        if (cardApi) cardApi.setAlloy(ALLOYS[btn.getAttribute("data-skin")]);
       });
-      function ok() { document.getElementById("accStatus").textContent = "✓ Заявка на счёт со ставкой 18% оформлена!"; }
-      document.getElementById("openAcc").addEventListener("click", ok);
-      document.getElementById("calcApply").addEventListener("click", ok);
-    })();
+    });
+
+    document.getElementById("cScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("cCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("cZoomIn").addEventListener("click", () => cardApi && cardApi.zoomIn());
+    document.getElementById("cZoomOut").addEventListener("click", () => cardApi && cardApi.zoomOut());
+    document.getElementById("cReset").addEventListener("click", () => cardApi && cardApi.resetView());
+
+    const range = document.getElementById("balRange");
+    range.addEventListener("input", () => {
+      const val = parseInt(range.value, 10);
+      document.getElementById("balLabel").textContent = val.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("yieldOut").textContent = "+" + Math.round(val * 0.19).toLocaleString("ru-RU") + " ₽";
+    });
+    document.getElementById("bankForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("accStatus").textContent = "✓ Заявка принята! Реквизиты и трек курьера с металлической картой отправлены по SMS.";
+    });
   </script>
 </body>
 </html>

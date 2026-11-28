@@ -3,123 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VOLT MOTORS — 100vh EV Шоурум и конфигуратор V1</title>
+  <title>VOLT MOTORS — 3D Суперкар с открытием кокпита при скролле</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
-    :root { --bg: #09090b; --surface: #141418; --red: #ff3b1d; --text: #fafafa; }
+    :root { --bg: #07080d; --surface: #12141d; --red: #ff3b1d; --text: #fafafa; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; }
-    .hero-100 { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
-    .volt-bg-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-      filter: brightness(0.68) contrast(1.08); transition: transform 0.55s ease, filter 0.45s ease;
-    }
-    .volt-vignette {
-      position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(to top, rgba(9,9,11,0.95) 0%, rgba(9,9,11,0.22) 50%, rgba(9,9,11,0.72) 100%);
-    }
-    .volt-overlay {
-      position: relative; z-index: 6; height: 100%; padding: 20px 5vw 32px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .topbar { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-family: "Syne", sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.06em; }
-    .btn-red { background: var(--red); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .btn-dark { background: rgba(15,15,20,0.78); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 10px 15px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; backdrop-filter: blur(10px); }
-    .hud-bar {
-      background: rgba(12,12,16,0.82); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
-    }
-    .c-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 5vw; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(7,8,13,0.92); backdrop-filter: blur(12px); }
+    .brand { font-family: "Syne", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: 0.06em; }
+    .btn-red { background: var(--red); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; }
+    .btn-dark { background: rgba(15,15,22,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 10px 15px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .scroll-track { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; max-width: 1320px; margin: 0 auto; padding: 24px 24px 40px; align-items: start; }
+    .story-col { display: flex; flex-direction: column; gap: 28vh; padding: 4vh 0 18vh; }
+    .story-step { padding: 26px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); transition: border-color 0.3s, background 0.3s; }
+    .story-step.is-active { border-color: var(--red); background: rgba(255,59,29,0.08); }
+    .sticky-car-col { position: sticky; top: 64px; }
+    .car-stage { height: 500px; background: radial-gradient(circle at 50% 42%, rgba(255,59,29,0.16), #090b12 76%); border: 1px solid rgba(255,255,255,0.18); }
+    .hud-bar { margin-top: 12px; background: #10121a; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .c-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .c-dot.is-active { border-color: #fff; transform: scale(1.15); }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 110px; }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .gallery .photo-frame { height: 230px; border: 1px solid rgba(255,255,255,0.1); }
-    @media (max-width: 860px) { .gallery { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 36px 24px 96px; }
+    .calc-box { background: #10121b; border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    input, select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.4); color: #fff; font-family: inherit; }
+    @media (max-width: 960px) {
+      .scroll-track, .calc-box { grid-template-columns: 1fr; }
+      .sticky-car-col { position: relative; top: 0; order: -1; }
+      .story-col { gap: 18px; padding: 10px 0 24px; }
+      .car-stage { height: 370px; }
+    }
   </style>
 </head>
 <body data-site-slug="06-volt-motors">
-  <section class="hero-100">
-    <img id="voltHeroImg" class="volt-bg-img" src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=80" alt="Спорткар VOLT V1">
-    <div class="volt-vignette"></div>
-    <canvas id="voltFx" class="fx-canvas"></canvas>
+  <div class="topbar">
+    <div class="brand">VOLT <span style="color:var(--red);">V1</span></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#e4e4e7;">800V · 2.6с до 100 км/ч · Зимний пакет −35°C</div>
+    <a href="#testdrive" class="btn-red">Тест-драйв в РФ →</a>
+  </div>
 
-    <div class="volt-overlay">
-      <div class="topbar">
-        <div class="brand">VOLT <span style="color:var(--red);">V1</span></div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#e4e4e7;">800V · 2.6с ДО 100 КМ/Ч · 740 КМ</div>
-        <a href="#photos" class="btn-red" style="text-decoration:none;">Галерея ↓</a>
+  <!-- AIDA: ATTENTION + INTEREST (Scroll-driven 3D Supercar + Cockpit Reveal) -->
+  <section class="scroll-track">
+    <div class="story-col">
+      <div class="story-step is-active" data-stage="drive">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--red);margin-bottom:8px;">01 · ВНИМАНИЕ · СКОРОСТЬ НА ТРЕКЕ</div>
+        <h1 style="font-family:'Syne',sans-serif;font-size:clamp(30px,3.8vw,46px);line-height:1.0;margin:0 0 12px;">2.6 секунды до сотни и 0 ₽ налога в РФ</h1>
+        <p style="color:#cbd5e1;line-height:1.6;margin:0;">
+          Листайте страницу вниз — спорткар разгоняется, а при прокрутке к этапу салона автоматически поднимается стеклянный кокпит. Свободное вращение на 360° мышью работает в любой момент.
+        </p>
       </div>
 
-      <div style="max-width:560px;">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--red);margin-bottom:8px;">ELECTRIC HYPER-GT · AWD 820 HP</div>
-        <h1 style="font-family:'Syne',sans-serif;font-size:clamp(34px,5vw,62px);line-height:0.96;margin:0 0 12px;">АБСОЛЮТНЫЙ ДРАЙВ</h1>
-        <p style="color:#e4e4e7;font-size:15px;margin:0;">Управляйте скоростью на треке, включайте Launch Control и переключайте ракурс и цвет шоурума ниже.</p>
+      <div class="story-step" data-stage="cockpit">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#fb923c;margin-bottom:8px;">02 · ИНТЕРЕС · СКРОЛЛ ОТКРЫВАЕТ КОКПИТ</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(24px,3vw,34px);margin:0 0 10px;">Карбоновый салон и подогрев всего контура до −35°C</h2>
+        <p style="color:#cbd5e1;line-height:1.6;margin:0 0 14px;">
+          Стеклянный колпак приподнят: рассмотрите спортивный руль, красную кожу и русифицированную телеметрию. Зимой батарея сама держит +22°C от теплового насоса.
+        </p>
+        <button type="button" id="cockpitStepBtn" class="btn-red">Открыть / Закрыть кокпит вручную</button>
+      </div>
+
+      <div class="story-step" data-stage="spec">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#38bdf8;margin-bottom:8px;">03 · МАСШТАБ И АДАПТАЦИЯ К РФ</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(24px,3vw,34px);margin:0 0 10px;">740 км хода и зарядка 10→80% за 18 минут</h2>
+        <p style="color:#cbd5e1;line-height:1.6;margin:0;">
+          Бесплатные платные трассы М-11 / М-12 для электрокаров, бесплатная парковка в Москве и Санкт-Петербурге, полный комплект ЭПТС и гарантия 5 лет.
+        </p>
+      </div>
+    </div>
+
+    <div class="sticky-car-col">
+      <div class="stage-3d car-stage" id="carStage">
+        <canvas id="voltFx" class="fx-canvas"></canvas>
+        <div class="stage-loader"><div class="stage-loader__dot"></div><span>Загружаем 3D-суперкар...</span></div>
+        <div class="stage-hud-top">
+          <span class="stage-ctrl-btn" style="pointer-events:none;" id="carHudStage">⚡ ТРЕК: 180 КМ/Ч</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="cockpitBtn">🚪 Кокпит</button>
+            <button type="button" class="stage-ctrl-btn" id="lightsBtn">💡 Фары</button>
+            <button type="button" class="stage-ctrl-btn" id="carScaleBtn">📏 4 527 мм</button>
+          </div>
+        </div>
+        <div class="scale-caliper" id="carCaliper">
+          <div class="scale-caliper__bar"><span>Длина 4 527 мм</span><span>База 2 650 мм</span><span>Высота 1 213 мм</span></div>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите авто 360°</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="carZoomIn">+</button>
+            <button type="button" class="stage-ctrl-btn" id="carZoomOut">−</button>
+            <button type="button" class="stage-ctrl-btn" id="carReset">Сброс</button>
+          </div>
+        </div>
       </div>
 
       <div class="hud-bar">
-        <div style="flex:1;min-width:190px;">
+        <div style="flex:1;min-width:170px;">
           <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-            <span>Скорость (Speedlines FX)</span>
-            <strong id="speedVal" style="color:var(--red);font-family:'JetBrains Mono',monospace;">160 км/ч</strong>
+            <span>Скорость вращения колёс</span>
+            <strong id="speedVal" style="color:var(--red);font-family:'JetBrains Mono',monospace;">180 км/ч</strong>
           </div>
-          <input type="range" id="speedSlider" min="0" max="310" value="160" style="width:100%;accent-color:var(--red);">
+          <input type="range" id="speedSlider" min="0" max="310" value="180" style="width:100%;accent-color:var(--red);padding:0;">
         </div>
-        <div style="display:flex;gap:8px;align-items:center;" title="Выбор ракурса и окраса">
-          <button type="button" class="c-dot is-active" style="background:#e4e4e7;" data-col="#ff3b1d" data-img="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=80"></button>
-          <button type="button" class="c-dot" style="background:#18181b;" data-col="#38bdf8" data-img="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1400&q=80"></button>
-          <button type="button" class="c-dot" style="background:#ff3b1d;" data-col="#facc15" data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80"></button>
+        <div style="display:flex;gap:8px;align-items:center;" title="Цвет кузова">
+          <button type="button" class="c-dot is-active" style="background:#e11d48;" data-col="#e11d48" aria-label="Красный"></button>
+          <button type="button" class="c-dot" style="background:#18181b;" data-col="#1e293b" aria-label="Чёрный графит"></button>
+          <button type="button" class="c-dot" style="background:#e4e4e7;" data-col="#e2e8f0" aria-label="Перламутр"></button>
+          <button type="button" class="c-dot" style="background:#0284c7;" data-col="#0284c7" aria-label="Синий"></button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="launchBtn" class="btn-red">⚡ Launch Control</button>
-          <button type="button" id="bookBtn" class="btn-dark">Тест-драйв</button>
-        </div>
+        <button type="button" id="launchBtn" class="btn-red">⚡ Launch Control 310</button>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="photos">
-    <div id="driveConfirm" style="margin-bottom:18px;color:#fca5a5;font-weight:600;"></div>
-    <div class="gallery">
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1400&q=80" alt="Тёмный электрокар VOLT"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80" alt="Спортивный силуэт"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=80" alt="Быстрая зарядка 800V"></div>
+  <!-- AIDA: DESIRE + ACTION -->
+  <section class="wrap" id="testdrive">
+    <div class="aida-band">
+      <div class="aida-pill"><strong>0 ₽ транспортный налог</strong><span>Льгота для электромобилей в Москве, СПб и 40+ регионах</span></div>
+      <div class="aida-pill"><strong>Лизинг для ИП/ООО</strong><span>Возврат НДС 20% + экономия на налоге на прибыль</span></div>
+      <div class="aida-pill"><strong>Экономия ~280 000 ₽/год</strong><span>Зарядка от 3.5 ₽/кВт·ч вместо АИ-100 по 76 ₽/л</span></div>
+      <div class="aida-pill"><strong>Доставка автовозом</strong><span>Закрытый автовоз в любой город России за 3–7 дней</span></div>
+    </div>
+
+    <div class="calc-box">
+      <div>
+        <div style="font-size:12px;color:var(--red);font-weight:700;margin-bottom:6px;">ЛИЧНАЯ ПРОВЕРКА НА ТРЕКЕ</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:30px;margin:0 0 10px;">Забронируйте закрытый тест-драйв VOLT V1</h2>
+        <p style="color:#94a3b8;line-height:1.6;margin:0 0 14px;">Почувствуйте разгон до сотни за 2.6с и проверьте зимнюю адаптацию. Оценка Trade-In вашего авто за 30 минут.</p>
+        <div style="font-size:13px;color:#cbd5e1;">Цена от <strong>11 900 000 ₽</strong> · В наличии 4 авто с ЭПТС</div>
+      </div>
+      <form id="driveForm" style="display:grid;gap:10px;">
+        <input type="text" placeholder="Ваше имя" required>
+        <select id="citySel">
+          <option>Москва · Хамовники / М-11</option>
+          <option>Санкт-Петербург · Лахта</option>
+          <option>Сочи · Сириус Автодром</option>
+          <option>Казань · Иннополис</option>
+        </select>
+        <input type="tel" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" class="btn-red" style="padding:14px;">Записаться на тест-драйв</button>
+        <div id="driveConfirm" style="color:#4ade80;font-weight:600;font-size:13.5px;"></div>
+      </form>
     </div>
   </section>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      var fx = window.PRUDFX && window.PRUDFX.start(document.getElementById("voltFx"), "speedlines", "#ff3b1d");
-      var img = document.getElementById("voltHeroImg");
-      document.getElementById("speedSlider").addEventListener("input", function (e) {
-        var v = parseInt(e.target.value, 10);
-        document.getElementById("speedVal").textContent = v + " км/ч";
-        if (fx) fx.setSpeed(v);
-        img.style.transform = "scale(" + (1 + v / 3200).toFixed(3) + ")";
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountCar3D } from "../../assets/js/prud-3d.js?v=7";
+
+    const fx = window.PRUDFX && window.PRUDFX.start(document.getElementById("voltFx"), "speedlines", "#ff3b1d");
+    const carApi = mountCar3D(document.getElementById("carStage"), { color: "#e11d48" });
+
+    let cockpitOpen = false;
+    let lightsOn = false;
+
+    function setCockpitState(open, label) {
+      cockpitOpen = open;
+      document.getElementById("cockpitBtn").classList.toggle("is-on", open);
+      if (carApi) carApi.setCockpit(open ? 1 : 0);
+      if (label) document.getElementById("carHudStage").textContent = label;
+    }
+
+    document.getElementById("cockpitBtn").addEventListener("click", () => {
+      setCockpitState(!cockpitOpen, !cockpitOpen ? "🚪 КОКПИТ ОТКРЫТ" : "⚡ ТРЕК: РЕЖИМ ДРАЙВ");
+    });
+    document.getElementById("cockpitStepBtn").addEventListener("click", () => {
+      setCockpitState(!cockpitOpen, !cockpitOpen ? "🚪 КОКПИТ ОТКРЫТ" : "⚡ ТРЕК: РЕЖИМ ДРАЙВ");
+    });
+    document.getElementById("lightsBtn").addEventListener("click", (e) => {
+      lightsOn = !lightsOn;
+      e.currentTarget.classList.toggle("is-on", lightsOn);
+      if (carApi) carApi.setHeadlights(lightsOn);
+    });
+    document.getElementById("carScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("carCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("carZoomIn").addEventListener("click", () => carApi && carApi.zoomIn());
+    document.getElementById("carZoomOut").addEventListener("click", () => carApi && carApi.zoomOut());
+    document.getElementById("carReset").addEventListener("click", () => {
+      setCockpitState(false, "⚡ ТРЕК: 180 КМ/Ч");
+      carApi && carApi.resetView();
+    });
+
+    document.getElementById("speedSlider").addEventListener("input", (e) => {
+      const v = parseInt(e.target.value, 10);
+      document.getElementById("speedVal").textContent = v + " км/ч";
+      document.getElementById("carHudStage").textContent = "⚡ ТРЕК: " + v + " КМ/Ч";
+      if (fx) fx.setSpeed(v);
+      if (carApi) carApi.setSpeed(v);
+    });
+
+    document.getElementById("launchBtn").addEventListener("click", () => {
+      document.getElementById("speedSlider").value = 310;
+      document.getElementById("speedVal").textContent = "310 км/ч (BOOST)";
+      document.getElementById("carHudStage").textContent = "🔥 LAUNCH CONTROL · 310 КМ/Ч";
+      if (fx) fx.setSpeed(360);
+      if (carApi) { carApi.setSpeed(310); carApi.setHeadlights(true); }
+      document.getElementById("lightsBtn").classList.add("is-on");
+    });
+
+    document.querySelectorAll(".c-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".c-dot").forEach((d) => d.classList.remove("is-active"));
+        dot.classList.add("is-active");
+        const col = dot.getAttribute("data-col");
+        if (carApi) carApi.setColor(col);
+        if (fx) fx.setColor(col);
       });
-      document.getElementById("launchBtn").addEventListener("click", function () {
-        document.getElementById("speedSlider").value = 310;
-        document.getElementById("speedVal").textContent = "310 км/ч (BOOST)";
-        if (fx) fx.setSpeed(360);
-        img.style.transform = "scale(1.1)";
-      });
-      document.querySelectorAll(".c-dot").forEach(function (dot) {
-        dot.addEventListener("click", function () {
-          document.querySelectorAll(".c-dot").forEach(function (d) { d.classList.remove("is-active"); });
-          dot.classList.add("is-active");
-          img.src = dot.getAttribute("data-img");
-          if (fx) fx.setColor(dot.getAttribute("data-col"));
+    });
+
+    // Scroll choreography: scrolling down to step 02 smoothly opens the glass canopy!
+    if ("IntersectionObserver" in window) {
+      const stepEls = document.querySelectorAll(".story-step");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          stepEls.forEach((s) => s.classList.remove("is-active"));
+          entry.target.classList.add("is-active");
+          const st = entry.target.getAttribute("data-stage");
+          if (st === "cockpit") setCockpitState(true, "🚪 КОКПИТ ОТКРЫТ (СКРОЛЛ)");
+          else if (st === "drive") setCockpitState(false, "⚡ ТРЕК: 180 КМ/Ч");
+          else if (st === "spec") setCockpitState(false, "📏 ИНСПЕКЦИЯ 360° · 4 527 ММ");
         });
-      });
-      document.getElementById("bookBtn").addEventListener("click", function () {
-        document.getElementById("driveConfirm").textContent = "✓ Заявка на закрытый тест-драйв VOLT V1 принята!";
-        document.getElementById("photos").scrollIntoView({ behavior: "smooth" });
-      });
-    })();
+      }, { threshold: 0.55 });
+      stepEls.forEach((el) => io.observe(el));
+    }
+
+    document.getElementById("driveForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("driveConfirm").textContent = "✓ Заявка принята (" + document.getElementById("citySel").value + ")! Консьерж перезвонит через 10 минут.";
+    });
   </script>
 </body>
 </html>

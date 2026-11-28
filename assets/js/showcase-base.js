@@ -1,21 +1,21 @@
 /* PRUD studio — Shared Registry, 3D Tilt, Atmospheric FX & Back Navigation */
 (function () {
   window.PRUD_SITES = [
-    { id: 1, slug: "15-lumina-events", num: "01", title: "SPARK ENERGY", niche: "WOW · Напиток", style: "Full-bleed + Молнии", path: "sites/15-lumina-events/index.html" },
-    { id: 2, slug: "08-apex-fitness", num: "02", title: "KRYON TECHWEAR", niche: "WOW · Техно-одежда", style: "3D Разборка слоёв", path: "sites/08-apex-fitness/index.html" },
-    { id: 3, slug: "05-nordic-clinic", num: "03", title: "KAGE STUDIO", niche: "WOW · Сторителлинг", style: "100vh Kyoto Parallax", path: "sites/05-nordic-clinic/index.html" },
-    { id: 4, slug: "10-nova-edu", num: "04", title: "ROAST LAB", niche: "WOW · Кофе", style: "Editorial + Steam FX", path: "sites/10-nova-edu/index.html" },
-    { id: 5, slug: "12-nexus-agency", num: "05", title: "NEXUS HUD", niche: "WOW · Sci-Fi HUD", style: "Fire ↔ Storm FX", path: "sites/12-nexus-agency/index.html" },
-    { id: 6, slug: "06-volt-motors", num: "06", title: "VOLT MOTORS", niche: "WOW · Электрокары", style: "100vh EV + Speedlines", path: "sites/06-volt-motors/index.html" },
-    { id: 7, slug: "11-mono-fashion", num: "07", title: "MONO STUDIO", niche: "WOW · Lookbook", style: "100vh Studio Look", path: "sites/11-mono-fashion/index.html" },
-    { id: 8, slug: "14-kinetik-logistics", num: "08", title: "KINETIK LOGISTICS", niche: "Бизнес · 5 страниц", style: "Corporate Bento", path: "sites/14-kinetik-logistics/index.html" },
-    { id: 9, slug: "01-aether-ai", num: "09", title: "AETHER.AI", niche: "Бизнес · AI SaaS", style: "Aurora & Demo", path: "sites/01-aether-ai/index.html" },
-    { id: 10, slug: "02-kuro-arch", num: "10", title: "KURO ARCH", niche: "Бизнес · Архитектура", style: "Swiss Editorial", path: "sites/02-kuro-arch/index.html" },
-    { id: 11, slug: "03-velvet-bistro", num: "11", title: "VELVET & EMBER", niche: "Бизнес · Ресторан", style: "Warm Dark Luxury", path: "sites/03-velvet-bistro/index.html" },
-    { id: 12, slug: "04-pulse-fintech", num: "12", title: "PULSE BANK", niche: "Бизнес · Необанк", style: "Bento + 3D Flip Card", path: "sites/04-pulse-fintech/index.html" },
-    { id: 13, slug: "07-aura-beauty", num: "13", title: "AURA BOTANICA", niche: "Бизнес · Косметика", style: "Organic Luxury", path: "sites/07-aura-beauty/index.html" },
-    { id: 14, slug: "09-terra-estate", num: "14", title: "TERRA ESTATE", niche: "Бизнес · Недвижимость", style: "Architectural Luxury", path: "sites/09-terra-estate/index.html" },
-    { id: 15, slug: "13-solis-travel", num: "15", title: "SOLIS EXPEDITIONS", niche: "Бизнес · Экспедиции", style: "Cinematic Travel", path: "sites/13-solis-travel/index.html" }
+    { id: 1, slug: "15-lumina-events", num: "01", title: "SPARK ENERGY", niche: "WOW · Напиток", style: "3D Банка 360° + Молнии", path: "sites/15-lumina-events/index.html" },
+    { id: 2, slug: "08-apex-fitness", num: "02", title: "KRYON TECHWEAR", niche: "WOW · Техно-одежда", style: "Модели + 3D Мембрана", path: "sites/08-apex-fitness/index.html" },
+    { id: 3, slug: "05-nordic-clinic", num: "03", title: "KAGE STUDIO", niche: "WOW · Матча и Киото", style: "3D Пиала Raku + Листья", path: "sites/05-nordic-clinic/index.html" },
+    { id: 4, slug: "10-nova-edu", num: "04", title: "ROAST LAB", niche: "WOW · Спешелти кофе", style: "Просыпь зёрен + 3D Пачка", path: "sites/10-nova-edu/index.html" },
+    { id: 5, slug: "12-nexus-agency", num: "05", title: "NEXUS HUD", niche: "WOW · Sci-Fi HUD", style: "3D Шлем + Стихии", path: "sites/12-nexus-agency/index.html" },
+    { id: 6, slug: "06-volt-motors", num: "06", title: "VOLT MOTORS", niche: "WOW · Электрокары", style: "3D Суперкар + Кокпит", path: "sites/06-volt-motors/index.html" },
+    { id: 7, slug: "11-mono-fashion", num: "07", title: "MONO STUDIO", niche: "WOW · Lookbook", style: "Модели + 3D Очки 360°", path: "sites/11-mono-fashion/index.html" },
+    { id: 8, slug: "14-kinetik-logistics", num: "08", title: "KINETIK LOGISTICS", niche: "Бизнес · 5 страниц", style: "B2B Портал + Трекер", path: "sites/14-kinetik-logistics/index.html" },
+    { id: 9, slug: "01-aether-ai", num: "09", title: "AETHER.AI", niche: "Бизнес · AI для 1С", style: "Aurora & Live Консоль", path: "sites/01-aether-ai/index.html" },
+    { id: 10, slug: "02-kuro-arch", num: "10", title: "KURO ARCH", niche: "Бизнес · Архитектура", style: "Виллы РФ + 3D Мебель", path: "sites/02-kuro-arch/index.html" },
+    { id: 11, slug: "03-velvet-bistro", num: "11", title: "VELVET & EMBER", niche: "Бизнес · Ресторан", style: "3D Бокал + Бронь", path: "sites/03-velvet-bistro/index.html" },
+    { id: 12, slug: "04-pulse-fintech", num: "12", title: "PULSE BANK", niche: "Бизнес · Необанк", style: "3D Металл-карта 360°", path: "sites/04-pulse-fintech/index.html" },
+    { id: 13, slug: "07-aura-beauty", num: "13", title: "AURA BOTANICA", niche: "Бизнес · Косметика", style: "3D Флакон + Подбор", path: "sites/07-aura-beauty/index.html" },
+    { id: 14, slug: "09-terra-estate", num: "14", title: "TERRA ESTATE", niche: "Бизнес · Недвижимость", style: "Закрытые лоты + 0%", path: "sites/09-terra-estate/index.html" },
+    { id: 15, slug: "13-solis-travel", num: "15", title: "SOLIS EXPEDITIONS", niche: "Бизнес · Экспедиции", style: "3D Глобус + Маршруты", path: "sites/13-solis-travel/index.html" }
   ];
 
   function initReveals() {

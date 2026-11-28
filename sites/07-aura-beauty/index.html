@@ -3,69 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURA BOTANICA — Органическая косметика и ритуалы</title>
+  <title>AURA BOTANICA — 3D Флакон 360° и уход для кожи</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root { --bg: #faf5ef; --card: #f2eae0; --sage: #5f7161; --rose: #c98a7c; --ink: #272d28; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", sans-serif; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(39,45,40,0.12); }
-    .brand { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 600; letter-spacing: 0.05em; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(39,45,40,0.12); }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 600; letter-spacing: 0.05em; }
     .bag-btn { background: var(--sage); color: #fff; border: none; padding: 11px 20px; border-radius: 999px; cursor: pointer; font-weight: 600; }
-    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; padding: 42px 0; }
-    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(38px, 5vw, 62px); line-height: 1; margin: 0 0 14px; }
+    .hero { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 34px; align-items: center; padding: 32px 0; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.0; margin: 0 0 12px; }
     h1 em { color: var(--rose); font-style: italic; }
-    .quiz-box { background: #fff; border-radius: 24px; padding: 24px; border: 1px solid rgba(39,45,40,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+    .bottle-stage { height: 430px; background: radial-gradient(circle at 50% 45%, #ffffff, #e9dfd1 78%); border: 1px solid rgba(39,45,40,0.14); }
+    .quiz-box { background: #fff; border-radius: 22px; padding: 20px 24px; border: 1px solid rgba(39,45,40,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0; }
     .quiz-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .q-pill { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(39,45,40,0.2); background: transparent; cursor: pointer; font-size: 13.5px; }
+    .q-pill { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(39,45,40,0.22); background: transparent; cursor: pointer; font-size: 13px; font-weight: 600; }
     .q-pill.is-active { background: var(--sage); color: #fff; border-color: var(--sage); }
-    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 110px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 24px; }
     .p-card { background: var(--card); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .p-card .photo-frame { height: 210px; margin-bottom: 14px; }
     .add-btn { width: 100%; padding: 11px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; cursor: pointer; font-weight: 600; }
     .add-btn:hover { background: var(--ink); color: #fff; }
     .drawer { position: fixed; top: 0; right: -380px; width: 360px; max-width: 100vw; height: 100vh; z-index: 950; background: #fff; box-shadow: -20px 0 60px rgba(0,0,0,0.15); padding: 26px; display: flex; flex-direction: column; transition: right 0.3s ease; }
     .drawer.is-open { right: 0; }
-    @media (max-width: 860px) { .hero, .shop-grid { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    @media (max-width: 860px) { .hero, .shop-grid { grid-template-columns: 1fr; } .bottle-stage { height: 370px; } }
   </style>
 </head>
 <body data-site-slug="07-aura-beauty">
-  <div class="wrap">
+  <div class="wrap" style="padding-bottom:84px;">
     <header>
       <div class="brand">AURA BOTANICA</div>
-      <div style="font-size:13px;color:var(--sage);">Grasse & Алтай · 100% Organic</div>
+      <div style="font-size:12.5px;color:var(--sage);font-weight:600;">Алтай & Грас · Честный ЗНАК · ГОСТ 31695</div>
       <button type="button" class="bag-btn" id="openBag">Корзина (<span id="bagCount">0</span>)</button>
     </header>
 
+    <!-- AIDA: ATTENTION + INTEREST (360° PBR Glass Dropper Bottle) -->
     <section class="hero">
       <div>
-        <h1>Уход как <em>тихий ритуал</em></h1>
-        <p style="color:#5a625b;line-height:1.65;margin:0 0 22px;">Холодный отжим растительных масел, церамиды и ферменты. Подберите формулу по типу кожи или добавьте уход в корзину.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="bottleBtns">
-          <button type="button" class="q-pill is-active" data-img="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80">Rose Serum</button>
-          <button type="button" class="q-pill" data-img="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80">Buckthorn Elixir</button>
+        <div style="font-size:12px;color:var(--sage);font-weight:700;letter-spacing:0.1em;margin-bottom:8px;">ВИДИМЫЙ ЭФФЕКТ ЗА 14 ДНЕЙ · БЕЗ СИЛИКОНОВ</div>
+        <h1>Увлажнение без липкости и <em>живое сияние</em> уже через 2 недели</h1>
+        <p style="color:#5a625b;line-height:1.65;margin:0 0 16px;">Покрутите стеклянный флакон на 360°, переключите формулу для просмотра оттенка сыворотки и состава на обороте этикетки.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="bottleBtns">
+          <button type="button" class="q-pill is-active" data-f="rose">Роза и сквалан</button>
+          <button type="button" class="q-pill" data-f="buckthorn">Алтайская облепиха + C</button>
+          <button type="button" class="q-pill" data-f="sage">Шалфей и ниацинамид</button>
         </div>
+        <div style="font-size:13px;color:var(--sage);font-weight:600;">🚚 Бесплатная доставка в ПВЗ СДЭК от 3 500 ₽ · 🎁 2 миниатюры в каждом заказе</div>
       </div>
-      <div class="photo-frame" data-tilt style="height:370px;">
-        <img id="auraHeroImg" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80" alt="Органическая косметика AURA BOTANICA">
+
+      <div class="stage-3d bottle-stage" id="bottleStage">
+        <div class="stage-loader"><div class="stage-loader__dot" style="border-color:rgba(39,45,40,0.2);border-top-color:#272d28;"></div><span style="color:#272d28;">Загружаем 3D-флакон...</span></div>
+        <div class="stage-hud-top">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">МАТОВОЕ СТЕКЛО · 30 МЛ</span>
+          <button type="button" class="stage-ctrl-btn" id="bScaleBtn">📏 1:1 (108 мм)</button>
+        </div>
+        <div class="scale-caliper" id="bCaliper">
+          <div class="scale-caliper__bar"><span>108 мм</span><span>Ø 34 мм</span><span>30 мл</span></div>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-ctrl-btn" style="pointer-events:none;">↻ Крутите флакон 360°</span>
+          <div class="stage-ctrl-group">
+            <button type="button" class="stage-ctrl-btn" id="bBackBtn">Состав на обороте</button>
+            <button type="button" class="stage-ctrl-btn" id="bZoomIn">+</button>
+            <button type="button" class="stage-ctrl-btn" id="bZoomOut">−</button>
+            <button type="button" class="stage-ctrl-btn" id="bReset">Сброс</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="quiz-box">
-      <div><strong style="font-size:16px;">Подбор ритуала по типу кожи:</strong></div>
+      <div><strong style="font-size:16px;">Подбор ухода по вашему типу кожи:</strong></div>
       <div class="quiz-pills">
         <button type="button" class="q-pill is-active" data-skin="all">Все формулы</button>
-        <button type="button" class="q-pill" data-skin="dry">Сухая</button>
-        <button type="button" class="q-pill" data-skin="glow">Тусклая / Сияние</button>
+        <button type="button" class="q-pill" data-skin="dry">Сухая и обезвоженная</button>
+        <button type="button" class="q-pill" data-skin="glow">Тусклая / следы усталости</button>
         <button type="button" class="q-pill" data-skin="balance">Комбинированная</button>
       </div>
     </section>
 
     <section class="shop-grid" id="shopGrid"></section>
+
+    <!-- AIDA: DESIRE -->
+    <div class="aida-band">
+      <div class="aida-pill aida-pill--light"><strong>Честный ЗНАК и ГОСТ</strong><span>Декларация соответствия ЕАЭС, клинические тесты</span></div>
+      <div class="aida-pill aida-pill--light"><strong>2 пробника в подарок</strong><span>Сначала протестируйте на руке перед вскрытием полного флакона</span></div>
+      <div class="aida-pill aida-pill--light"><strong>Свежая партия 2026</strong><span>Хранение в термоскладе +12°C в Москве без посредников</span></div>
+      <div class="aida-pill aida-pill--light"><strong>Долями и СБП</strong><span>Удобная оплата за 10 секунд, кэшбэк баллами 5%</span></div>
+    </div>
   </div>
 
   <aside class="drawer" id="bagDrawer">
@@ -76,73 +114,90 @@
     <div id="bagItems" style="flex:1;overflow:auto;padding:16px 0;"></div>
     <div style="border-top:1px solid #eee;padding-top:14px;">
       <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;"><span>Итого:</span><span id="bagTotal">0 ₽</span></div>
-      <button type="button" id="checkoutBtn" class="bag-btn" style="width:100%;">Оформить заказ</button>
-      <div id="bagDone" style="margin-top:10px;font-size:13px;color:var(--sage);"></div>
+      <button type="button" id="checkoutBtn" class="bag-btn" style="width:100%;">Оформить с доставкой СДЭК</button>
+      <div id="bagDone" style="margin-top:10px;font-size:13px;color:var(--sage);font-weight:600;"></div>
     </div>
   </aside>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
-  <script>
-    (function () {
-      var PRODUCTS = [
-        { id: 1, name: "Velvet Rose Serum", skin: "dry", vol: "30 мл", price: 3800, photo: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80", desc: "Сыворотка со скваланом и маслом дамасской розы." },
-        { id: 2, name: "Wild Sea Buckthorn Elixir", skin: "glow", vol: "50 мл", price: 4200, photo: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80", desc: "Витамин C + алтайская облепиха для сияния кожи." },
-        { id: 3, name: "Sage Balance Essence", skin: "balance", vol: "100 мл", price: 2950, photo: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80", desc: "Успокаивающий тонер с шалфеем и ниацинамидом." }
-      ];
-      var bag = [], activeSkin = "all";
-      document.querySelectorAll("#bottleBtns .q-pill").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll("#bottleBtns .q-pill").forEach(function (x) { x.classList.remove("is-active"); });
-          b.classList.add("is-active");
-          document.getElementById("auraHeroImg").src = b.getAttribute("data-img");
-        });
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
+  <script type="module">
+    import { mountBottle3D } from "../../assets/js/prud-3d.js?v=7";
+
+    const FORMULAS = {
+      rose: { name: "Сыворотка с розой", sub: "Сквалан + гиалурон · 30 мл", tint: "#f4a582" },
+      buckthorn: { name: "Облепиха + C 12%", sub: "Антиоксидантный эликсир · 30 мл", tint: "#f59e0b" },
+      sage: { name: "Шалфей Баланс", sub: "Ниацинамид 5% + цинк · 30 мл", tint: "#84a98c" }
+    };
+
+    const bottleApi = mountBottle3D(document.getElementById("bottleStage"), FORMULAS.rose);
+
+    document.querySelectorAll("#bottleBtns .q-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#bottleBtns .q-pill").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        if (bottleApi) bottleApi.setFormula(FORMULAS[b.getAttribute("data-f")]);
       });
-      function renderProducts() {
-        var list = PRODUCTS.filter(function (p) { return activeSkin === "all" || p.skin === activeSkin; });
-        document.getElementById("shopGrid").innerHTML = list.map(function (p) {
-          return '<div class="p-card"><div class="photo-frame" data-tilt><img src="' + p.photo + '" alt="' + p.name + '"></div>' +
-            '<div><div style="font-size:12px;color:var(--sage);">' + p.vol + '</div><h3 style="font-family:\'Cormorant Garamond\',serif;font-size:24px;margin:4px 0;">' + p.name + '</h3><p style="font-size:13.5px;color:#5a625b;margin:0 0 14px;">' + p.desc + '</p></div>' +
-            '<div><div style="font-weight:700;margin-bottom:10px;">' + p.price.toLocaleString("ru-RU") + ' ₽</div><button type="button" class="add-btn" data-id="' + p.id + '">Добавить в корзину</button></div></div>';
-        }).join("");
-      }
-      function renderBag() {
-        document.getElementById("bagCount").textContent = bag.reduce(function (s, i) { return s + i.qty; }, 0);
-        var sum = bag.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
-        document.getElementById("bagTotal").textContent = sum.toLocaleString("ru-RU") + " ₽";
-        document.getElementById("bagItems").innerHTML = bag.length ? bag.map(function (i) {
-          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f2f2f2;"><div><strong>' + i.name + '</strong><div style="font-size:12px;color:#666;">' + i.qty + ' × ' + i.price.toLocaleString("ru-RU") + ' ₽</div></div><button type="button" data-rm="' + i.id + '" style="border:none;background:#f4ece4;padding:4px 9px;border-radius:6px;cursor:pointer;">−</button></div>';
-        }).join("") : '<div style="color:#888;font-size:14px;">Корзина пока пуста</div>';
-      }
-      document.querySelectorAll(".quiz-pills .q-pill").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".quiz-pills .q-pill").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          activeSkin = btn.getAttribute("data-skin");
-          renderProducts();
-        });
+    });
+
+    document.getElementById("bScaleBtn").addEventListener("click", (e) => {
+      const on = e.currentTarget.classList.toggle("is-on");
+      document.getElementById("bCaliper").classList.toggle("is-visible", on);
+    });
+    document.getElementById("bBackBtn").addEventListener("click", () => bottleApi && bottleApi.showBack());
+    document.getElementById("bZoomIn").addEventListener("click", () => bottleApi && bottleApi.zoomIn());
+    document.getElementById("bZoomOut").addEventListener("click", () => bottleApi && bottleApi.zoomOut());
+    document.getElementById("bReset").addEventListener("click", () => bottleApi && bottleApi.resetView());
+
+    const PRODUCTS = [
+      { id: 1, name: "Velvet Rose Serum", skin: "dry", vol: "30 мл · Матовое стекло", price: 3800, photo: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80", desc: "Восстанавливает барьер кожи в отопительный сезон, убирает шелушения за 3 дня." },
+      { id: 2, name: "Алтайская Облепиха + C", skin: "glow", vol: "50 мл · Дозатор", price: 4200, photo: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80", desc: "Выравнивает тон кожи, возвращает свежий отдохнувший вид даже после недосыпа." },
+      { id: 3, name: "Sage Balance Тонер", skin: "balance", vol: "100 мл · Спрей", price: 2950, photo: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1400&q=80", desc: "Сужает поры и матирует без пересушивания за счёт шалфея и ниацинамида 5%." }
+    ];
+    let bag = [], activeSkin = "all";
+    function renderProducts() {
+      const list = PRODUCTS.filter((p) => activeSkin === "all" || p.skin === activeSkin);
+      document.getElementById("shopGrid").innerHTML = list.map((p) => (
+        '<div class="p-card"><div class="photo-frame" data-tilt><img src="' + p.photo + '" alt="' + p.name + '"></div>' +
+        '<div><div style="font-size:12px;color:var(--sage);">' + p.vol + '</div><h3 style="font-family:\'Cormorant Garamond\',serif;font-size:24px;margin:4px 0;">' + p.name + '</h3><p style="font-size:13.5px;color:#5a625b;margin:0 0 14px;">' + p.desc + '</p></div>' +
+        '<div><div style="font-weight:700;margin-bottom:10px;">' + p.price.toLocaleString("ru-RU") + ' ₽</div><button type="button" class="add-btn" data-id="' + p.id + '">В корзину</button></div></div>'
+      )).join("");
+    }
+    function renderBag() {
+      document.getElementById("bagCount").textContent = bag.reduce((s, i) => s + i.qty, 0);
+      const sum = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("bagTotal").textContent = sum.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("bagItems").innerHTML = bag.length ? bag.map((i) => (
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f2f2f2;"><div><strong>' + i.name + '</strong><div style="font-size:12px;color:#666;">' + i.qty + ' × ' + i.price.toLocaleString("ru-RU") + ' ₽</div></div><button type="button" data-rm="' + i.id + '" style="border:none;background:#f4ece4;padding:4px 9px;border-radius:6px;cursor:pointer;">−</button></div>'
+      )).join("") : '<div style="color:#888;font-size:14px;">Корзина пока пуста</div>';
+    }
+    document.querySelectorAll(".quiz-pills .q-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".quiz-pills .q-pill").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeSkin = btn.getAttribute("data-skin");
+        renderProducts();
       });
-      document.getElementById("shopGrid").addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-id]");
-        if (!btn) return;
-        var id = parseInt(btn.getAttribute("data-id"), 10);
-        var prod = PRODUCTS.find(function (p) { return p.id === id; });
-        var ex = bag.find(function (i) { return i.id === id; });
-        if (ex) ex.qty++; else bag.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
-        renderBag();
-        document.getElementById("bagDrawer").classList.add("is-open");
-      });
-      document.getElementById("bagItems").addEventListener("click", function (e) {
-        var rm = e.target.closest("[data-rm]");
-        if (!rm) return;
-        var id = parseInt(rm.getAttribute("data-rm"), 10);
-        var idx = bag.findIndex(function (i) { return i.id === id; });
-        if (idx > -1) { if (bag[idx].qty > 1) bag[idx].qty--; else bag.splice(idx, 1); renderBag(); }
-      });
-      document.getElementById("openBag").addEventListener("click", function () { document.getElementById("bagDrawer").classList.add("is-open"); });
-      document.getElementById("closeBag").addEventListener("click", function () { document.getElementById("bagDrawer").classList.remove("is-open"); });
-      document.getElementById("checkoutBtn").addEventListener("click", function () { if (bag.length) document.getElementById("bagDone").textContent = "✓ Заказ оформлен!"; });
-      renderProducts(); renderBag();
-    })();
+    });
+    document.getElementById("shopGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-id]");
+      if (!btn) return;
+      const id = parseInt(btn.getAttribute("data-id"), 10);
+      const prod = PRODUCTS.find((p) => p.id === id);
+      const ex = bag.find((i) => i.id === id);
+      if (ex) ex.qty++; else bag.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      renderBag(); document.getElementById("bagDrawer").classList.add("is-open");
+    });
+    document.getElementById("bagItems").addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-rm]");
+      if (!rm) return;
+      const id = parseInt(rm.getAttribute("data-rm"), 10);
+      const idx = bag.findIndex((i) => i.id === id);
+      if (idx > -1) { if (bag[idx].qty > 1) bag[idx].qty--; else bag.splice(idx, 1); renderBag(); }
+    });
+    document.getElementById("openBag").addEventListener("click", () => document.getElementById("bagDrawer").classList.add("is-open"));
+    document.getElementById("closeBag").addEventListener("click", () => document.getElementById("bagDrawer").classList.remove("is-open"));
+    document.getElementById("checkoutBtn").addEventListener("click", () => { if (bag.length) document.getElementById("bagDone").textContent = "✓ Заказ оформлен! СДЭК доставит за 1–2 дня с двумя пробниками в подарок."; });
+    renderProducts(); renderBag();
   </script>
 </body>
 </html>

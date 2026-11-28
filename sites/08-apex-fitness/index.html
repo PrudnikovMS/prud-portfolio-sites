@@ -3,117 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KRYON TECHWEAR — 3D Разборка мембраны</title>
+  <title>KRYON TECHWEAR — Куртки −30°C на живых моделях + 3D мембрана</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
   <style>
     :root { --bg: #05060a; --lime: #a3e635; --cyan: #22d3ee; --pink: #ec4899; --orange: #f97316; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: #f8fafc; font-family: "Inter", sans-serif; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
     .brand { font-family: "Syne", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.08em; }
-    .jackets-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 24px 0; }
-    .j-card { background: #0c0f1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 14px; cursor: pointer; transition: border-color 0.25s, transform 0.25s; }
+    .hero-100 { min-height: calc(100vh - 110px); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 22px 0 32px; }
+    h1 { font-family: "Syne", sans-serif; font-size: clamp(28px, 4.1vw, 50px); line-height: 1.02; margin: 0 0 12px; text-transform: uppercase; }
+    .model-stage { position: relative; height: 520px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); background: #0c0f1a; }
+    .model-stage img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.5s ease; }
+    .hotspot-callout { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(34,211,238,0.09); border: 1px solid rgba(34,211,238,0.35); font-size: 13.5px; }
+    .jackets-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 14px 0 28px; }
+    .j-card { background: #0c0f1a; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 12px; cursor: pointer; transition: border-color 0.25s, transform 0.25s; }
     .j-card:hover { transform: translateY(-3px); }
-    .j-card.is-active { border-color: var(--cyan); box-shadow: 0 0 26px rgba(34,211,238,0.22); }
-    .j-glow { height: 5px; border-radius: 999px; margin-bottom: 10px; }
-
-    .hero-100 { min-height: 82vh; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; align-items: center; padding: 14px 0 40px; }
-    h1 { font-family: "Syne", sans-serif; font-size: clamp(30px, 4.4vw, 54px); line-height: 0.98; margin: 0 0 14px; text-transform: uppercase; }
-    .callout { padding: 11px 14px; border-left: 2px solid var(--cyan); background: rgba(255,255,255,0.03); margin-bottom: 9px; font-size: 13.5px; }
-
-    /* True CSS 3D Isometric Membrane Exploded Architecture */
-    .iso-stage {
-      position: relative; height: 470px; border-radius: 24px;
-      background: radial-gradient(circle at 50% 45%, rgba(34,211,238,0.14), #080b14 75%);
-      border: 1px solid rgba(255,255,255,0.1); display: grid; place-items: center;
-      perspective: 1100px; overflow: hidden;
-    }
-    .iso-stack {
-      position: relative; width: 250px; height: 250px;
-      transform-style: preserve-3d;
-      transform: rotateX(58deg) rotateZ(-28deg);
-      transition: transform 0.25s ease-out;
-    }
-    .mem-layer {
-      position: absolute; inset: 0; border-radius: 22px;
-      display: flex; flex-direction: column; justify-content: space-between; padding: 18px;
-      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease-out;
-    }
-    .mem-1 { background: rgba(34, 211, 238, 0.14); border: 2px solid #22d3ee; box-shadow: 0 0 30px rgba(34,211,238,0.28); }
-    .mem-2 { background: rgba(163, 230, 53, 0.14); border: 2px solid #a3e635; box-shadow: 0 0 30px rgba(163,230,53,0.25); }
-    .mem-3 { background: rgba(236, 72, 153, 0.14); border: 2px solid #ec4899; box-shadow: 0 0 30px rgba(236,72,153,0.25); }
-    .mem-4 { background: rgba(249, 115, 22, 0.16); border: 2px solid #f97316; box-shadow: 0 0 30px rgba(249,115,22,0.25); }
-
-    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px 0 110px; }
-    .photos .photo-frame { height: 240px; border: 1px solid rgba(255,255,255,0.12); }
-    @media (max-width: 900px) { .jackets-row { grid-template-columns: repeat(2, 1fr); } .hero-100, .photos { grid-template-columns: 1fr; } .brand { margin-left: 0; } }
+    .j-card.is-active { border-color: var(--cyan); box-shadow: 0 0 24px rgba(34,211,238,0.22); }
+    .j-thumb { height: 150px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+    .j-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .mem-sec { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 30px; align-items: center; padding: 28px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .iso-stage { position: relative; height: 420px; border-radius: 24px; background: radial-gradient(circle at 50% 45%, rgba(34,211,238,0.14), #080b14 75%); border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; perspective: 1100px; overflow: hidden; }
+    .iso-stack { position: relative; width: 230px; height: 230px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-28deg); transition: transform 0.22s ease-out; }
+    .mem-layer { position: absolute; inset: 0; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; backdrop-filter: blur(8px); transition: transform 0.2s ease-out; }
+    .mem-1 { background: rgba(34, 211, 238, 0.14); border: 2px solid #22d3ee; }
+    .mem-2 { background: rgba(163, 230, 53, 0.14); border: 2px solid #a3e635; }
+    .mem-3 { background: rgba(236, 72, 153, 0.14); border: 2px solid #ec4899; }
+    .mem-4 { background: rgba(249, 115, 22, 0.16); border: 2px solid #f97316; }
+    .buy-box { background: #0d1220; border: 1px solid rgba(34,211,238,0.28); border-radius: 22px; padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin: 26px 0 90px; }
+    input, select { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); color: #fff; font-family: inherit; }
+    @media (max-width: 900px) { .jackets-row { grid-template-columns: repeat(2, 1fr); } .hero-100, .mem-sec, .buy-box { grid-template-columns: 1fr; } .model-stage { height: 420px; } }
   </style>
 </head>
 <body data-site-slug="08-apex-fitness">
   <div class="wrap">
     <header>
       <div class="brand">KRYON // TECHWEAR</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;">4-LAYER ARCHITECTURAL SHELL</div>
-      <a href="#tech" style="color:#000;background:#22d3ee;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;">Заказать дроп</a>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;">ДЛЯ РОССИЙСКОЙ ЗИМЫ ДО −30°C · ПРИМЕРКА ДО ОПЛАТЫ</div>
+      <a href="#orderDrop" style="color:#000;background:#22d3ee;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;">Заказать с примеркой</a>
     </header>
 
-    <section class="jackets-row">
-      <div class="j-card is-active" data-col="#22d3ee"><div class="j-glow" style="background:#22d3ee;"></div><strong>EXO-SHELL CYAN</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">28 000 мм · 44 900 ₽</div></div>
-      <div class="j-card" data-col="#a3e635"><div class="j-glow" style="background:#a3e635;"></div><strong>VOLT PUFFER LIME</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Primaloft · 38 500 ₽</div></div>
-      <div class="j-card" data-col="#ec4899"><div class="j-glow" style="background:#ec4899;"></div><strong>NEON STORM MAGENTA</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">Laser Vent · 41 000 ₽</div></div>
-      <div class="j-card" data-col="#f97316"><div class="j-glow" style="background:#f97316;"></div><strong>APEX ARCTIC ORANGE</strong><div style="font-size:12px;color:#94a3b8;margin-top:4px;">До −35°C · 49 900 ₽</div></div>
+    <!-- AIDA: ATTENTION + INTEREST (Real Models Wearing Outerwear + Clickable Hotspots) -->
+    <section class="hero-100">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;margin-bottom:8px;">ЛИМИТИРОВАННАЯ КОЛЛЕКЦИЯ · СДЕЛАНО ПОД МОРОЗ И СЛЯКОТЬ</div>
+        <h1>Куртка на 5 русских зим: не промокает и держит −30°C</h1>
+        <p style="color:#94a3b8;line-height:1.6;margin:0 0 12px;">
+          Посмотрите реальную посадку на людях, нажимайте на точки прямо на модели справа и разбирайте 4 слоя японской мембраны в 3D ниже.
+        </p>
+
+        <div class="hotspot-callout" id="hotspotInfo">
+          <strong>✦ 02 · Мембрана ePTFE 28 000 мм:</strong> не пропускает мокрый снег и ледяной ветер, при этом выводит пар в метро и за рулём.
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center;">
+          <a href="#orderDrop" style="background:#22d3ee;color:#05060a;padding:13px 24px;border-radius:10px;font-weight:800;text-decoration:none;font-size:13.5px;">Выбрать размер RU и заказать →</a>
+          <span style="font-size:13px;color:#cbd5e1;">💳 Долями 4 × 11 225 ₽ без переплаты</span>
+        </div>
+      </div>
+
+      <div class="model-stage hotspot-wrap" data-tilt>
+        <img id="kryonModelImg" src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&q=80" alt="Модель в куртке KRYON TECHWEAR">
+        <button type="button" class="hotspot-pin" style="top:22%;left:48%;" data-hs="01 · Штормовой капюшон 3D: козырёк с памятью формы защищает лицо от метели.">1</button>
+        <button type="button" class="hotspot-pin is-active" style="top:42%;left:54%;" data-hs="02 · Мембрана ePTFE 28 000 мм: не пропускает мокрый снег и ветер, дышит в помещении.">2</button>
+        <button type="button" class="hotspot-pin" style="top:58%;left:38%;" data-hs="03 · Магнитные карманы Fidlock: открываются в перчатках за 1 секунду, внутри тёплый флис.">3</button>
+        <button type="button" class="hotspot-pin" style="top:72%;left:58%;" data-hs="04 · Герметичные швы и лямка для переноски: снимите куртку в ТЦ и носите как рюкзак.">4</button>
+        <div class="stage-3d__hud" id="modelHud">EXO-SHELL · На человеке (рост модели 185 см, размер RU 48)</div>
+      </div>
     </section>
 
-    <section class="hero-100" id="tech">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;margin-bottom:10px;">ISOMETRIC MEMBRANE EXPLOSION</div>
-        <h1>Technology Engineered To Endure</h1>
-        <p style="color:#94a3b8;line-height:1.6;margin:0 0 16px;">Двигайте ползунок — 4 технологических слоя мембраны плавно расслаиваются в изометрическом 3D-пространстве.</p>
+    <!-- 4 Real-Model Colorway Switcher -->
+    <section class="jackets-row">
+      <div class="j-card is-active" data-img="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&q=80" data-name="EXO-SHELL GRAPHITE · 44 900 ₽" data-hud="EXO-SHELL GRAPHITE · На модели (рост 185 см, RU 48)">
+        <div class="j-thumb"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&q=80" alt="Модель EXO-SHELL"></div>
+        <strong>EXO-SHELL GRAPHITE</strong>
+        <div style="font-size:12px;color:#94a3b8;margin-top:3px;">28 000 мм · 44 900 ₽</div>
+      </div>
+      <div class="j-card" data-img="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1200&q=80" data-name="VOLT PARKA OBSIDIAN · 38 500 ₽" data-hud="VOLT PARKA OBSIDIAN · На модели (рост 182 см, RU 50)">
+        <div class="j-thumb"><img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1200&q=80" alt="Модель VOLT PARKA"></div>
+        <strong>VOLT PARKA OBSIDIAN</strong>
+        <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Primaloft −25°C · 38 500 ₽</div>
+      </div>
+      <div class="j-card" data-img="https://images.unsplash.com/photo-1536766820879-059fec98ec0a?auto=format&fit=crop&w=1200&q=80" data-name="NEON STORM BOMBER · 41 000 ₽" data-hud="NEON STORM BOMBER · На модели (рост 180 см, RU 48)">
+        <div class="j-thumb"><img src="https://images.unsplash.com/photo-1536766820879-059fec98ec0a?auto=format&fit=crop&w=1200&q=80" alt="Модель NEON STORM"></div>
+        <strong>NEON STORM BOMBER</strong>
+        <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Ветрозащита · 41 000 ₽</div>
+      </div>
+      <div class="j-card" data-img="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80" data-name="APEX ARCTIC SHELL · 49 900 ₽" data-hud="APEX ARCTIC SHELL · На модели (рост 179 см, RU 46)">
+        <div class="j-thumb"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80" alt="Модель APEX ARCTIC"></div>
+        <strong>APEX ARCTIC SHELL</strong>
+        <div style="font-size:12px;color:#94a3b8;margin-top:3px;">До −30°C · 49 900 ₽</div>
+      </div>
+    </section>
 
-        <div style="background:rgba(255,255,255,0.04);padding:14px 16px;border-radius:14px;margin-bottom:16px;">
+    <!-- 3D Isometric 4-Layer Membrane -->
+    <section class="mem-sec">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;margin-bottom:8px;">3D РАЗБОРКА МАТЕРИАЛА В ИЗОМЕТРИИ</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:30px;margin:0 0 10px;">Посмотрите, что внутри ткани</h2>
+        <p style="color:#94a3b8;font-size:14px;margin:0 0 14px;">Двигайте ползунок — 4 слоя мембраны расслаиваются в пространстве:</p>
+        <div style="background:rgba(255,255,255,0.04);padding:14px 16px;border-radius:14px;margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-            <span>Разборка слоёв мембраны</span>
+            <span>Расстояние между слоями</span>
             <strong id="expLbl" style="color:#22d3ee;font-family:'JetBrains Mono',monospace;">75%</strong>
           </div>
-          <input type="range" id="expSlider" min="0" max="100" value="75" style="width:100%;accent-color:#22d3ee;">
+          <input type="range" id="expSlider" min="0" max="100" value="75" style="width:100%;accent-color:#22d3ee;padding:0;">
         </div>
-
-        <div class="callout" style="border-color:#22d3ee;"><strong>01 · Cordura 3L Ripstop</strong> — защита от штормового ветра</div>
-        <div class="callout" style="border-color:#a3e635;"><strong>02 · Мембрана ePTFE</strong> — влагозащита 28 000 мм / 30 000 г/м²</div>
-        <div class="callout" style="border-color:#ec4899;"><strong>03 · Термографен</strong> — отражает до 94% тепла тела</div>
-        <div class="callout" style="border-color:#f97316;"><strong>04 · 3D-сетка вентиляции</strong> — мгновенный отвод влаги</div>
+        <div style="font-size:13.5px;color:#cbd5e1;line-height:1.7;">
+          01. Cordura 3L Ripstop (не рвётся)<br>
+          02. Мембрана ePTFE 28 000 мм / 30 000 г/м²<br>
+          03. Подкладка Термографен (удерживает 94% тепла)<br>
+          04. 3D-сетка микроклимата
+        </div>
       </div>
-
       <div class="iso-stage" id="isoStage">
         <div class="iso-stack" id="isoStack">
-          <div class="mem-layer mem-4" data-idx="0"><span>04 // AIR MESH</span><span>BREATHABLE</span></div>
-          <div class="mem-layer mem-3" data-idx="1"><span>03 // GRAPHENE</span><span>94% HEAT LOCK</span></div>
-          <div class="mem-layer mem-2" data-idx="2"><span>02 // ePTFE CORE</span><span>28,000 MM</span></div>
-          <div class="mem-layer mem-1" data-idx="3"><span>01 // CORDURA 3L</span><span>OUTER ARMOR</span></div>
+          <div class="mem-layer mem-4" data-idx="0"><span>04 // СЕТКА ВЕНТИЛЯЦИИ</span><span>КОМФОРТ В ТЦ</span></div>
+          <div class="mem-layer mem-3" data-idx="1"><span>03 // ГРАФЕН-ПОДКЛАДКА</span><span>−30°C ТЕПЛО</span></div>
+          <div class="mem-layer mem-2" data-idx="2"><span>02 // ePTFE МЕМБРАНА</span><span>28 000 ММ</span></div>
+          <div class="mem-layer mem-1" data-idx="3"><span>01 // CORDURA 3L</span><span>ЗАЩИТА ОТ ВЕТРА</span></div>
         </div>
       </div>
     </section>
 
-    <section class="photos">
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1400&q=80" alt="Кожаная и мембранная куртка KRYON"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1200&q=80" alt="Уличный техно-образ"></div>
-      <div class="photo-frame" data-tilt><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80" alt="Детали кроя и защиты"></div>
-    </section>
+    <!-- AIDA: DESIRE + ACTION -->
+    <div class="aida-band">
+      <div class="aida-pill"><strong>Примерка дома 15 минут</strong><span>СДЭК и курьеры РФ: платите только если идеально села</span></div>
+      <div class="aida-pill"><strong>Гарантия на швы 3 года</strong><span>Официальная замена при любом дефекте молнии или ткани</span></div>
+      <div class="aida-pill"><strong>Оплата Долями / СБП</strong><span>4 равных платежа каждые 2 недели под 0%</span></div>
+      <div class="aida-pill"><strong>Честный ЗНАК</strong><span>Проверенная маркировка, в наличии на складе в Москве</span></div>
+    </div>
+
+    <div class="buy-box" id="orderDrop">
+      <div>
+        <div style="font-size:12px;color:#22d3ee;font-weight:700;">ПОДБОР РАЗМЕРА ПО РОССИЙСКОЙ СЕТКЕ</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:26px;margin:8px 0;" id="selectedJacketTitle">EXO-SHELL GRAPHITE · 44 900 ₽</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;">
+          <div>
+            <label style="font-size:12px;color:#94a3b8;">Ваш рост (см)</label>
+            <input type="number" id="heightIn" value="180" min="150" max="210">
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;">Вес (кг)</label>
+            <input type="number" id="weightIn" value="78" min="45" max="140">
+          </div>
+        </div>
+        <div style="padding:10px 14px;border-radius:10px;background:rgba(163,230,53,0.12);border:1px solid rgba(163,230,53,0.4);color:#bef264;font-weight:700;font-size:13.5px;" id="sizeSuggest">
+          Рекомендуемый размер: RU 48 (L) · На рост 180 см сядет свободно под худи
+        </div>
+      </div>
+
+      <form id="kryonForm" style="display:grid;gap:10px;">
+        <input type="text" placeholder="Имя и город доставки" required>
+        <input type="tel" placeholder="+7 (999) 000-00-00" required>
+        <select>
+          <option>Курьером с бесплатной примеркой перед оплатой</option>
+          <option>В пункт СДЭК (доставка 1–3 дня)</option>
+          <option>Оплатить Долями (4 × 11 225 ₽)</option>
+        </select>
+        <button type="submit" style="background:#22d3ee;color:#05060a;border:none;padding:14px;border-radius:10px;font-weight:800;cursor:pointer;">Оформить заказ с примеркой</button>
+        <div id="kryonDone" style="color:#4ade80;font-weight:600;font-size:13.5px;"></div>
+      </form>
+    </div>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
   <script>
     (function () {
       var layers = document.querySelectorAll(".mem-layer");
       var stack = document.getElementById("isoStack");
       function applyExplode(pct) {
-        var gap = 14 + (pct / 100) * 62;
+        var gap = 14 + (pct / 100) * 58;
         layers.forEach(function (ly) {
           var idx = parseInt(ly.getAttribute("data-idx"), 10);
           ly.style.transform = "translateZ(" + ((idx - 1.5) * gap) + "px)";
@@ -131,11 +195,37 @@
         var py = (e.clientY - r.top) / r.height - 0.5;
         stack.style.transform = "rotateX(" + (58 - py * 14) + "deg) rotateZ(" + (-28 + px * 22) + "deg)";
       });
+
+      document.querySelectorAll(".hotspot-pin").forEach(function (pin) {
+        pin.addEventListener("click", function () {
+          document.querySelectorAll(".hotspot-pin").forEach(function (p) { p.classList.remove("is-active"); });
+          pin.classList.add("is-active");
+          document.getElementById("hotspotInfo").innerHTML = "<strong>✦ " + pin.getAttribute("data-hs") + "</strong>";
+        });
+      });
+
       document.querySelectorAll(".j-card").forEach(function (card) {
         card.addEventListener("click", function () {
           document.querySelectorAll(".j-card").forEach(function (c) { c.classList.remove("is-active"); });
           card.classList.add("is-active");
+          document.getElementById("kryonModelImg").src = card.getAttribute("data-img");
+          document.getElementById("modelHud").textContent = card.getAttribute("data-hud");
+          document.getElementById("selectedJacketTitle").textContent = card.getAttribute("data-name");
         });
+      });
+
+      function updateRuSize() {
+        var w = parseInt(document.getElementById("weightIn").value, 10) || 75;
+        var h = parseInt(document.getElementById("heightIn").value, 10) || 180;
+        var sz = w < 65 ? "RU 44–46 (S/M)" : w < 78 ? "RU 48 (M/L)" : w < 90 ? "RU 50–52 (L/XL)" : "RU 54 (XXL)";
+        document.getElementById("sizeSuggest").textContent = "Рекомендуемый размер: " + sz + " · На рост " + h + " см сядет идеально";
+      }
+      document.getElementById("heightIn").addEventListener("input", updateRuSize);
+      document.getElementById("weightIn").addEventListener("input", updateRuSize);
+
+      document.getElementById("kryonForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("kryonDone").textContent = "✓ Куртка зарезервирована! Менеджер уточнит время удобной примерки.";
       });
     })();
   </script>

@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AETHER.AI — Платформа автономных ИИ-агентов</title>
+  <title>AETHER.AI — ИИ-агенты для 1С, Битрикс24 и CRM по 152-ФЗ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/showcase-base.css?v=7">
   <style>
-    :root { --bg: #05060f; --surface: rgba(15, 19, 38, 0.72); --border: rgba(129, 140, 248, 0.22); --text: #eef2ff; --muted: #94a3b8; --indigo: #6366f1; --cyan: #22d3ee; }
+    :root { --bg: #05060f; --surface: rgba(15, 19, 38, 0.78); --border: rgba(129, 140, 248, 0.24); --text: #eef2ff; --muted: #94a3b8; --indigo: #6366f1; --cyan: #22d3ee; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; overflow-x: hidden; }
     .mesh { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(600px circle at 15% 15%, rgba(99, 102, 241, 0.25), transparent 60%), radial-gradient(500px circle at 85% 25%, rgba(34, 211, 238, 0.18), transparent 60%); }
-    .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px 86px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
     .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px; }
     .logo-orb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--cyan)); box-shadow: 0 0 18px var(--cyan); }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 13.5px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; text-decoration: none; }
     .btn-glow { background: linear-gradient(135deg, var(--indigo), var(--cyan)); border: none; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 42px 0; }
-    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; margin: 0 0 16px; }
-    .sub { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0 0 22px; }
-    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; margin-bottom: 44px; }
-    .terminal { background: rgba(9, 12, 26, 0.9); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 36px 0; }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(30px, 4.1vw, 50px); line-height: 1.05; margin: 0 0 14px; }
+    .sub { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0 0 20px; }
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; margin-bottom: 34px; }
+    .terminal { background: rgba(9, 12, 26, 0.92); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
     .term-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.08); }
     .term-body { padding: 20px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; line-height: 1.65; min-height: 190px; }
     .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 110px; }
-    .price-num { font-family: "Space Grotesk", sans-serif; font-size: 34px; font-weight: 700; margin: 12px 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-num { font-family: "Space Grotesk", sans-serif; font-size: 32px; font-weight: 700; margin: 12px 0; }
     .switch { width: 50px; height: 28px; border-radius: 999px; background: rgba(99,102,241,0.35); border: 1px solid var(--border); position: relative; cursor: pointer; }
     .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.22s ease; }
     .switch.is-yearly::after { transform: translateX(22px); background: var(--cyan); }
-    @media (max-width: 900px) { .hero, .split, .pricing-grid { grid-template-columns: 1fr; } .logo { margin-left: 0; } }
+    @media (max-width: 900px) { .hero, .split, .pricing-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body data-site-slug="01-aether-ai">
@@ -40,55 +40,66 @@
   <div class="wrap">
     <header>
       <div class="logo"><span class="logo-orb"></span> AETHER.AI</div>
-      <div style="font-size:13px;color:var(--muted);">SaaS Platform · 42ms Latency</div>
-      <a href="#pricing" class="btn btn-glow">Тарифы</a>
+      <div style="font-size:12.5px;color:var(--muted);">Серверы в Москве · 152-ФЗ · 1С и Битрикс24 из коробки</div>
+      <a href="#pricing" class="btn btn-glow">Подключить тест 7 дней</a>
     </header>
 
+    <!-- AIDA: ATTENTION + INTEREST -->
     <section class="hero">
       <div>
-        <h1>Автономные ИИ-агенты для вашего бизнеса</h1>
-        <p class="sub">Генерация кода, аналитика CRM и автоответы клиентам в одном API. Переключайте сценарии ниже.</p>
+        <div style="font-size:12px;color:var(--cyan);font-weight:700;letter-spacing:0.1em;margin-bottom:8px;">СНИЖАЕТ ФОТ ДО 380 000 ₽/МЕС БЕЗ ОШИБОК И БОЛЬНИЧНЫХ</div>
+        <h1>Замените 5 рутинных сотрудников ИИ-агентом за 1 день</h1>
+        <p class="sub">ИИ-сотрудник сам отвечает клиентам в Telegram и Авито, выставляет счета в 1С, проверяет статус СДЭК и ведёт сделки в amoCRM / Битрикс24. Переключите сценарий ниже:</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;" id="aiModeBtns">
-          <button type="button" class="btn btn-glow term-tab is-active" data-mode="code">Генерация кода</button>
-          <button type="button" class="btn term-tab" data-mode="analytics">Аналитика</button>
-          <button type="button" class="btn term-tab" data-mode="support">Автоматизация</button>
+          <button type="button" class="btn btn-glow term-tab is-active" data-mode="crm">Заявки в Битрикс24</button>
+          <button type="button" class="btn term-tab" data-mode="analytics">Отчёты из 1С</button>
+          <button type="button" class="btn term-tab" data-mode="support">Статусы СДЭК</button>
         </div>
       </div>
-      <div class="photo-frame" data-tilt style="height:360px;border:1px solid var(--border);">
-        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80" alt="Нейросетевая платформа AETHER">
-        <div style="position:absolute;left:18px;bottom:16px;background:rgba(5,6,15,0.82);backdrop-filter:blur(8px);padding:8px 14px;border-radius:10px;font-size:12.5px;border:1px solid var(--border);">Кластер H100 · Аптайм 99.98%</div>
+      <div class="photo-frame" data-tilt style="height:350px;border:1px solid var(--border);">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80" alt="Нейросетевая платформа AETHER.AI">
+        <div style="position:absolute;left:18px;bottom:16px;background:rgba(5,6,15,0.86);backdrop-filter:blur(8px);padding:8px 14px;border-radius:10px;font-size:12.5px;border:1px solid var(--border);">Кластер РФ · 152-ФЗ · Аптайм 99.98%</div>
       </div>
     </section>
 
     <section class="split">
       <div class="terminal">
-        <div class="term-head"><strong style="font-size:13px;">Живая консоль AETHER Engine</strong><span style="font-size:11px;color:#22d3ee;font-family:'JetBrains Mono',monospace;">LIVE</span></div>
+        <div class="term-head"><strong style="font-size:13px;">Живой лог работы агента AETHER</strong><span style="font-size:11px;color:#22d3ee;font-family:'JetBrains Mono',monospace;">LIVE 24/7</span></div>
         <div class="term-body"><div id="termPrompt" style="color:var(--cyan);margin-bottom:10px;"></div><div id="termOutput" style="color:#cbd5e1;white-space:pre-wrap;"></div></div>
       </div>
       <div class="photo-frame" data-tilt style="height:260px;border:1px solid var(--border);">
-        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Серверная инфраструктура дата-центра">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Российский дата-центр Tier III">
       </div>
     </section>
+
+    <!-- AIDA: DESIRE + ACTION -->
+    <div class="aida-band">
+      <div class="aida-pill"><strong>Хранение данных в РФ</strong><span>Соответствие 152-ФЗ и корпоративным требованиям безопасности</span></div>
+      <div class="aida-pill"><strong>Готовые коннекторы</strong><span>1С:Предприятие, amoCRM, Битрикс24, СДЭК, Telegram, WhatsApp</span></div>
+      <div class="aida-pill"><strong>Оплата от ООО с ЭДО</strong><span>Безналичный расчёт, договор и закрывающие акты в Диадок</span></div>
+      <div class="aida-pill"><strong>Внедрение за 24 часа</strong><span>Инженер бесплатно настроит первого агента под ваш скрипт</span></div>
+    </div>
 
     <section id="pricing">
       <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:24px;">
-        <span>Помесячно</span><button type="button" class="switch" id="billingSwitch" aria-label="Период"></button><span>За год <strong style="color:var(--cyan);">(-25%)</strong></span>
+        <span>Помесячно</span><button type="button" class="switch" id="billingSwitch" aria-label="Период"></button><span>При оплате за год <strong style="color:var(--cyan);">(−25%)</strong></span>
       </div>
       <div class="pricing-grid">
-        <div class="glass-card"><div>Start</div><div class="price-num" data-month="4 900 ₽" data-year="3 675 ₽">4 900 ₽</div><div style="color:var(--muted);font-size:14px;">3 агента · 500К токенов</div></div>
-        <div class="glass-card" style="border-color:var(--cyan);"><div style="color:var(--cyan);">Pro Scale ★</div><div class="price-num" data-month="14 900 ₽" data-year="11 175 ₽">14 900 ₽</div><div style="color:var(--muted);font-size:14px;">25 агентов + RAG память</div></div>
-        <div class="glass-card"><div>Enterprise</div><div class="price-num" data-month="49 000 ₽" data-year="36 750 ₽">49 000 ₽</div><div style="color:var(--muted);font-size:14px;">Выделенный контур On-Premise</div></div>
+        <div class="glass-card"><div>Старт для ИП</div><div class="price-num" data-month="4 900 ₽" data-year="3 675 ₽">4 900 ₽</div><div style="color:var(--muted);font-size:14px;margin-bottom:14px;">3 агента · CRM + Telegram</div><button type="button" class="btn try-plan" style="width:100%;justify-content:center;">Подключить на 7 дней</button></div>
+        <div class="glass-card" style="border-color:var(--cyan);"><div style="color:var(--cyan);font-weight:700;">Бизнес Pro ★</div><div class="price-num" data-month="14 900 ₽" data-year="11 175 ₽">14 900 ₽</div><div style="color:var(--muted);font-size:14px;margin-bottom:14px;">25 агентов + 1С + база знаний</div><button type="button" class="btn btn-glow try-plan" style="width:100%;justify-content:center;">Подключить на 7 дней</button></div>
+        <div class="glass-card"><div>Контур On-Premise</div><div class="price-num" data-month="49 000 ₽" data-year="36 750 ₽">49 000 ₽</div><div style="color:var(--muted);font-size:14px;margin-bottom:14px;">На ваших серверах в РФ · SLA</div><button type="button" class="btn try-plan" style="width:100%;justify-content:center;">Запросить пилот для ООО</button></div>
       </div>
+      <div id="planMsg" style="text-align:center;margin-top:14px;color:var(--cyan);font-weight:700;"></div>
     </section>
   </div>
 
-  <script src="../../assets/js/showcase-base.js?v=6"></script>
+  <script src="../../assets/js/showcase-base.js?v=7"></script>
   <script>
     (function () {
       var scenarios = {
-        code: { prompt: "$ aether run --agent=fullstack \"Собери REST API\"", output: "[00:00.12] Анализ схемы PostgreSQL...\n[00:00.41] Сгенерированы 4 эндпоинта + тесты\n✓ PR #418 готов к деплою." },
-        analytics: { prompt: "$ aether insight --source=crm --period=30d", output: "[00:00.18] Обработано 14 820 сделок\n• Конверсия +19.4%, ROI 340%\n✓ Отчёт отправлен в Telegram." },
-        support: { prompt: "$ aether workflow --trigger=ticket", output: "[00:00.09] Проверка заказа в СДЭК API...\n✓ Ответ сформирован за 1.1 сек." }
+        crm: { prompt: "$ aether sync --crm=bitrix24 --channel=telegram", output: "[00:00.14] Квалифицирован новый лид (бюджет 450 000 ₽)\n[00:00.42] Карточка в Битрикс24 создана, счёт в 1С выставлен\n✓ Менеджер получил готового клиента за 1.2 сек." },
+        analytics: { prompt: "$ aether report --source=1c --period=month", output: "[00:00.21] Сверены 14 820 накладных и возвраты\n• Маржинальность выросла на +19.4%\n✓ PDF-отчёт директору отправлен в Telegram." },
+        support: { prompt: "$ aether track --carrier=cdek --order=88412", output: "[00:00.08] Запрос в API СДЭК: груз прибыл в ПВЗ Казань\n✓ Клиент автоматически уведомлён с кодом получения." }
       };
       var promptEl = document.getElementById("termPrompt"), outEl = document.getElementById("termOutput"), timer;
       function runType(key) {
@@ -96,7 +107,7 @@
         promptEl.textContent = scenarios[key].prompt;
         outEl.textContent = "";
         var i = 0, txt = scenarios[key].output;
-        timer = setInterval(function () { outEl.textContent += txt.charAt(i++); if (i >= txt.length) clearInterval(timer); }, 16);
+        timer = setInterval(function () { outEl.textContent += txt.charAt(i++); if (i >= txt.length) clearInterval(timer); }, 14);
       }
       document.querySelectorAll("#aiModeBtns .term-tab").forEach(function (tab) {
         tab.addEventListener("click", function () {
@@ -105,11 +116,16 @@
           runType(tab.getAttribute("data-mode"));
         });
       });
-      runType("code");
+      runType("crm");
       var sw = document.getElementById("billingSwitch");
       sw.addEventListener("click", function () {
         var y = sw.classList.toggle("is-yearly");
         document.querySelectorAll(".price-num").forEach(function (el) { el.textContent = el.getAttribute(y ? "data-year" : "data-month"); });
+      });
+      document.querySelectorAll(".try-plan").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("planMsg").textContent = "✓ Тестовый доступ на 7 дней активирован! Архитектор поможет подключить 1С и CRM.";
+        });
       });
     })();
   </script>
